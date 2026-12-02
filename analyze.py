@@ -28,6 +28,11 @@ Writes:
   PERFORMANCE_LOG.md                    one row per experiment: what changed, funnel, facts, cost, conditions
   results/comparison_<base run>.html    table seed x level, transitions vs. v1, means and cost per level
 
+Step 3 (tool conditions, level 3a/3b): a tool run writes new code, so it has no base run. It is compared with the run
+of its reference condition (condition.json "compare_with", e.g. B4_strong) by the same person, or the latest one;
+Δ and transitions are then "same seed, other generation", not paired on frozen code. Tool metrics per seed
+(src/tool_metrics.py) go into versions.csv (tool_*) and PERFORMANCE_LOG.md section 1c.
+
 Transitions of a level compared with v1 of the same seed:
   fixed       v1 crashed, the level runs
   broken      v1 ran, the level crashes
@@ -50,6 +55,12 @@ from src.evaluate import FUNNEL, WEIGHTS, facts_for_dir, funnel_for_dir, report_
 from src.experiment import case_path, load, resolve, runs_of, unit_dir
 from src.metrics import COMPONENTS, RUN_METRICS, SCORE_WEIGHTS, condition_summary, infra, ran, run_summary, \
     seed_metrics, transition
+from src.tool_metrics import tool_metrics_for_dir
+
+TOOL_COLUMNS = ["tool_turns", "tool_calls", "tool_valid", "tool_runs", "tool_runs_failed", "tool_recovered",
+                "tool_turn_first_success", "tool_multi_call_turns", "tool_distractor_calls", "tool_checks_used",
+                "tool_submitted", "tool_ended_by", "tool_code_in_text", "tool_call_as_text", "tool_by_tool",
+                "tool_status"]
 
 RESULTS_DIR = config.ROOT / "results"
 TEXT_KEYS = ["n_months", "busiest_month", "busiest_month_count", "n_strong", "strong_share_increasing"]   # readable from prose
@@ -57,7 +68,7 @@ COLUMNS = ["experiment", "condition", "run", "person", "base", "level", "data_co
            "exit_code", "error_category", "error_line", "results_json_found", "fact_score", "fact_score_partial", "n_plots",
            "llm_calls", "prompt_tokens", "completion_tokens", "llm_seconds", "exec_seconds", "truncated",
            "funnel_depth", "crash_pos", "report_precision", "report_overall", *[f"rep_{d}" for d in WEIGHTS], "report_flags", "text_fact_score", *[f"text_{k}" for k in TEXT_KEYS],
-           *[f"fact_{k}" for k in KEYS], *FUNNEL, "score", *[f"score_{c}" for c in COMPONENTS]]
+           *[f"fact_{k}" for k in KEYS], *FUNNEL, "score", *[f"score_{c}" for c in COMPONENTS], *TOOL_COLUMNS]
 
 
 # ---------------------------------------------------------------- collect
@@ -116,7 +127,23 @@ def collect(legacy=False):
             })
             sm = seed_metrics(rows[-1])
             rows[-1].update({"score": sm["score"], **{f"score_{c}": sm[c] for c in COMPONENTS}})
+            tm = tool_metrics_for_dir(res_file.parent) if m.get("tool_setup") else None
+            if tm:                                       # fresh from the trace, like the facts above
+                rows[-1].update({f"tool_{k}": (json.dumps(v, sort_keys=True) if isinstance(v, dict) else v)
+                                 for k, v in tm.items()})
     return manifests, rows
+
+
+def reference_run(uid, manifests):
+    """The run a tool run is compared with: a run of its compare_with condition by the same person, else the latest."""
+    m = manifests[uid]
+    cond = m.get("compare_with")
+    if not cond:
+        return None
+    cands = sorted((i for i, o in manifests.items() if o.get("condition") == cond),
+                   key=lambda i: manifests[i].get("started") or "")
+    same = [i for i in cands if manifests[i].get("person") == m.get("person")]
+    return (same or cands or [None])[-1]
 
 
 def summaries(manifests, rows):
@@ -135,10 +162,12 @@ def summaries(manifests, rows):
         if not own.get(uid):
             continue
         base = m.get("base")
+        ref = base or reference_run(uid, manifests)      # a tool run: its reference run (not paired, see the docstring)
         runs[uid] = {"condition": m.get("condition") or uid, "run": m.get("run"), "person": m.get("person"),
-                     "level": m.get("level"), "base": base,
-                     "sum": run_summary(own[uid], own.get(base) if base else None)}
+                     "level": m.get("level"), "base": base, "reference": ref,
+                     "sum": run_summary(own[uid], own.get(ref) if ref else None)}
         c = conds.setdefault(runs[uid]["condition"], {"level": m.get("level"), "runs": [],
+                                                      "compare_with": m.get("compare_with"),
                                                       "base_condition": m.get("base_condition") or
                                                       (base.split("/")[0] if base else None)})
         c["runs"].append(uid)
@@ -360,6 +389,8 @@ def reference_of(exp_id, manifests):
     m = manifests[exp_id]
     if m.get("base"):
         return m["base"]
+    if m.get("compare_with"):                         # Step 3: the reference condition named in condition.json
+        return reference_run(exp_id, manifests)
     earlier = [i for i, o in manifests.items() if o.get("level") == "baseline" and o.get("condition") != m.get("condition")
                and (o.get("started") or "") < (m.get("started") or "")]
     same_person = [i for i in earlier if manifests[i].get("person") == m.get("person")]
@@ -401,6 +432,58 @@ def quality_vs_cost(ids, manifests, sums):
     return L
 
 
+def tool_section(ids, manifests, rows, runs):
+    """Section 1c: Step 3 tool use, one row per tool run (seeds of the run summed up)."""
+    tool_ids = [i for i in ids if manifests[i].get("tool_setup")]
+    if not tool_ids:
+        return []
+    L = ["", "## 1c. Tool use (Step 3)", "",
+         "Per run, summed over its seeds. **Valid** = tool calls that passed the check (known tool, JSON object, required "
+         "arguments, right types, within the limit). **Recovered** = seeds where a run_python call failed and a later "
+         "one finished / seeds with a failed call. **1st success** = mean turn of the first run_python with exit 0 "
+         "(seeds that got there). **Ended by**: submit, text_answer (model stopped), max_iter (turn limit), single_turn "
+         "(3a), no_tool_call (answered with text in turn 1), invalid_tool_call (3a: the call was rejected by Ollama, "
+         "arguments not valid JSON; counted as bad_json), llm_error. **Δ score** against the reference run "
+         "(`compare_with`; same seeds, new code, not paired).", "",
+         "| Run | Level | Tools | Valid calls | run_python ok | Runs / seed | Failed runs | Recovered | 1st success (turn) "
+         "| Turns / seed | Ended by | Distractor calls | Code in text | Δ score vs reference |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    detail = []
+    for i in tool_ids:
+        m = manifests[i]
+        own = [r for r in rows if r["experiment"] == i and r["version"] == m.get("level")
+               and r.get("tool_turns") is not None]
+        if not own:
+            continue
+        setup = m["tool_setup"]
+        tools = ", ".join(setup.get("tools", [])) + (f" +{setup['distractors']} distractors" if setup.get("distractors") else "")
+        by_tool = Counter(), Counter()
+        for r in own:
+            for name, x in json.loads(r["tool_by_tool"] or "{}").items():
+                by_tool[0][name] += x["calls"]
+                by_tool[1][name] += x["valid"]
+        status = sum((Counter(json.loads(r["tool_status"] or "{}")) for r in own), Counter())
+        calls, valid = sum(r["tool_calls"] for r in own), sum(r["tool_valid"] for r in own)
+        rec = [r["tool_recovered"] for r in own if r["tool_recovered"] is not None]
+        first = [r["tool_turn_first_success"] for r in own if r["tool_turn_first_success"] is not None]
+        ended = Counter(r["tool_ended_by"] for r in own)
+        delta = ((runs.get(i) or {}).get("sum") or {}).get("delta") or {}
+        ref = (runs.get(i) or {}).get("reference")
+        L.append(f"| {i} | {m.get('level')} | {tools} | {valid}/{calls} | "
+                 f"{by_tool[1]['run_python']}/{by_tool[0]['run_python']} | {mean(r['tool_runs'] for r in own):.1f} | "
+                 f"{sum(r['tool_runs_failed'] for r in own)} | {sum(rec)}/{len(rec)} | "
+                 f"{_v(mean(first) if first else None)} | {mean(r['tool_turns'] for r in own):.1f} | "
+                 f"{', '.join(f'{k} {v}' for k, v in ended.most_common())} | {sum(r['tool_distractor_calls'] for r in own)} | "
+                 f"{sum(bool(r['tool_code_in_text']) for r in own)}/{len(own)} | "
+                 f"{_v(delta.get('score'), '{:+.1f}')}{f' vs {short(ref)}' if ref else ''} |")
+        bad = ", ".join(f"{k} ×{v}" for k, v in status.most_common() if k != "ok") or "–"
+        detail.append(f"| {i} | " + ", ".join(f"{n} {by_tool[1][n]}/{by_tool[0][n]}" for n in sorted(by_tool[0]))
+                      + f" | {bad} |")
+    L += ["", "### 1c-2. Reliability per tool (valid / calls) and why calls were rejected", "",
+          "| Run | Per tool | Rejected calls |", "|---|---|---|", *detail]
+    return L
+
+
 def short(unit_id):
     """'B4_strong/vanessa_1' -> 'B4/vanessa_1', 'E10_baseline_v3' -> 'E10' (for table cells)."""
     cond, _, run = (unit_id or "").partition("/")
@@ -420,7 +503,8 @@ def condition_overview(conds, runs):
          "depth = funnel stages passed / 8; report = report quality). Weights in `src/metrics.py`. Cost is not part of the score.",
          "Stage 1: mean over the seeds of a run. Stage 2: mean of the run means (every run weighs the same). "
          "**sd runs** = spread between the run means (needs 2+ runs); **sd seeds** = mean spread inside a run. "
-         "**Δ (paired)** = every reflection run minus the base run it reflected on, averaged over the runs. "
+         "**Δ (paired)** = every reflection run minus the base run it reflected on, averaged over the runs; "
+         "for a tool condition (3a/3b) minus its reference run (`compare_with`, same seeds but newly generated code, so not paired). "
          "Infrastructure failures (Docker down, LLM timeout) are left out and counted.", "",
          "| Condition | Level | Runs | Score | sd runs | sd seeds | Δ score (paired) | Facts % | Facts partial % | Ran % | Depth % | Report | Tokens / seed | Δ score per 1k extra tokens |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -437,7 +521,8 @@ def condition_overview(conds, runs):
     for uid, x in runs.items():
         s = x["sum"]
         trans = ", ".join(f"{k} {v}" for k, v in sorted((s["transitions"] or {}).items())) or "–"
-        L.append(f"| {uid} | {x['level']} | {x['base'] or '–'} | {_v(s['score'])} ± {_v(s['score_sd'])} | "
+        against = x["base"] or (f"{x['reference']} (reference)" if x.get("reference") else "–")
+        L.append(f"| {uid} | {x['level']} | {against} | {_v(s['score'])} ± {_v(s['score_sd'])} | "
                  f"{_v((s.get('delta') or {}).get('score'), '{:+.1f}')} | " + " | ".join(_v(s[k]) for k in COMPONENTS)
                  + f" | {trans} |")
     return L
@@ -490,6 +575,7 @@ def write_performance_log(manifests, rows, figure_paths=()):
                  f"{mean(x['tokens']):,.0f} | {mean(x['seconds']):,.0f} |" if x["n"] else f"| {i} | {m.get('level')} | {change} | no results yet | | | | | | |")
 
     L += quality_vs_cost(ids, manifests, sums)
+    L += tool_section(ids, manifests, rows, runs)
 
     L += ["", "## 2. Funnel (runs that reached each stage)", "",
           "| Exp | " + " | ".join(FUNNEL) + " |", "|---|" + "---|" * len(FUNNEL)]

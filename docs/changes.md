@@ -64,6 +64,28 @@ after an interruption, `--new` starts a further chain). Single conditions: `pyth
 After each run: `python analyze.py`, then read the error categories of the run in `PERFORMANCE_LOG.md` and
 `python analyze.py --trace <condition>/<run> 101` for one trace. Write the top errors into the table above before the next run.
 
+## Step 3: tool use (planned 2026-12-02, not run yet)
+
+Built on the **B4 setup** (task of `step1_baseline_v2`, `--schema`, `--shims`): only the hand-over changes. The model
+calls `run_python(code=...)` instead of answering with a code block. `run_python` is **stateless** (a fresh container
+per call, the same runner and shims as Step 1/2). A tool run writes new code per seed (no frozen v1), so it has no base
+run; it is compared with B4_strong (`compare_with`, same seeds, not paired). Reflection is deliberately NOT stacked
+underneath: first measure what tools alone do (T1-T4), then add the best of Step 2 in tool form (T5).
+
+Before T1: `python tools/smoke_tools.py` must report a native tool call (the model answers with the `tool_calls` field,
+not with text that looks like a call).
+
+| Run | Date | Command differs from the previous run by | Question | Compare with | Top errors we saw | Decision |
+|---|---|---|---|---|---|---|
+| T1 | – | B4 setup, code handed over by the tool `run_python`, one turn, the result does not go back (3a) | How often are tools called correctly (valid JSON, right name and arguments)? | B4 | | |
+| T2 | – | T1 + loop: the result of every `run_python` call goes back, at most 6 turns (3b) | Does an automatic loop replace the one manual feedback round of R2 (2b)? Recovery rate, turns until success; is s102 (`datetime64` vs `str`) fixed now? | B4, R2 | | |
+| T3 | – | T2 + `submit_results(results, report)` instead of the RESULTS_JSON line | Does a structured end remove the format errors (logbook 21/22)? Several tools in one turn? | T2 | | |
+| T4 | – | T3 + 8 tools the task does not need (`--distractors 8`; also 3 if 8 is too much) | When does a larger tool set make the calls worse? | T3 | | |
+| T5 | – | best of T2/T3 + the 2c fact check as tool `check_results` (supported / refuted / missing, max 1 call) | Is the combination better than our best system so far? | R3 | | |
+
+Note on T5: the check uses the same ground truth as the scoring (as in R3). As a tool the model could call it until
+everything is "supported", so the number of calls is limited (`--max-checks`); say this in the report.
+
 ## Decisions without a run
 
 Things we considered and decided, so that the reasons are written down. They have no run number because nothing was run.

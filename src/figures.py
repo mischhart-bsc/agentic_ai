@@ -12,6 +12,7 @@ Overall:
     baselines.png                 the baseline series (B1 -> B4): score and facts per condition
     score_breakdown.png           what each component contributes to the score of each condition
     cost_vs_score.png             tokens per seed vs. score: mean per condition, range and dots of its runs
+    tool_use.png                  Step 3: score and facts of every tool condition next to its reference (B4_strong)
 
 Colours: the validated reference palette of the dataviz guide (categorical slots in fixed order; status colours only
 for the transitions, always with a label). One y-axis per chart; small multiples instead of two scales.
@@ -27,9 +28,9 @@ from src.metrics import COMPONENTS, SCORE_WEIGHTS  # noqa: E402
 
 SURFACE, INK, INK2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-LEVEL_ORDER = ["baseline", "2a", "2b", "2c"]
+LEVEL_ORDER = ["baseline", "2a", "2b", "2c", "3a", "3b"]
 LEVEL_COLOR = dict(zip(LEVEL_ORDER, SERIES))
-LEVEL_MARKER = dict(zip(LEVEL_ORDER, ["o", "s", "D", "^"]))
+LEVEL_MARKER = dict(zip(LEVEL_ORDER, ["o", "s", "D", "^", "v", "P"]))
 STATUS = {"fixed": ("#0ca30c", "fixed"), "still_ok": (AXIS, "still ok"), "swapped": ("#fab219", "swapped error"),
           "same_error": ("#ec835a", "same error"), "broken": ("#d03b3b", "broken"), "infra": (MUTED, "infra failure")}
 SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
@@ -243,6 +244,25 @@ def cost_vs_score(out_dir, order, conds, runs):
     return _save(fig, out_dir, "cost_vs_score.png")
 
 
+def tool_use(out_dir, order, conds, runs):
+    """Step 3: the reference condition(s) first, then every tool condition in start order; score and facts."""
+    tool = [c for c in order if conds[c]["level"] in ("3a", "3b") and conds[c]["sum"]["score"] is not None]
+    if not tool:
+        return None
+    refs = [c for c in order if c in {conds[t].get("compare_with") for t in tool} and c not in tool]
+    shown = refs + tool
+    colors = [LEVEL_COLOR.get(conds[c]["level"], SERIES[4]) for c in shown]
+    fig, axes = plt.subplots(1, 2, figsize=(max(7, 1.3 * len(shown) + 2), 3.4), sharey=True)
+    for ax, (key, title) in zip(axes, [("score", "Success score (0-100)"), ("facts", "Facts correct (strict, %)")]):
+        _bars_with_runs(ax, [f"{_short(c)}\n{conds[c]['level']}" for c in shown], [conds[c]["sum"][key] for c in shown],
+                        [[runs[u]["sum"][key] for u in conds[c]["runs"]] for c in shown], colors)
+        ax.set_title(title, loc="left")
+    fig.suptitle("Tool use (Step 3) next to its reference (bar = mean of the runs, dot = one run)",
+                 x=0.01, ha="left", color=INK2, fontsize=9)
+    fig.tight_layout()
+    return _save(fig, out_dir, "tool_use.png")
+
+
 def build_all(out_dir, conds, runs, order):
     """All figures. conds/runs as built by analyze.summaries(); order = conditions in start order."""
     _style()
@@ -255,5 +275,5 @@ def build_all(out_dir, conds, runs, order):
             paths += [chain_score(out_dir, base, chain, conds, runs), chain_transitions(out_dir, base, chain, conds),
                       chain_funnel(out_dir, base, chain, conds), chain_facts(out_dir, base, chain, conds)]
     paths += [baselines(out_dir, list(chains), conds, runs), score_breakdown(out_dir, order, conds),
-              cost_vs_score(out_dir, order, conds, runs)]
+              cost_vs_score(out_dir, order, conds, runs), tool_use(out_dir, order, conds, runs)]
     return [p for p in paths if p]

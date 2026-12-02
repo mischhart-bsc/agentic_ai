@@ -71,6 +71,16 @@ python step2_reflection.py --exp R1_2a --level 2a --base B4_strong/vanessa_1 --c
 python step2_reflection.py --exp R1_2a --base B4_strong/jan_1 --repeat   # the same condition on Jan's B4 run (level from the condition)
 # (--base B4_strong is enough while B4_strong has a single run)
 
+# Step 3: tool use on the B4 setup (schema + shims of B4_strong, task of step1_baseline_v2); new code per seed,
+# compared with B4_strong (--compare-with). First check that tool calling works at all:
+python tools/smoke_tools.py                                              # expected: "native tool call: yes", OK
+python step3_tools.py --exp T1_3a --level 3a --change "B4 setup, code handed over by the tool run_python, no feedback"
+python step3_tools.py --exp T2_3b --level 3b --max-iter 6 --change "T1 + loop: run_python results go back, max 6 turns"
+python step3_tools.py --exp T3_submit --level 3b --tools run_python,submit_results --change "T2 + submit_results"
+python step3_tools.py --exp T4_d8 --level 3b --tools run_python,submit_results --distractors 8 --change "T3 + 8 tools the task does not need"
+python step3_tools.py --exp T5_check --level 3b --tools run_python,submit_results,check_results --max-checks 1 --change "T3 + 2c check as a tool (max 1 call)"
+python step3_tools.py --exp T2_3b --repeat                               # a further run: level and tools come from the condition
+
 # Analysis: PERFORMANCE_LOG.md, results/versions.csv, runs.csv, conditions.csv, comparison_<base run>.html, figures/*.png
 python analyze.py
 python analyze.py --base B4_strong/vanessa_1
@@ -98,7 +108,10 @@ the version folders for code, output, plots and `result.json`.
 | `config.py` | model, temperature, limits, paths, `RUNNERS` (machine -> person) |
 | `src/experiment.py` | condition (`condition.json`) and run (`run.json`), resume and `--repeat`, `resolve`/`load` of a run id |
 | `src/trace.py` | `Case` (one seed) and `Version` (one code version), the trace of a case |
-| `src/llm.py` | Ollama call with a hard wall-clock limit (`LLM_MAX_SECONDS`), seed passed through |
+| `src/llm.py` | Ollama call with a hard wall-clock limit (`LLM_MAX_SECONDS`), seed passed through; `chat_tools()` sends tool schemas and returns the tool calls |
+| `src/tools.py` | Step 3: tool schemas (`run_python`, `submit_results`, `check_results`, 8 distractors), the check of every call (status `ok`, `unknown_tool`, `bad_json`, `missing_arg`, `wrong_type`, `over_limit`), execution (stateless: one container per `run_python` call) |
+| `src/tool_metrics.py` | Step 3 metrics per seed from the trace: valid calls per tool, runs, recovery after a failed run, turn of the first success, how the loop ended |
+| `step3_tools.py` | Step 3: tool loop 3a (one turn, no feedback) / 3b (results go back, `--max-iter` turns); folders `s<seed>/3a/` or `3b/`, every `run_python` call in `calls/<nn>_run_python/`, the whole dialogue in `conversation.json` |
 | `src/evaluate.py` | one evaluation for every step: checker facts, error category, funnel, report quality (5 dimensions), cost, `notebook.ipynb` |
 | `src/feedback.py` | what the critic sees per reflection level |
 | `src/checker.py` | compares RESULTS_JSON with `ground_truth.json` |

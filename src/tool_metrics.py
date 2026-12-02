@@ -1,0 +1,82 @@
+"""Tool-use metrics of one Step-3 version, read from its trace (so analyze.py can recompute them for every run).
+
+Per seed:
+    turns              LLM calls of the loop
+    calls / valid      tool calls in total / calls that passed the check (src/tools.py: parse_call)
+    by_tool            {tool: {"calls", "valid"}}       -> reliability per tool
+    status             {status: n}                      -> how calls fail (unknown_tool, bad_json, missing_arg, ...)
+    runs / runs_failed run_python executions / of them with exit code != 0
+    recovered          True: a run failed and a LATER run finished (exit 0); False: failed and never finished;
+                       None: no run failed (nothing to recover from)
+    turn_first_success turn of the first run with exit 0 (None if none)
+    multi_call_turns   turns in which the model made 2+ tool calls
+    distractor_calls   calls of tools the task does not need
+    checks_used        check_results calls that were executed
+    submitted          the model called submit_results
+    ended_by           submit / text_answer / max_iter / single_turn (3a) / no_tool_call / invalid_tool_call (3a: the
+                       only call was rejected by Ollama, arguments not valid JSON) / llm_error
+    code_in_text       a turn without tool call whose text holds a ```python block (the Step-1 habit)
+    tool_call_as_text  a turn without tool call whose text looks like a tool call (template / parser problem)
+"""
+import json
+import re
+from collections import Counter
+
+from src.tools import DISTRACTORS
+
+
+def _mine(entries, version):
+    mine = [e for e in entries if e.get("version") == version]
+    starts = [i for i, e in enumerate(mine) if e["kind"] == "version_start"]
+    return mine[starts[-1]:] if starts else mine
+
+
+def _turn(e):
+    m = re.match(r"turn(\d+)", e.get("stage") or "")
+    return int(m.group(1)) if m else None
+
+
+def tool_metrics(entries, version):
+    mine = _mine(entries, version)
+    llm = [e for e in mine if e["kind"] == "llm"]
+    tools = [e for e in mine if e["kind"] == "tool"]
+    end = [e for e in mine if e["kind"] == "tool_loop_end"]
+    by_tool = {}
+    for t in tools:
+        x = by_tool.setdefault(t["name"], {"calls": 0, "valid": 0})
+        x["calls"] += 1
+        x["valid"] += t["status"] == "ok"
+    runs = [t for t in tools if t["name"] == "run_python" and t["status"] == "ok"]
+    failed = [i for i, t in enumerate(runs) if t.get("exit_code") != 0]
+    ok_turns = [_turn(t) for t in runs if t.get("exit_code") == 0]
+    no_call = [e for e in llm if not e.get("tool_calls")]
+    per_turn = Counter(_turn(t) for t in tools)
+    return {
+        "turns": len(llm),
+        "calls": len(tools),
+        "valid": sum(t["status"] == "ok" for t in tools),
+        "by_tool": by_tool,
+        "status": dict(Counter(t["status"] for t in tools)),
+        "runs": len(runs),
+        "runs_failed": len(failed),
+        "recovered": None if not failed else any(t.get("exit_code") == 0 for t in runs[failed[0] + 1:]),
+        "turn_first_success": ok_turns[0] if ok_turns else None,
+        "multi_call_turns": sum(n >= 2 for n in per_turn.values()),
+        "distractor_calls": sum(t["name"] in DISTRACTORS for t in tools),
+        "checks_used": sum(t["name"] == "check_results" and t["status"] == "ok" for t in tools),
+        "submitted": any(t["name"] == "submit_results" and t["status"] == "ok" for t in tools),
+        "ended_by": end[-1].get("ended_by") if end else None,
+        "code_in_text": any("```python" in (e.get("response") or "") for e in no_call),
+        "tool_call_as_text": any(re.search(r"<tool_call>|\"name\"\s*:\s*\"(run_python|submit_results)\"",
+                                           e.get("response") or "") for e in no_call),
+    }
+
+
+def tool_metrics_for_dir(version_dir):
+    """tool_metrics() of an evaluated version folder (reads the trace.jsonl of its case); None if it has no tool calls."""
+    trace = version_dir.parent / "trace.jsonl"
+    if not trace.exists():
+        return None
+    entries = [json.loads(l) for l in trace.read_text(encoding="utf-8").splitlines()]
+    m = tool_metrics(entries, version_dir.name)
+    return m if m["turns"] and any(e["kind"] in ("tool", "tool_loop_end") for e in _mine(entries, version_dir.name)) else None
