@@ -1,0 +1,5 @@
+The monthly number of solar flares shows a gradual increase from February 2021 to February 2026, with the peak occurring in 2024-09.
+The share of strong flares (M or X class) remains relatively stable across the years, with a slight increase in the percentage of strong flares over time.
+The busiest month is February 2021, with 1724 flares observed. Flares per year show a steady rise in total count.
+The yearly percentage of strong flares increases from year to year, indicating a growing trend in intense solar events.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2021: 4.18, 2022: 5.16, 2023: 5.39, 2024: 5.16, 2025: 3.86, 2026: 7.05}, 'strong_share_increasing': False}

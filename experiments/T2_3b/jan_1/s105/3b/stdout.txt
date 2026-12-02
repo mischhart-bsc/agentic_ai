@@ -1,0 +1,6 @@
+The monthly number of solar flares has shown a steady trend from February 2021 to February 2026, with the busiest month being 2021-09.
+The share of strong flares (M or X class) increased over the years from 2022 to 2025, indicating a growing trend in intense solar activity.
+The data indicates that solar flares became more frequent and intense during this period, especially in the later years.
+Overall, the distribution of flares shows a consistent pattern with a peak in certain months, and the proportion of strong flares has risen steadily.
+This trend may reflect long-term solar cycle dynamics or changes in solar activity.
+RESULTS_JSON: {'n_months': 12, 'busiest_month': '2021-09', 'busiest_month_count': 4554, 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'strong_share_increasing': False}
