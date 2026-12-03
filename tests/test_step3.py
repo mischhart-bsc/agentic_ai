@@ -194,6 +194,41 @@ def test_rejected_tool_call_is_a_model_error():
         assert r["error_category"] == "llm_timeout" and infra(r)
 
 
+def test_repeat_hint():
+    """T6: the note comes when run_python fails with the SAME error as the run before, and only with repeat_hint.
+    The metric same_error_repeats is counted with and without the hint (so T2-T5 show how often the loop got stuck)."""
+    tools = schemas(["run_python"])
+    other = "import pandas\nprint(1/0)\n"          # another error: ZeroDivisionError -> no note
+    turns = [("", [("run_python", {"code": BAD})]), ("", [("run_python", {"code": BAD})]),
+             ("", [("run_python", {"code": BAD})]), ("", [("run_python", {"code": other})]),
+             ("", [("run_python", {"code": GOOD})]), ("done", [])]
+
+    def docker2(cmd, **kw):
+        if cmd[0] == "docker":
+            code = (Path(next(a for a in cmd if a.endswith(":/code:ro")).rsplit(":/code", 1)[0]) / "code.py").read_text()
+            if "1/0" in code:
+                return subprocess.CompletedProcess(cmd, 1, "", "Traceback:\n  File \"/code/code.py\", line 2\n"
+                                                                "ZeroDivisionError: division by zero")
+        return docker(cmd, **kw)
+
+    for hint in (True, False):
+        fake, seen = scripted(turns)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(s3, "chat_tools", side_effect=fake), \
+                mock.patch.object(runner.subprocess, "run", side_effect=docker2):
+            exp = make_exp(tmp, "T6" if hint else "T2", "3b", ["run_python"])
+            r = s3.run_tools(Case(exp, 101), "PROMPT", "3b", tools, max_iter=6, repeat_hint=hint)
+        answers = [m["content"] for m in seen[-1] if m["role"] == "tool"]
+        notes = ["same error as in your previous run_python call" in a for a in answers]
+        t = r["tool_use"]
+        assert t["same_error_repeats"] == 2 and t["longest_error_streak"] == 3 and r["exit_code"] == 0
+        if hint:
+            assert notes == [False, True, True, False, False], notes
+            assert "(3 runs in a row)" in answers[2] and "KeyError: 'date'" in answers[1] and t["hints"] == 2
+            assert "(3 runs in a row)" not in answers[1]
+        else:
+            assert not any(notes) and t["hints"] == 0
+
+
 def test_submit_check_and_distractors():
     tools = schemas(["run_python", "submit_results", "check_results"], distractors=2)
     results = {"n_months": 61, "busiest_month": "2024-09"}
@@ -285,6 +320,7 @@ if __name__ == "__main__":
     test_3a_no_feedback()
     test_no_tool_call()
     test_rejected_tool_call_is_a_model_error()
+    test_repeat_hint()
     test_submit_check_and_distractors()
     test_condition_fingerprint_includes_tools()
     print("OK - step3 checks passed")

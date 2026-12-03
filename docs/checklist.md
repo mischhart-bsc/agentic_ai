@@ -47,12 +47,13 @@ Plan and commands: `docs/changes.md`, section "Step 3" (T1-T5 on the B4 setup). 
 - [x] Define and justify the tool set: `run_python` (stateless), `submit_results`, `check_results` (2c as a tool, limited), 8 distractors (`src/tools.py`)
 - [x] Pass tools to Ollama as function descriptions (tool schema) (`src/llm.py: chat_tools`)
 - [ ] Probe: `python tools/smoke_tools.py` reports a native tool call (every group member)
-- [ ] 3a: tool calls without feedback → measure how often tools are called correctly (T1)
-- [ ] 3b: loop with feedback: error goes back to the LLM, it fixes the code itself, max N attempts (T2)
-- [ ] Test multiple tools in one turn (T3; metric `multi_call_turns`)
+- [x] 3a: tool calls without feedback → measure how often tools are called correctly (T1)
+- [x] 3b: loop with feedback: error goes back to the LLM, it fixes the code itself, max N attempts (T2)
+- [x] Test multiple tools in one turn (T3-T5; metric `multi_call_turns`)
 - [x] Measure: reliability per tool, recovery rate after errors, number of iterations (`src/tool_metrics.py`, PERFORMANCE_LOG section 1c)
-- [ ] Experiment: increase the number of tools – when does it get worse? (T4, `--distractors`)
-- [ ] Combination with the best of Step 2: 2c check as a tool (T5, compare with R3)
+- [x] Experiment: increase the number of tools – when does it get worse? (T4: 8 extra tools do not hurt)
+- [x] Combination with the best of Step 2: 2c check as a tool (T5, compare with R3)
+- [ ] T6: note on a repeated error (`--repeat-hint`) on top of T3, compare with T3 (paired up to the first note)
 - [ ] Log
 
 ## Step 4: Planning

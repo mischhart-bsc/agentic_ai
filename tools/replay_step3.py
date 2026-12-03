@@ -82,8 +82,8 @@ def replay_seed(case_dir, cond, setup, tools, shims, tmp):
         if raised is not None:
             if raised["kind"] == "error":
                 raise {"TimeoutError": TimeoutError}.get(raised.get("error_type"), RuntimeError)(raised.get("error"))
-            raise RuntimeError(f'llama-server returned invalid tool call arguments for "{raised["name"]}": '
-                               f'{raised.get("detail", "").split(": ", 1)[-1]}')
+            # the original error text, rebuilt from the logged detail ("rejected by Ollama: <text after 'Error code: '>")
+            raise RuntimeError("Error code: " + (raised.get("detail") or "").split("rejected by Ollama: ", 1)[-1])
         return rec.get("response") or "", [dict(c) for c in rec.get("tool_calls") or []]
 
     calls = {"n": 0}
@@ -111,7 +111,8 @@ def replay_seed(case_dir, cond, setup, tools, shims, tmp):
     with mock.patch.object(s3, "chat_tools", side_effect=fake_chat), \
             mock.patch.object(runner.subprocess, "run", side_effect=fake_docker):
         new = s3.run_tools(Case(exp, old["seed"]), prompt, level, tools, shims=shims,
-                           max_iter=setup["max_iter"], max_checks=setup["max_checks"] or 1)
+                           max_iter=setup["max_iter"], max_checks=setup["max_checks"] or 1,
+                           repeat_hint=bool(setup.get("repeat_hint")))
     if len(seen) != len(turns):
         problems.append(f"{len(seen)} model turns, original {len(turns)}")
     if calls["n"] != len(execs):

@@ -59,7 +59,8 @@ from src.tool_metrics import tool_metrics_for_dir
 
 TOOL_COLUMNS = ["tool_turns", "tool_calls", "tool_valid", "tool_runs", "tool_runs_failed", "tool_recovered",
                 "tool_turn_first_success", "tool_multi_call_turns", "tool_distractor_calls", "tool_checks_used",
-                "tool_submitted", "tool_grounded", "tool_ended_by", "tool_code_in_text", "tool_call_as_text", "tool_by_tool",
+                "tool_submitted", "tool_grounded", "tool_same_error_repeats", "tool_longest_error_streak",
+                "tool_hints", "tool_ended_by", "tool_code_in_text", "tool_call_as_text", "tool_by_tool",
                 "tool_status"]
 
 RESULTS_DIR = config.ROOT / "results"
@@ -445,10 +446,13 @@ def tool_section(ids, manifests, rows, runs):
          "(3a), no_tool_call (answered with text in turn 1), invalid_tool_call (3a: the call was rejected by Ollama, "
          "arguments not valid JSON; counted as bad_json), llm_error. **Submitted / grounded** = seeds that called "
          "submit_results / mean share of the submitted values that had appeared in a printed run output before (low = "
-         "invented numbers). **Δ score** against the reference run (`compare_with`; same seeds, new code, not paired).", "",
-         "| Run | Level | Tools | Valid calls | run_python ok | Runs / seed | Failed runs | Recovered | 1st success (turn) "
-         "| Turns / seed | Ended by | Submitted / grounded | Distractor calls | Code in text | Δ score vs reference |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "invented numbers). **Same error again** = failed runs that ended with the same error as the run right before "
+         "(over all seeds), in brackets the longest such streak and, for T6, how many notes were given. "
+         "**Δ score** against the reference run (`compare_with`; same seeds, new code, not paired).", "",
+         "| Run | Level | Tools | Valid calls | run_python ok | Runs / seed | Failed runs | Same error again | Recovered "
+         "| 1st success (turn) | Turns / seed | Ended by | Submitted / grounded | Distractor calls | Code in text "
+         "| Δ score vs reference |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     detail = []
     for i in tool_ids:
         m = manifests[i]
@@ -458,6 +462,11 @@ def tool_section(ids, manifests, rows, runs):
             continue
         setup = m["tool_setup"]
         tools = ", ".join(setup.get("tools", [])) + (f" +{setup['distractors']} distractors" if setup.get("distractors") else "")
+        tools += " + repeat hint" if setup.get("repeat_hint") else ""
+        same = sum(r.get("tool_same_error_repeats") or 0 for r in own)
+        streak = max((r.get("tool_longest_error_streak") or 0) for r in own)
+        hints = sum(r.get("tool_hints") or 0 for r in own)
+        same_text = f"{same} (max {streak} in a row" + (f", {hints} notes" if setup.get("repeat_hint") else "") + ")"
         by_tool = Counter(), Counter()
         for r in own:
             for name, x in json.loads(r["tool_by_tool"] or "{}").items():
@@ -473,7 +482,7 @@ def tool_section(ids, manifests, rows, runs):
         ref = (runs.get(i) or {}).get("reference")
         L.append(f"| {i} | {m.get('level')} | {tools} | {valid}/{calls} | "
                  f"{by_tool[1]['run_python']}/{by_tool[0]['run_python']} | {mean(r['tool_runs'] for r in own):.1f} | "
-                 f"{sum(r['tool_runs_failed'] for r in own)} | {sum(rec)}/{len(rec)} | "
+                 f"{sum(r['tool_runs_failed'] for r in own)} | {same_text} | {sum(rec)}/{len(rec)} | "
                  f"{_v(mean(first) if first else None)} | {mean(r['tool_turns'] for r in own):.1f} | "
                  f"{', '.join(f'{k} {v}' for k, v in ended.most_common())} | "
                  f"{sum(bool(r['tool_submitted']) for r in own)}/{len(own)}"

@@ -95,6 +95,25 @@ def test_tool_metrics():
     assert m["recovered"] is None and m["turn_first_success"] == 1
 
 
+def test_error_signature_and_streaks():
+    from src.tools import error_signature
+    tb = 'Traceback (most recent call last):\n  File "/code/code.py", line 26, in <module>\n    x = df["year"]\nKeyError: \'year\''
+    assert error_signature(tb) == "KeyError: 'year'"
+    # the same SyntaxError at another line is the same error
+    a = error_signature("  File \"/code/code.py\", line 83\nSyntaxError: unterminated string literal (detected at line 83)")
+    b = error_signature("  File \"/code/code.py\", line 86\nSyntaxError: unterminated string literal (detected at line 86)")
+    assert a == b == "SyntaxError: unterminated string literal (detected at line N)"
+    assert error_signature("") is None and error_signature(None) is None
+
+    def ex(code, err=""):
+        return {"version": "3b", "kind": "exec", "exit_code": code, "stderr": err}
+    k, v = "KeyError: 'year'", "ValueError: bad"
+    m = tool_metrics([ex(1, k), ex(1, k), ex(1, k), ex(0), ex(1, k), ex(1, v), ex(1, k)], "3b")
+    assert m["same_error_repeats"] == 2 and m["longest_error_streak"] == 3 and m["hints"] == 0
+    m = tool_metrics([ex(0), ex(0)], "3b")
+    assert m["same_error_repeats"] == 0 and m["longest_error_streak"] == 0
+
+
 def test_grounded_share():
     from src.tool_metrics import grounded_share
     out = ("Busiest month 2024-09 with 1,724 flares.\n"
@@ -162,5 +181,6 @@ if __name__ == "__main__":
     test_check_text_never_reveals_values()
     test_tool_metrics()
     test_grounded_share()
+    test_error_signature_and_streaks()
     test_chat_tools_merges_streamed_calls()
     print("OK - tool checks passed")

@@ -12,6 +12,10 @@ Per seed:
     multi_call_turns   turns in which the model made 2+ tool calls
     distractor_calls   calls of tools the task does not need
     checks_used        check_results calls that were executed
+    same_error_repeats failed run_python calls that ended with the same error as the run_python call right before
+                       (src/tools.py: error_signature); counted for every run, with or without the T6 hint
+    longest_error_streak  most run_python calls in a row that failed with the same error (0 if none failed)
+    hints              T6: how often the same-error note was added to a tool answer
     submitted          the model called submit_results
     grounded           share of the submitted values (every number / text leaf of `results`) that appeared in the
                        printed output of a run_python call BEFORE the submit; None without a submit. Low = the model
@@ -25,7 +29,7 @@ import json
 import re
 from collections import Counter
 
-from src.tools import DISTRACTORS
+from src.tools import DISTRACTORS, error_signature
 
 
 def _mine(entries, version):
@@ -88,6 +92,21 @@ def _submit_grounding(mine):
     return grounded_share(results, stdouts)
 
 
+def _error_streaks(execs):
+    """(same_error_repeats, longest_error_streak) over the executions in order."""
+    repeats, streak, longest, last = 0, 0, 0, None
+    for e in execs:
+        sig = error_signature(e.get("stderr")) if e.get("exit_code") != 0 else None
+        if sig and sig == last:
+            repeats += 1
+            streak += 1
+        else:
+            streak = 1 if sig else 0
+        longest = max(longest, streak)
+        last = sig
+    return repeats, longest
+
+
 def _turn(e):
     m = re.match(r"turn(\d+)", e.get("stage") or "")
     return int(m.group(1)) if m else None
@@ -108,6 +127,7 @@ def tool_metrics(entries, version):
     ok_turns = [_turn(t) for t in runs if t.get("exit_code") == 0]
     no_call = [e for e in llm if not e.get("tool_calls")]
     per_turn = Counter(_turn(t) for t in tools)
+    repeats, longest = _error_streaks([e for e in mine if e["kind"] == "exec"])
     return {
         "turns": len(llm),
         "calls": len(tools),
@@ -121,6 +141,9 @@ def tool_metrics(entries, version):
         "multi_call_turns": sum(n >= 2 for n in per_turn.values()),
         "distractor_calls": sum(t["name"] in DISTRACTORS for t in tools),
         "checks_used": sum(t["name"] == "check_results" and t["status"] == "ok" for t in tools),
+        "same_error_repeats": repeats,
+        "longest_error_streak": longest,
+        "hints": sum(e["kind"] == "hint" for e in mine),
         "submitted": any(t["name"] == "submit_results" and t["status"] == "ok" for t in tools),
         "grounded": _submit_grounding(mine),
         "ended_by": end[-1].get("ended_by") if end else None,

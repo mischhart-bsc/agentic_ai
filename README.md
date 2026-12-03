@@ -81,6 +81,8 @@ python step3_tools.py --exp T4_d8 --level 3b --tools run_python,submit_results -
 python step3_tools.py --exp T5_check --level 3b --tools run_python,submit_results,check_results --max-checks 1 --change "T3 + 2c check as a tool (max 1 call)"
 python step3_tools.py --exp T2_3b --repeat                               # a further run: level and tools come from the condition
 bash tools/run_step3_t3_t5.sh                                            # T3, T5, T4 one after the other + analyze.py
+python step3_tools.py --exp T6_submit_hint --level 3b --tools run_python,submit_results --repeat-hint --change "T3 + note when run_python fails with the same error as the run before"
+python tools/replay_step3.py                                             # check the code against the recorded Step-3 runs
 
 # Analysis: PERFORMANCE_LOG.md, results/versions.csv, runs.csv, conditions.csv, comparison_<base run>.html, figures/*.png
 python analyze.py

@@ -10,6 +10,10 @@
     distractors     plausible tools the task does not need (web search, e-mail, ...): for the "more tools ->
                     worse?" experiment; they answer that they are not available in the sandbox
 
+Repeat hint (T6, ToolBox(repeat_hint=True)): when run_python fails with the same error as the run_python call before
+(error_signature), a note is added to the tool answer: same error, the last change did not remove the cause. It is a
+plain observation by the code, like the 2b run observations, never a solution.
+
 Every call is checked before it is executed and gets one status, so tool reliability is measured, not hidden:
     ok, unknown_tool, bad_json (arguments are not a JSON object), missing_arg, wrong_type, over_limit
 
@@ -18,6 +22,7 @@ every attempt stays readable. The last executed attempt becomes the version that
 <version>/code.py and <version>/outputs/).
 """
 import json
+import re
 import shutil
 
 from src.checker import check
@@ -150,6 +155,19 @@ def run_result_text(res, out_dir):
     return "\n\n".join(lines)
 
 
+def error_signature(stderr):
+    """The error that ended a script, comparable between attempts: the last unindented line of stderr (the exception
+    line, e.g. "KeyError: 'year'") with every number replaced by N, so "unterminated string literal (detected at line
+    83)" and "... line 86" count as the same error. None if stderr has no such line."""
+    lines = [l for l in (stderr or "").splitlines() if l.strip() and not l.startswith(" ")]
+    return re.sub(r"\d+", "N", lines[-1].strip())[:200] if lines else None
+
+
+SAME_ERROR_HINT = ("Note: this is the same error as in your previous run_python call{times}: {sig}. Your last change "
+                   "did not remove its cause. Read the failing line in the traceback again and check the assumption "
+                   "behind it (column names, data types, formats) before you change the code.")
+
+
 def check_text(results):
     """check_results: supported / refuted / missing per key, never the value (the same rule as the 2c feedback)."""
     out = []
@@ -164,8 +182,10 @@ class ToolBox:
     """Executes the tool calls of one version (one seed of a Step-3 run) and keeps what is needed afterwards:
     the last executed script, the submitted results and every call with its status (for the metrics)."""
 
-    def __init__(self, version, tools, shims=False, max_checks=1):
+    def __init__(self, version, tools, shims=False, max_checks=1, repeat_hint=False):
         self.version, self.tools, self.shims, self.max_checks = version, tools, shims, max_checks
+        self.repeat_hint = repeat_hint   # T6: say so when run_python fails with the same error as the run before
+        self.last_error, self.error_streak = None, 0
         self.calls = []             # {"turn", "name", "status", "exit_code"}
         self.last_run = None        # {"code", "res", "dir"} of the last executed run_python call
         self.submitted = None       # {"results", "report"}
@@ -187,6 +207,14 @@ class ToolBox:
             exit_code = res["exit_code"]
             self.last_run = {"code": args["code"], "res": res, "dir": attempt.dir}
             answer = run_result_text(res, attempt.dir / "outputs")
+            sig = error_signature(res.get("stderr")) if exit_code != 0 else None
+            self.error_streak = self.error_streak + 1 if sig and sig == self.last_error else (1 if sig else 0)
+            self.last_error = sig
+            if self.repeat_hint and self.error_streak >= 2:
+                times = f" ({self.error_streak} runs in a row)" if self.error_streak > 2 else ""
+                hint = SAME_ERROR_HINT.format(times=times, sig=sig)
+                answer = f"{answer}\n\n{hint}"
+                self.version.log("hint", stage=f"turn{turn}", streak=self.error_streak, signature=sig)
         elif name == "submit_results":
             self.submitted = {"results": args["results"], "report": args["report"]}
             answer = "Results received. The task is finished."

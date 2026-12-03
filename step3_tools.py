@@ -20,6 +20,7 @@ Run:  python step3_tools.py --exp T1_3a --level 3a --change "B4 setup, code hand
       python step3_tools.py --exp T3_submit --level 3b --tools run_python,submit_results --change "T2 + submit_results"
       python step3_tools.py --exp T4_d8 --level 3b --tools run_python,submit_results --distractors 8 --change "T3 + 8 useless tools"
       python step3_tools.py --exp T5_check --level 3b --tools run_python,submit_results,check_results --max-checks 1 --change "T3 + 2c check as a tool"
+      python step3_tools.py --exp T6_submit_hint --level 3b --tools run_python,submit_results --repeat-hint --change "T3 + note when run_python fails with the same error as the run before"
       ./tools/run_step3_t3_t5.sh      T3, T5, T4 one after the other, then analyze.py
       (same command again = resume your unfinished run; an existing condition takes level and tools from its
        condition.json, a further run needs --repeat)
@@ -37,7 +38,7 @@ from src.experiment import Experiment, change_missing, parse_seeds
 from src.llm import chat_tools
 from src.schema import data_schema
 from src.tool_metrics import tool_metrics
-from src.tools import ToolBox, schemas
+from src.tools import SAME_ERROR_HINT, ToolBox, schemas
 from src.trace import Case
 
 LEVELS = ("3a", "3b")
@@ -127,10 +128,11 @@ def rejected_tool_call(error):
     return (m.group(1), str(error).split(": ", 1)[-1][:300]) if m else None
 
 
-def run_tools(case, prompt, level, tools, shims=False, max_iter=6, max_checks=1):
-    """One seed: the tool loop -> evaluate the last executed script. Returns the result of this level."""
+def run_tools(case, prompt, level, tools, shims=False, max_iter=6, max_checks=1, repeat_hint=False):
+    """One seed: the tool loop -> evaluate the last executed script. Returns the result of this level.
+    repeat_hint (T6): a note in the tool answer when run_python fails with the same error as the run before."""
     ver = case.version(level)
-    box = ToolBox(ver, tools, shims=shims, max_checks=max_checks)
+    box = ToolBox(ver, tools, shims=shims, max_checks=max_checks, repeat_hint=repeat_hint)
     messages = [{"role": "user", "content": prompt}]
     turns = 1 if level == "3a" else max_iter
     ended_by, llm_error = "max_iter", None
@@ -184,6 +186,8 @@ def tool_line(result):
     t = result["tool_use"]
     rec = {None: "-", True: "yes", False: "no"}[t["recovered"]]
     grounded = "" if t.get("grounded") is None else f", submitted values seen in output {t['grounded']:.0%}"
+    grounded += f", same error again {t['same_error_repeats']}x" if t.get("same_error_repeats") else ""
+    grounded += f" ({t['hints']} hints)" if t.get("hints") else ""
     return (f"   tools: {t['valid']}/{t['calls']} valid, {t['runs']} runs ({t['runs_failed']} failed), "
             f"recovered {rec}, turns {t['turns']}, ended by {t['ended_by']}{grounded}")
 
@@ -196,6 +200,8 @@ if __name__ == "__main__":
     ap.add_argument("--distractors", type=int, default=0, help="add the first N useless tools (0-8)")
     ap.add_argument("--max-iter", type=int, default=6, help="3b: at most this many LLM turns per seed")
     ap.add_argument("--max-checks", type=int, default=1, help="check_results: at most this many calls per seed")
+    ap.add_argument("--repeat-hint", action="store_true", help="3b: add a note to the tool answer when run_python fails "
+                    "with the same error as the run before (T6)")
     ap.add_argument("--compare-with", default="B4_strong", help="condition this one is compared with (and whose "
                     "schema/shims setting is used)")
     ap.add_argument("--seeds", default="101-105", help="e.g. 101-105 or 101,103")
@@ -213,12 +219,15 @@ if __name__ == "__main__":
         args.level, args.compare_with = cond["level"], cond.get("compare_with") or args.compare_with
         tool_names, args.distractors = setup["tools"], setup["distractors"]
         args.max_iter, args.max_checks = setup["max_iter"], setup["max_checks"]
+        args.repeat_hint = bool(setup.get("repeat_hint"))
     elif not args.level:
         ap.error("--level is required for a new condition")
     else:
         tool_names = [t.strip() for t in args.tools.split(",") if t.strip()]
     if args.level == "3a" and set(tool_names) - {"run_python"}:
         ap.error("3a gives no feedback, so only run_python makes sense there (use 3b for more tools)")
+    if args.level == "3a" and args.repeat_hint:
+        ap.error("--repeat-hint needs the loop (3b): in 3a the model never sees a tool answer")
     if "run_python" not in tool_names:
         ap.error("run_python is required: it is the only way to execute code")
 
@@ -236,6 +245,9 @@ if __name__ == "__main__":
                "tools": json.dumps(tools, indent=1)}
     setup = {"tools": tool_names, "distractors": args.distractors, "max_iter": 1 if args.level == "3a" else args.max_iter,
              "max_checks": args.max_checks if "check_results" in tool_names else 0}
+    if args.repeat_hint:            # only when on: the setup (fingerprint) of T1-T5 stays exactly as it was
+        setup["repeat_hint"] = True
+        prompts["repeat_hint"] = SAME_ERROR_HINT     # the hint text is hashed like a prompt
     try:
         exp = Experiment(args.exp, args.level, prompts, parse_seeds(args.seeds),
                          data_context="schema" if use_schema else "blind", runner_shims=shims,
@@ -251,7 +263,8 @@ if __name__ == "__main__":
             print(f"s{seed} {args.level}  already done, skipped")
             continue
         result = run_tools(Case(exp, seed), prompt, args.level, tools, shims=shims,
-                           max_iter=setup["max_iter"], max_checks=setup["max_checks"])
+                           max_iter=setup["max_iter"], max_checks=setup["max_checks"],
+                           repeat_hint=bool(setup.get("repeat_hint")))
         print(summary_line(result))
         print(tool_line(result))
     exp.finish()
