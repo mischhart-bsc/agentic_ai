@@ -1,0 +1,64 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "run_python",
+   "description": "Run a complete Python 3.11 script in a sandbox (pandas, numpy, matplotlib; no network). The CSV is at /data/stix_flarelist.csv, plots must be saved into /outputs/. Every call starts a fresh process: nothing is kept between calls. Returns the exit code, the printed output, the error (if any) and the saved plots.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "the complete Python script"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_results",
+   "description": "Submit the final answer and end the task: the requested results as a JSON object and the report text.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "results": {
+      "type": "object",
+      "description": "JSON object with the keys \"n_months\" (int), \"busiest_month\" (\"YYYY-MM\"), \"busiest_month_count\" (int), \"flares_per_year\" ({year: count}), \"n_strong\" (int), \"pct_strong_per_year\" ({year: percent}), \"strong_share_increasing\" (true only if the yearly percentage of strong flares rises from each year to the next across the full calendar years 2022-2025)"
+     },
+     "report": {
+      "type": "string",
+      "description": "the findings as a short report (5-10 sentences)"
+     }
+    },
+    "required": [
+     "results",
+     "report"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "check_results",
+   "description": "Check results against an independent computation from the CSV. Says per key only 'supported', 'refuted' or 'missing'; it never reveals the correct value. Can be called only a limited number of times.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "results": {
+      "type": "object",
+      "description": "JSON object with the keys \"n_months\" (int), \"busiest_month\" (\"YYYY-MM\"), \"busiest_month_count\" (int), \"flares_per_year\" ({year: count}), \"n_strong\" (int), \"pct_strong_per_year\" ({year: percent}), \"strong_share_increasing\" (true only if the yearly percentage of strong flares rises from each year to the next across the full calendar years 2022-2025)"
+     }
+    },
+    "required": [
+     "results"
+    ]
+   }
+  }
+ }
+]

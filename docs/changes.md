@@ -83,6 +83,30 @@ not with text that looks like a call).
 | T4 | – | T3 + 8 tools the task does not need (`--distractors 8`; also 3 if 8 is too much) | When does a larger tool set make the calls worse? | T3 | | |
 | T5 | – | best of T2/T3 + the 2c fact check as tool `check_results` (supported / refuted / missing, max 1 call) | Is the combination better than our best system so far? | R3 | | |
 
+**First attempt of T3-T5 (2026-12-02, deleted).** The `submit_results` variant of the prompt REPLACED the B4 output
+lines ("Print your findings", "print RESULTS_JSON") instead of adding to them. Every script then printed nothing
+("(nothing was printed)" in every tool answer), the model never saw its computed values and submitted invented ones:
+facts 0 % in all 15 seeds, e.g. T3 s102 `flares_per_year` 145, 198, 234, ... (true: 694, 4,787, 6,469, ...) and
+88 % strong flares (true: about 4-5 %). In T5 the check refuted every value; the model ran its script again, still saw
+no output and submitted the same invented numbers. A second change hidden in T3 (the printed output disappeared) broke
+the "one change per run" rule, so the runs were deleted. Fix: `submit_results` is added after the printed RESULTS_JSON
+(`step3_tools.py: RESULTS_SUBMIT`), and a new metric `grounded` (`src/tool_metrics.py`) measures which share of the
+submitted values had appeared in a printed output before the submit. Finding for the report: a tool to hand in results
+invites invented numbers when the values are not in the context; grounding matters more than the format.
+
+**Second attempt of T3-T5 (2026-12-02, deleted).** The scripts printed their results again, but the submit
+instruction stood in the list of SCRIPT requirements ("- After the script has run, call the tool submit_results ...").
+Two new error kinds that T1/T2 never had: `NameError: name 'submit_results' is not defined` (2x: the script called the
+tool as a Python function) and `SyntaxError: unterminated string literal` (7x: the report was built as a long string
+literal in the code, to hand it over). Failed script runs: T3 16/19 (T2: 3/8); tokens per seed about 29,000 (T2:
+10,400); score T3 53.0, T5 60.9, T4 51.4 (T2: 82.9). Where a seed submitted, the values were grounded (100 % in T4/T5)
+and the three T5 seeds that submitted reached 100 % facts and funnel depth 8. Distractors were almost ignored (1 call
+in 21). Fix: the script part of the prompt is now identical for every tool set (= T2); submit/check are only in the
+tool instructions, named as tools that "do not exist inside the Python script", and the model is told to copy
+`results` and `report` from the printed output. Checked before the third attempt: `tools/replay_step3.py` replays the
+real T1-T5 runs through the code (all 25 seeds identical, and two deliberate faults were caught), and
+`tools/probe_step3.py` runs one live seed before the real runs (`tools/run_step3_t3_t5.sh` starts with it).
+
 Note on T5: the check uses the same ground truth as the scoring (as in R3). As a tool the model could call it until
 everything is "supported", so the number of calls is limited (`--max-checks`); say this in the report.
 

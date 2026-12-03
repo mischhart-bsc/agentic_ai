@@ -12,10 +12,13 @@ Definition: a flare is "strong" when its STIX-estimated GOES class (column `goes
 Requirements:
 - Use pandas, numpy and matplotlib only.
 - Save every plot as PNG into /outputs/ (never call plt.show()).
-- When you are done, call the tool submit_results with `report`: your findings as a short report (5-10 sentences), and `results`: a JSON object with these keys:
+- Print your findings to stdout as a short report (5-10 sentences).
+- At the very end, print exactly one line that starts with RESULTS_JSON: followed by a JSON object with these keys:
   "n_months" (int), "busiest_month" ("YYYY-MM"), "busiest_month_count" (int),
   "flares_per_year" ({year: count}), "n_strong" (int), "pct_strong_per_year" ({year: percent}),
   "strong_share_increasing" (true only if the yearly percentage of strong flares rises
   from each year to the next across the full calendar years 2022-2025)
+- Convert all values and keys in RESULTS_JSON to plain Python types (int, float, str, bool)
+  before calling json.dumps, and print the JSON on a single line.
 
-Run your script with the tool run_python (argument `code`: the complete script). Every call starts a fresh Python process, so each script must load the data itself. After each call you see the exit code, the printed output, any error and the saved plots. If the script fails or the output is incomplete, fix it and call run_python again. You have at most 6 turns. When you are done, call submit_results.
+Run your script with the tool run_python (argument `code`: the complete script). Every call starts a fresh Python process, so each script must load the data itself. After each call you see the exit code, the printed output, any error and the saved plots. If the script fails or the output is incomplete, fix it and call run_python again. You have at most 6 turns. submit_results is a tool that you call yourself, like run_python; it does not exist inside the Python script, so never call it from the code. When the script has run successfully and printed the RESULTS_JSON line, finish by calling the tool submit_results: as `results` the values of the printed RESULTS_JSON line, as `report` the report text your script printed. Copy both from the printed output; do not compute or write them again.

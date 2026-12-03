@@ -59,7 +59,7 @@ from src.tool_metrics import tool_metrics_for_dir
 
 TOOL_COLUMNS = ["tool_turns", "tool_calls", "tool_valid", "tool_runs", "tool_runs_failed", "tool_recovered",
                 "tool_turn_first_success", "tool_multi_call_turns", "tool_distractor_calls", "tool_checks_used",
-                "tool_submitted", "tool_ended_by", "tool_code_in_text", "tool_call_as_text", "tool_by_tool",
+                "tool_submitted", "tool_grounded", "tool_ended_by", "tool_code_in_text", "tool_call_as_text", "tool_by_tool",
                 "tool_status"]
 
 RESULTS_DIR = config.ROOT / "results"
@@ -443,11 +443,12 @@ def tool_section(ids, manifests, rows, runs):
          "one finished / seeds with a failed call. **1st success** = mean turn of the first run_python with exit 0 "
          "(seeds that got there). **Ended by**: submit, text_answer (model stopped), max_iter (turn limit), single_turn "
          "(3a), no_tool_call (answered with text in turn 1), invalid_tool_call (3a: the call was rejected by Ollama, "
-         "arguments not valid JSON; counted as bad_json), llm_error. **Δ score** against the reference run "
-         "(`compare_with`; same seeds, new code, not paired).", "",
+         "arguments not valid JSON; counted as bad_json), llm_error. **Submitted / grounded** = seeds that called "
+         "submit_results / mean share of the submitted values that had appeared in a printed run output before (low = "
+         "invented numbers). **Δ score** against the reference run (`compare_with`; same seeds, new code, not paired).", "",
          "| Run | Level | Tools | Valid calls | run_python ok | Runs / seed | Failed runs | Recovered | 1st success (turn) "
-         "| Turns / seed | Ended by | Distractor calls | Code in text | Δ score vs reference |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Turns / seed | Ended by | Submitted / grounded | Distractor calls | Code in text | Δ score vs reference |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     detail = []
     for i in tool_ids:
         m = manifests[i]
@@ -467,13 +468,16 @@ def tool_section(ids, manifests, rows, runs):
         rec = [r["tool_recovered"] for r in own if r["tool_recovered"] is not None]
         first = [r["tool_turn_first_success"] for r in own if r["tool_turn_first_success"] is not None]
         ended = Counter(r["tool_ended_by"] for r in own)
+        grounded = [r["tool_grounded"] for r in own if r.get("tool_grounded") is not None]
         delta = ((runs.get(i) or {}).get("sum") or {}).get("delta") or {}
         ref = (runs.get(i) or {}).get("reference")
         L.append(f"| {i} | {m.get('level')} | {tools} | {valid}/{calls} | "
                  f"{by_tool[1]['run_python']}/{by_tool[0]['run_python']} | {mean(r['tool_runs'] for r in own):.1f} | "
                  f"{sum(r['tool_runs_failed'] for r in own)} | {sum(rec)}/{len(rec)} | "
                  f"{_v(mean(first) if first else None)} | {mean(r['tool_turns'] for r in own):.1f} | "
-                 f"{', '.join(f'{k} {v}' for k, v in ended.most_common())} | {sum(r['tool_distractor_calls'] for r in own)} | "
+                 f"{', '.join(f'{k} {v}' for k, v in ended.most_common())} | "
+                 f"{sum(bool(r['tool_submitted']) for r in own)}/{len(own)}"
+                 f"{f' / {mean(grounded):.0%}' if grounded else ''} | {sum(r['tool_distractor_calls'] for r in own)} | "
                  f"{sum(bool(r['tool_code_in_text']) for r in own)}/{len(own)} | "
                  f"{_v(delta.get('score'), '{:+.1f}')}{f' vs {short(ref)}' if ref else ''} |")
         bad = ", ".join(f"{k} ×{v}" for k, v in status.most_common() if k != "ok") or "–"

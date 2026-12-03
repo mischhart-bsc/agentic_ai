@@ -6,99 +6,97 @@ import matplotlib.pyplot as plt
 file_path = '/data/stix_flarelist.csv'
 data = pd.read_csv(file_path)
 
-# Convert start_UTC to datetime
-data['start_UTC'] = pd.to_datetime(data['start_UTC'], format='%Y-%m-%dT%H:%M:%S.%f')
-
-# Extract year and month from start_UTC for grouping
+# Convert start_UTC to datetime and extract month-year
+data['start_UTC'] = pd.to_datetime(data['start_UTC'])
+# Extract year and month as separate integers for plotting
 data['year'] = data['start_UTC'].dt.year
 data['month'] = data['start_UTC'].dt.month
+data['month_year'] = data['start_UTC'].dt.to_period('M')
 
-# Create month-year string with proper formatting
-# Use f-string formatting to ensure correct integer formatting
-data['month_year'] = data['year'].astype(str) + '-' + data['month'].astype(str).str.zfill(2)
-
-# Define strong flares (GOES class starts with M or X)
-data['is_strong'] = data['goes_estimated_mean_class'].str.startswith('M') | data['goes_estimated_mean_class'].str.startswith('X')
-
-# Monthly flare count
+# Create a monthly count of flares
 monthly_counts = data.groupby('month_year').size().reset_index(name='count')
 
-# Yearly flare counts
+# Sort by month-year
+monthly_counts = monthly_counts.sort_values('month_year')
+
+# Identify the busiest month
+busiest_month = monthly_counts.loc[monthly_counts['count'].idxmax(), 'month_year']
+busiest_month_count = monthly_counts['count'].max()
+
+# Group by year to get flares per year
 yearly_counts = data.groupby('year').size().reset_index(name='count')
+yearly_counts = yearly_counts.rename(columns={"count": "flares_per_year"})
 
-# Strong flare counts per year
-strong_per_year = data.groupby('year').apply(lambda x: (x['is_strong'].sum())).reset_index(name='strong_count')
+# Define strong flares (GOES class starts with M or X)
+strong_flare_mask = data['goes_estimated_mean_class'].str.startswith(('M', 'X'))
+strong_flares = data[strong_flare_mask]
 
-# Percentage of strong flares per year
-pct_strong_per_year = data.groupby('year').apply(lambda x: (x['is_strong'].sum() / len(x)) * 100).reset_index(name='pct_strong')
+# Count strong flares
+n_strong = strong_flares.shape[0]
 
-# Create a dictionary of yearly percentages
-pct_strong_dict = dict(zip(pct_strong_per_year['year'], pct_strong_per_year['pct_strong']))
+# Calculate percentage of strong flares per year
+yearly_strong_percent = {}
+for year in data['start_UTC'].dt.year.unique():
+    year_data = data[data['start_UTC'].dt.year == year]
+    year_strong_count = year_data[strong_flare_mask].shape[0]
+    yearly_strong_percent[year] = (year_strong_count / year_data.shape[0]) * 100 if year_data.shape[0] > 0 else 0
 
-# Find the busiest month
-busiest_month = monthly_counts.loc[monthly_counts['count'].idxmax()]
-busiest_month_str = busiest_month['month_year']
-busiest_month_count = busiest_month['count']
-
-# Check if the share of strong flares is increasing from year to year (2022-2025)
-years = [2022, 2023, 2024, 2025]
+# Check if strong share increases from year to year (2022-2025)
 strong_share_increasing = True
-
+years = list(range(2022, 2026))
 for i in range(len(years) - 1):
-    year1, year2 = years[i], years[i + 1]
-    if pct_strong_dict.get(year1, 0) < pct_strong_dict.get(year2, 0):
-        continue
-    else:
+    if yearly_strong_percent[years[i]] >= yearly_strong_percent[years[i+1]]:
         strong_share_increasing = False
         break
 
-# Prepare results
-results = {
-    'n_months': len(monthly_counts),
-    'busiest_month': busiest_month_str,
-    'busiest_month_count': busiest_month_count,
-    'flares_per_year': dict(yearly_counts.set_index('year')['count'].to_dict()),
-    'n_strong': int(strong_per_year['strong_count'].sum()),
-    'pct_strong_per_year': pct_strong_dict,
-    'strong_share_increasing': strong_share_increasing
-}
-
-# Plot monthly flare counts
+# Create a plot for monthly flare counts
 plt.figure(figsize=(12, 6))
-monthly_counts_plot = monthly_counts.sort_values('month_year')
-plt.plot(monthly_counts_plot['month_year'], monthly_counts_plot['count'], marker='o', linestyle='-', color='b')
-plt.title('Monthly Flare Count (February 2021 - February 2026)')
+# Convert period to string for x-axis
+monthly_counts['month_year_str'] = monthly_counts['month_year'].astype(str)
+plt.plot(monthly_counts['month_year_str'], monthly_counts['count'], marker='o', linestyle='-', color='b')
+plt.title('Monthly Flare Count (February 2021 to February 2026)')
 plt.xlabel('Month-Year')
 plt.ylabel('Number of Flares')
 plt.xticks(rotation=45)
 plt.grid(True)
 plt.tight_layout()
-plt.savefig('/outputs/monthly_flare_count.png')
+plt.savefig('/outputs/monthly_flare_counts.png')
 plt.close()
 
-# Plot yearly flare counts
-plt.figure(figsize=(10, 6))
-yearly_counts_plot = yearly_counts.set_index('year')
-plt.bar(yearly_counts_plot.index, yearly_counts_plot['count'], color='skyblue')
-plt.title('Annual Flare Count (2021-2026)')
-plt.xlabel('Year')
-plt.ylabel('Number of Flares')
-plt.grid(axis='y', linestyle='--', alpha=0.7)
-plt.tight_layout()
-plt.savefig('/outputs/annual_flare_count.png')
-plt.close()
+# Create a plot for yearly flares and strong flare percentages
+plt.figure(figsize=(12, 6))
+years_list = sorted(data['start_UTC'].dt.year.unique())
+years_list = [year for year in years_list if year >= 2021]
+yearly_flares = data.groupby('year').size().reset_index(name='flares')
+yearly_strong = [yearly_strong_percent[year] for year in years_list]
 
-# Plot percentage of strong flares per year
-plt.figure(figsize=(10, 6))
-years_list = sorted(pct_strong_dict.keys())
-percentages = [pct_strong_dict[year] for year in years_list]
-plt.plot(years_list, percentages, marker='s', linestyle='--', color='red')
-plt.title('Percentage of Strong Flares by Year (2022-2025)')
+# Adjust the plot
+plt.bar(years_list, yearly_flares['flares'], label='Total Flares', color='skyblue')
+plt.plot(years_list, yearly_strong, marker='s', color='red', label='Strong Flare Percentage')
+plt.title('Total Flares and Strong Flare Percentage by Year')
 plt.xlabel('Year')
-plt.ylabel('Percentage of Strong Flares (%)')
+plt.ylabel('Count / Percentage')
+plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.savefig('/outputs/strong_flare_percentage.png')
+plt.savefig('/outputs/yearly_flare_analysis.png')
 plt.close()
 
-results
+# Print the findings as a short report
+report = f"Monthly flare counts show an evolution from February 2021 to February 2026. The busiest month is {str(busiest_month)} with {busiest_month_count} flares. There are {len(yearly_counts)} years of data with a total of {sum(yearly_counts['flares_per_year'])} flares. Strong flares (M or X class) account for a total of {n_strong} flares. The percentage of strong flares per year is as follows: {yearly_strong_percent}. The share of strong flares increases from year to year (2022-2025) is {strong_share_increasing}.
+"
+
+# Prepare RESULTS_JSON
+results_json = {
+    "n_months": len(monthly_counts),
+    "busiest_month": str(busiest_month),
+    "busiest_month_count": busiest_month_count,
+    "flares_per_year": {year: yearly_counts.loc[yearly_counts['year'] == year, 'flares_per_year'].values[0] for year in yearly_counts['year']},
+    "n_strong": n_strong,
+    "pct_strong_per_year": yearly_strong_percent,
+    "strong_share_increasing": strong_share_increasing
+}
+
+# Print the results and report
+print(report)
+print(f"RESULTS_JSON: {results_json}")

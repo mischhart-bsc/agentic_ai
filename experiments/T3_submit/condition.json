@@ -2,7 +2,7 @@
   "id": "T3_submit",
   "level": "3b",
   "base": null,
-  "change": "T2 + submit_results instead of printing RESULTS_JSON (T2: json_strict 0/5, f-string dict instead of json.dumps)",
+  "change": "T2 + submit_results as the last tool call (script part unchanged; T2: json_strict 0/5)",
   "note": "",
   "data_context": "schema",
   "runner_shims": true,
@@ -11,7 +11,7 @@
   "temperature": 0.7,
   "max_tokens": 4000,
   "prompts": {
-    "generate": "sha256:4f0528dfff07",
+    "generate": "sha256:70a40a820ca6",
     "schema": "sha256:b445db2c809c",
     "tools": "sha256:6086f8dbc4db"
   },

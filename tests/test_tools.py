@@ -95,6 +95,24 @@ def test_tool_metrics():
     assert m["recovered"] is None and m["turn_first_success"] == 1
 
 
+def test_grounded_share():
+    from src.tool_metrics import grounded_share
+    out = ("Busiest month 2024-09 with 1,724 flares.\n"
+           "RESULTS_JSON: {\"n_months\": 61, \"flares_per_year\": {\"2021\": 694, \"2022\": 4787}, "
+           "\"pct_strong_per_year\": {\"2021\": 4.18}, \"strong_share_increasing\": false}")
+    seen = {"n_months": 61, "busiest_month": "2024-09", "busiest_month_count": 1724,
+            "flares_per_year": {"2021": 694, "2022": 4787}, "pct_strong_per_year": {"2021": 4.178674},
+            "strong_share_increasing": False}
+    assert grounded_share(seen, [out]) == 1.0                  # 1,724 and 4.18 (rounded) count as seen
+    # T3 s102 of the first attempt: invented values, nothing printed
+    invented = {"n_months": 60, "busiest_month": "2021-03", "busiest_month_count": 27,
+                "flares_per_year": {"2021": 145, "2022": 198}, "pct_strong_per_year": {"2021": 88.3}}
+    assert grounded_share(invented, [""]) == 0.0
+    assert grounded_share(invented, [out]) == 0.0              # 2021, 2022 are keys, not values: no free hits
+    assert grounded_share({"n_months": 61, "n_strong": 1637}, [out]) == 0.5
+    assert grounded_share({}, [out]) is None and grounded_share({"x": True}, [out]) is None
+
+
 class FakeRun:
     def __init__(self):
         self.entries = []
@@ -143,5 +161,6 @@ if __name__ == "__main__":
     test_parse_call()
     test_check_text_never_reveals_values()
     test_tool_metrics()
+    test_grounded_share()
     test_chat_tools_merges_streamed_calls()
     print("OK - tool checks passed")

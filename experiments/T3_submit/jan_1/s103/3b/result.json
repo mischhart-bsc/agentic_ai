@@ -5,13 +5,13 @@
   "parent": null,
   "llm_error": null,
   "code_found": true,
-  "exit_code": 0,
-  "error_type": null,
-  "error_category": null,
-  "error_message": null,
-  "error_line": null,
-  "results_json_found": true,
-  "results_json_strict": true,
+  "exit_code": 1,
+  "error_type": "SyntaxError",
+  "error_category": "other:SyntaxError",
+  "error_message": "SyntaxError: unterminated string literal (detected at line 86)",
+  "error_line": 86,
+  "results_json_found": false,
+  "results_json_strict": false,
   "checks": {
     "n_months": false,
     "busiest_month": false,
@@ -32,64 +32,63 @@
     "strong_share_increasing": 0.0
   },
   "fact_score_partial": 0.0,
-  "report_precision": 0.2,
-  "n_plots": 3,
+  "report_precision": null,
+  "n_plots": 0,
   "cost": {
-    "llm_calls": 3,
-    "prompt_tokens": 10160,
-    "completion_tokens": 2744,
-    "llm_seconds": 118.8,
-    "exec_seconds": 1.9,
+    "llm_calls": 6,
+    "prompt_tokens": 35895,
+    "completion_tokens": 7445,
+    "llm_seconds": 390.6,
+    "exec_seconds": 4.1,
     "truncated": false
   },
   "funnel": {
     "answered": true,
     "code_found": true,
-    "ran": true,
-    "json_found": true,
-    "json_strict": true,
-    "keys_complete": true,
+    "ran": false,
+    "json_found": false,
+    "json_strict": false,
+    "keys_complete": false,
     "any_fact": false,
     "all_facts": false
   },
-  "funnel_depth": 6,
+  "funnel_depth": 2,
   "report": {
-    "overall": 0.659,
+    "overall": 0.213,
     "dimensions": {
-      "execution": 1.0,
-      "completeness": 0.967,
-      "correctness": 0.05,
+      "execution": 0.421,
+      "completeness": 0.0,
+      "correctness": 0.0,
       "method": 1.0,
-      "plots": 1.0
+      "plots": 0.0
     },
     "flags": [
-      "wrong JSON values: n_months, busiest_month, busiest_month_count, flares_per_year, n_strong, pct_strong_per_year, strong_share_increasing",
-      "numbers in the report text do not match the data",
-      "falsche Aussage im Text: busiest_month",
-      "falsche Aussage im Text: strong_share_trend"
+      "RESULTS_JSON missing/unreadable",
+      "no report text",
+      "no plots"
     ],
     "details": {
       "execution": {
         "code_found": true,
-        "progress": 1.0
+        "progress": 0.843
       },
       "completeness": {
-        "json_present": true,
-        "json_strict": true,
-        "json_keys": 1.0,
-        "n_sentences": 7,
-        "length_ok": 1.0,
+        "json_present": false,
+        "json_strict": false,
+        "json_keys": 0.0,
+        "n_sentences": 0,
+        "length_ok": 0.0,
         "topics": {
-          "monthly_evolution": true,
-          "busiest_month": true,
-          "yearly_counts": true,
-          "strong_share": true,
-          "trend_answer": true,
+          "monthly_evolution": false,
+          "busiest_month": false,
+          "yearly_counts": false,
+          "strong_share": false,
+          "trend_answer": false,
           "data_caveat": false
         },
-        "topic_coverage": 0.833,
-        "n_plots": 3,
-        "plots_present": 1.0
+        "topic_coverage": 0.0,
+        "n_plots": 0,
+        "plots_present": 0.0
       },
       "correctness": {
         "checks": {
@@ -102,24 +101,19 @@
           "strong_share_increasing": false
         },
         "fact_score": 0.0,
-        "text_numbers": 5,
-        "text_precision": 0.2,
-        "text_json_consistency": 1.0,
-        "claimed_busiest_month": "2021-02",
-        "claimed_strong_increase": true,
-        "claims": {
-          "busiest_month": false,
-          "strong_share_trend": false
-        },
-        "claims_score": 0.0,
+        "text_numbers": 0,
+        "text_precision": null,
+        "text_json_consistency": null,
+        "claims": {},
+        "claims_score": null,
         "text_facts": {
           "n_months": null,
-          "busiest_month": false,
-          "busiest_month_count": false,
+          "busiest_month": null,
+          "busiest_month_count": null,
           "n_strong": null,
-          "strong_share_increasing": false
+          "strong_share_increasing": null
         },
-        "text_fact_score": 0.0
+        "text_fact_score": null
       },
       "method": {
         "time_column": 1.0,
@@ -128,63 +122,39 @@
         "no_misparse": 1.0,
         "full_period": 1.0,
         "trend_full_years": 1.0,
-        "dynamic_report": 1.0,
+        "dynamic_report": null,
         "errors_coerce": false,
         "pct_matches_obs_column": false
       },
       "plots": {
-        "n_plots": 3,
-        "files": [
-          {
-            "name": "annual_flare_count.png",
-            "bytes": 24116,
-            "std": 0.1394,
-            "ok": true
-          },
-          {
-            "name": "monthly_flare_count.png",
-            "bytes": 102418,
-            "std": 0.1483,
-            "ok": true
-          },
-          {
-            "name": "strong_flare_percentage.png",
-            "bytes": 39542,
-            "std": 0.0951,
-            "ok": true
-          }
-        ],
-        "valid_ratio": 1.0,
-        "label_ratio": 1.0
+        "n_plots": 0,
+        "files": []
       }
     }
   },
   "tool_use": {
-    "turns": 3,
-    "calls": 3,
-    "valid": 3,
+    "turns": 6,
+    "calls": 6,
+    "valid": 6,
     "by_tool": {
       "run_python": {
-        "calls": 2,
-        "valid": 2
-      },
-      "submit_results": {
-        "calls": 1,
-        "valid": 1
+        "calls": 6,
+        "valid": 6
       }
     },
     "status": {
-      "ok": 3
+      "ok": 6
     },
-    "runs": 2,
-    "runs_failed": 1,
-    "recovered": true,
-    "turn_first_success": 2,
+    "runs": 6,
+    "runs_failed": 6,
+    "recovered": false,
+    "turn_first_success": null,
     "multi_call_turns": 0,
     "distractor_calls": 0,
     "checks_used": 0,
-    "submitted": true,
-    "ended_by": "submit",
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "max_iter",
     "code_in_text": false,
     "tool_call_as_text": false
   }

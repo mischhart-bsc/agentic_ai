@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/code/code.py", line 60, in <module>
+    combined['total_count'] = all_flares_by_year.set_index('year')['total_count'].reindex(combined['year']).fillna(0).tolist()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/frame.py", line 7891, in set_index
+    raise KeyError(f"None of {missing} are in the columns")
+KeyError: "None of ['year'] are in the columns"

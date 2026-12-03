@@ -13,6 +13,9 @@ Per seed:
     distractor_calls   calls of tools the task does not need
     checks_used        check_results calls that were executed
     submitted          the model called submit_results
+    grounded           share of the submitted values (every number / text leaf of `results`) that appeared in the
+                       printed output of a run_python call BEFORE the submit; None without a submit. Low = the model
+                       submitted numbers it never saw (invented). Says nothing about whether the values are right.
     ended_by           submit / text_answer / max_iter / single_turn (3a) / no_tool_call / invalid_tool_call (3a: the
                        only call was rejected by Ollama, arguments not valid JSON) / llm_error
     code_in_text       a turn without tool call whose text holds a ```python block (the Step-1 habit)
@@ -29,6 +32,60 @@ def _mine(entries, version):
     mine = [e for e in entries if e.get("version") == version]
     starts = [i for i, e in enumerate(mine) if e["kind"] == "version_start"]
     return mine[starts[-1]:] if starts else mine
+
+
+NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+
+
+def _leaves(obj):
+    """Every value of a (nested) results object; dict keys (the years) are not values."""
+    if isinstance(obj, dict):
+        for v in obj.values():
+            yield from _leaves(v)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            yield from _leaves(v)
+    elif not isinstance(obj, bool) and obj is not None:   # true/false can always be "found": not counted
+        yield obj
+
+
+def _seen(value, text, numbers):
+    """A text value: it occurs in the output. A whole number: exactly this number was printed. A decimal: a printed
+    number within rounding distance (4.1787 printed as 4.18 counts as seen)."""
+    if isinstance(value, str):
+        return value.strip() != "" and value.strip() in text
+    if isinstance(value, (int, float)):
+        if float(value).is_integer():
+            return float(value) in numbers
+        tol = max(0.005, 1e-3 * abs(value))
+        return any(abs(n - value) <= tol for n in numbers)
+    return False
+
+
+def grounded_share(results, stdouts):
+    """Share of the leaf values of results that occur in the printed outputs (see the module docstring)."""
+    leaves = list(_leaves(results))
+    if not leaves:
+        return None
+    text = re.sub(r"(?<=\d)[,'](?=\d{3}\b)", "", "\n".join(stdouts))     # 1,724 / 1'724 -> 1724
+    numbers = [float(x) for x in NUMBER.findall(text)]
+    return round(sum(_seen(v, text, numbers) for v in leaves) / len(leaves), 3)
+
+
+def _submit_grounding(mine):
+    """grounded_share of the last valid submit, against the stdout of every run before it."""
+    submit = None
+    for i, e in enumerate(mine):
+        if e["kind"] == "tool" and e["name"] == "submit_results" and e["status"] == "ok":
+            submit = i
+    if submit is None:
+        return None
+    try:
+        results = json.loads(mine[submit].get("arguments") or "{}").get("results")
+    except (json.JSONDecodeError, AttributeError):
+        return None
+    stdouts = [e.get("stdout") or "" for e in mine[:submit] if e["kind"] == "exec"]
+    return grounded_share(results, stdouts)
 
 
 def _turn(e):
@@ -65,6 +122,7 @@ def tool_metrics(entries, version):
         "distractor_calls": sum(t["name"] in DISTRACTORS for t in tools),
         "checks_used": sum(t["name"] == "check_results" and t["status"] == "ok" for t in tools),
         "submitted": any(t["name"] == "submit_results" and t["status"] == "ok" for t in tools),
+        "grounded": _submit_grounding(mine),
         "ended_by": end[-1].get("ended_by") if end else None,
         "code_in_text": any("```python" in (e.get("response") or "") for e in no_call),
         "tool_call_as_text": any(re.search(r"<tool_call>|\"name\"\s*:\s*\"(run_python|submit_results)\"",

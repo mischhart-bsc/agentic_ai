@@ -61,9 +61,33 @@ def test_prompt_keeps_the_b4_task():
         lines = [l for l in p.splitlines() if l.strip()]
         assert [l for l in v2 if l not in lines] == ["Answer with exactly one ```python code block and nothing else"], level
         assert "{" not in p.replace("{SCHEMA}", "").replace("{year:", "")     # every placeholder filled
+    # The SCRIPT part is the same for every tool set; submit/check only appear in the tool instructions.
+    # Failed attempts 2026-12-02: (1) print lines replaced -> invented numbers; (2) submit instruction among the script
+    # requirements -> submit_results(...) called inside the script (NameError).
+    t2 = s3.build_prompt("3b", ["run_python"], 6, 1)
+    script_part = lambda p: p[:p.index("Run your script with the tool run_python")]      # noqa: E731
+    for tools in (["run_python", "submit_results"], ["run_python", "check_results"],
+                  ["run_python", "submit_results", "check_results"]):
+        p = s3.build_prompt("3b", tools, 6, 1)
+        assert script_part(p) == script_part(t2), tools
+        assert "submit_results" not in script_part(p) and "check_results" not in script_part(p)
+        assert "never call them from the code" in p or "never call it from the code" in p, tools
     p = s3.build_prompt("3b", ["run_python", "submit_results", "check_results"], 4, 2)
-    assert "RESULTS_JSON" not in p and "submit_results" in p and "at most 2 time(s)" in p and "at most 4 turns" in p
-    assert all(k in p for k in ("n_months", "busiest_month_count", "pct_strong_per_year", "strong_share_increasing"))
+    assert "check_results and submit_results are tools" in p and "Copy both from the printed output" in p
+    assert "submit_results is a tool that you call yourself" in s3.build_prompt("3b", ["run_python", "submit_results"], 6, 1)
+    assert "at most 2 time(s)" in p and "at most 4 turns" in p
+    assert "never call them" not in t2 and "submit_results" not in t2          # T2 itself is unchanged
+
+
+def test_recorded_t1_t2_prompts_unchanged():
+    """The fixes for T3-T5 must not change the prompts of the runs that are kept (T1, T2): same text = same hash,
+    so a --repeat of T1/T2 is still the same condition."""
+    for cond, level in (("T1_3a", "3a"), ("T2_3b", "3b")):
+        f = config.EXPERIMENTS_DIR / cond / "prompts" / "generate.txt"
+        if not f.exists():
+            print(f"skipped: {cond} not run here")
+            continue
+        assert s3.build_prompt(level, ["run_python"], 6, 1) == f.read_text(encoding="utf-8"), cond
 
 
 def test_loop_recovers():
@@ -187,6 +211,7 @@ def test_submit_check_and_distractors():
         t = r["tool_use"]
         assert t["ended_by"] == "submit" and t["submitted"] and t["checks_used"] == 1 and t["distractor_calls"] == 1
         assert t["status"]["over_limit"] == 1 and t["multi_call_turns"] == 1
+        assert t["grounded"] == 0.5          # 61 was printed by the script, "2024-09" never was
         assert json.loads((d / "outputs" / "results.json").read_text(encoding="utf-8")) == results
         assert (d / "stdout.txt").read_text(encoding="utf-8").startswith("Flares peaked in 2024-09.")
         assert r["results_json_found"] and r["checks"]["n_months"] is True
@@ -255,6 +280,7 @@ def test_analyze_reads_tool_runs():
 if __name__ == "__main__":
     test_analyze_reads_tool_runs()
     test_prompt_keeps_the_b4_task()
+    test_recorded_t1_t2_prompts_unchanged()
     test_loop_recovers()
     test_3a_no_feedback()
     test_no_tool_call()

@@ -10,62 +10,64 @@
   "error_category": null,
   "error_message": null,
   "error_line": null,
-  "results_json_found": false,
+  "results_json_found": true,
   "results_json_strict": false,
   "checks": {
-    "n_months": false,
-    "busiest_month": false,
-    "busiest_month_count": false,
-    "flares_per_year": false,
-    "n_strong": false,
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
     "pct_strong_per_year": false,
-    "strong_share_increasing": false
+    "strong_share_increasing": true
   },
-  "fact_score": 0.0,
+  "fact_score": 0.857,
   "credits": {
-    "n_months": 0.0,
-    "busiest_month": 0.0,
-    "busiest_month_count": 0.0,
-    "flares_per_year": 0.0,
-    "n_strong": 0.0,
-    "pct_strong_per_year": 0.0,
-    "strong_share_increasing": 0.0
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 0.167,
+    "strong_share_increasing": 1.0
   },
-  "fact_score_partial": 0.0,
+  "fact_score_partial": 0.881,
   "report_precision": null,
   "n_plots": 2,
   "cost": {
-    "llm_calls": 2,
-    "prompt_tokens": 5050,
-    "completion_tokens": 1738,
-    "llm_seconds": 68.0,
-    "exec_seconds": 1.3,
+    "llm_calls": 3,
+    "prompt_tokens": 10352,
+    "completion_tokens": 2793,
+    "llm_seconds": 106.9,
+    "exec_seconds": 1.4,
     "truncated": false
   },
   "funnel": {
     "answered": true,
     "code_found": true,
     "ran": true,
-    "json_found": false,
+    "json_found": true,
     "json_strict": false,
-    "keys_complete": false,
-    "any_fact": false,
+    "keys_complete": true,
+    "any_fact": true,
     "all_facts": false
   },
-  "funnel_depth": 3,
+  "funnel_depth": 4,
   "report": {
-    "overall": 0.429,
+    "overall": 0.782,
     "dimensions": {
       "execution": 1.0,
-      "completeness": 0.2,
-      "correctness": 0.0,
-      "method": 0.857,
-      "plots": 1.0
+      "completeness": 0.6,
+      "correctness": 0.857,
+      "method": 0.714,
+      "plots": 0.75
     },
     "flags": [
-      "RESULTS_JSON missing/unreadable",
       "no report text",
-      "trend not over the full years 2022-2025"
+      "wrong JSON values: pct_strong_per_year",
+      "class letter not evaluated cleanly (e.g. contains instead of str[0])",
+      "trend not over the full years 2022-2025",
+      "Prozent-Achse 0-100 (Unterschiede unsichtbar)"
     ],
     "details": {
       "execution": {
@@ -73,9 +75,9 @@
         "progress": 1.0
       },
       "completeness": {
-        "json_present": false,
+        "json_present": true,
         "json_strict": false,
-        "json_keys": 0.0,
+        "json_keys": 1.0,
         "n_sentences": 0,
         "length_ok": 0.0,
         "topics": {
@@ -92,15 +94,15 @@
       },
       "correctness": {
         "checks": {
-          "n_months": false,
-          "busiest_month": false,
-          "busiest_month_count": false,
-          "flares_per_year": false,
-          "n_strong": false,
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
           "pct_strong_per_year": false,
-          "strong_share_increasing": false
+          "strong_share_increasing": true
         },
-        "fact_score": 0.0,
+        "fact_score": 0.857,
         "text_numbers": 0,
         "text_precision": null,
         "text_json_consistency": null,
@@ -118,7 +120,7 @@
       "method": {
         "time_column": 1.0,
         "goes_column": 1.0,
-        "class_letter": 1.0,
+        "class_letter": 0.0,
         "no_misparse": 1.0,
         "full_period": 1.0,
         "trend_full_years": 0.0,
@@ -130,46 +132,47 @@
         "n_plots": 2,
         "files": [
           {
-            "name": "monthly_flares_evolution.png",
-            "bytes": 74341,
-            "std": 0.1441,
+            "name": "monthly_flare_counts.png",
+            "bytes": 33857,
+            "std": 0.2024,
             "ok": true
           },
           {
-            "name": "strong_flare_percentage_trend.png",
-            "bytes": 36013,
-            "std": 0.0945,
+            "name": "strong_flare_share.png",
+            "bytes": 24331,
+            "std": 0.1048,
             "ok": true
           }
         ],
         "valid_ratio": 1.0,
-        "label_ratio": 1.0
+        "label_ratio": 0.5
       }
     }
   },
   "tool_use": {
-    "turns": 2,
-    "calls": 1,
-    "valid": 1,
+    "turns": 3,
+    "calls": 2,
+    "valid": 2,
     "by_tool": {
       "run_python": {
-        "calls": 1,
-        "valid": 1
+        "calls": 2,
+        "valid": 2
       }
     },
     "status": {
-      "ok": 1
+      "ok": 2
     },
-    "runs": 1,
-    "runs_failed": 0,
-    "recovered": null,
-    "turn_first_success": 1,
+    "runs": 2,
+    "runs_failed": 1,
+    "recovered": true,
+    "turn_first_success": 2,
     "multi_call_turns": 0,
     "distractor_calls": 0,
     "checks_used": 0,
     "submitted": false,
+    "grounded": null,
     "ended_by": "text_answer",
     "code_in_text": false,
-    "tool_call_as_text": false
+    "tool_call_as_text": true
   }
 }

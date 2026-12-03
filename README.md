@@ -80,6 +80,7 @@ python step3_tools.py --exp T3_submit --level 3b --tools run_python,submit_resul
 python step3_tools.py --exp T4_d8 --level 3b --tools run_python,submit_results --distractors 8 --change "T3 + 8 tools the task does not need"
 python step3_tools.py --exp T5_check --level 3b --tools run_python,submit_results,check_results --max-checks 1 --change "T3 + 2c check as a tool (max 1 call)"
 python step3_tools.py --exp T2_3b --repeat                               # a further run: level and tools come from the condition
+bash tools/run_step3_t3_t5.sh                                            # T3, T5, T4 one after the other + analyze.py
 
 # Analysis: PERFORMANCE_LOG.md, results/versions.csv, runs.csv, conditions.csv, comparison_<base run>.html, figures/*.png
 python analyze.py

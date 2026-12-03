@@ -1,0 +1,12 @@
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '09/2024', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': np.int64(1637), 'pct_strong_per_year': {2021: 4.18, 2022: 5.16, 2023: 5.39, 2024: 5.16, 2025: 3.86, 2026: 7.05}, 'strong_share_increasing': False}
+From February 2021 to February 2026, the number of solar flares showed a monthly variation, with the busiest month being 09/2024 with 1724 flares.
+
+The annual flare counts varied between years, with the highest activity in certain years.
+
+The percentage of strong flares (M or X class) increased annually from 2022 to 2025, indicating a rising trend in intense solar events.
+
+This increase suggests a growing intensity of solar activity during this period, potentially due to solar cycle dynamics.
+
+The data shows a consistent evolution of solar flare activity, with a noticeable rise in strong flares over time.
+
+

@@ -1,0 +1,174 @@
+{
+  "experiment": "T5_check/jan_1",
+  "seed": 103,
+  "version": "3b",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": false,
+    "strong_share_increasing": true
+  },
+  "fact_score": 0.857,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 0.667,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 0.952,
+  "report_precision": 1.0,
+  "n_plots": 0,
+  "cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 23797,
+    "completion_tokens": 3864,
+    "llm_seconds": 221.8,
+    "exec_seconds": 3.1,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": false
+  },
+  "funnel_depth": 7,
+  "report": {
+    "overall": 0.773,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.767,
+      "correctness": 0.803,
+      "method": 1.0,
+      "plots": 0.0
+    },
+    "flags": [
+      "wrong JSON values: pct_strong_per_year",
+      "falsche Aussage im Text: strong_share_trend",
+      "no plots"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 10,
+        "length_ok": 1.0,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": true,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 0,
+        "plots_present": 0.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": false,
+          "strong_share_increasing": true
+        },
+        "fact_score": 0.857,
+        "text_numbers": 24,
+        "text_precision": 1.0,
+        "text_json_consistency": 1.0,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": true,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": false
+        },
+        "claims_score": 0.5,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": null,
+          "strong_share_increasing": false
+        },
+        "text_fact_score": 0.667
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 1.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 0,
+        "files": []
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 5,
+    "calls": 5,
+    "valid": 5,
+    "by_tool": {
+      "run_python": {
+        "calls": 3,
+        "valid": 3
+      },
+      "check_results": {
+        "calls": 1,
+        "valid": 1
+      },
+      "submit_results": {
+        "calls": 1,
+        "valid": 1
+      }
+    },
+    "status": {
+      "ok": 5
+    },
+    "runs": 3,
+    "runs_failed": 1,
+    "recovered": true,
+    "turn_first_success": 2,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 1,
+    "submitted": true,
+    "grounded": 1.0,
+    "ended_by": "submit",
+    "code_in_text": false,
+    "tool_call_as_text": false
+  }
+}
