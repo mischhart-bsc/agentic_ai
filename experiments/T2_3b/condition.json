@@ -1,0 +1,27 @@
+{
+  "id": "T2_3b",
+  "level": "3b",
+  "base": null,
+  "change": "T1 + loop: run_python results go back, max 6 turns",
+  "note": "",
+  "data_context": "schema",
+  "runner_shims": true,
+  "shim_hash": "sha256:8bda74ec8201",
+  "model": "qwen3-4b-instruct-16k",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "prompts": {
+    "generate": "sha256:0b32981584c3",
+    "schema": "sha256:b445db2c809c",
+    "tools": "sha256:35afafb3a31e"
+  },
+  "tool_setup": {
+    "tools": [
+      "run_python"
+    ],
+    "distractors": 0,
+    "max_iter": 6,
+    "max_checks": 0
+  },
+  "compare_with": "B4_strong"
+}

@@ -1,0 +1,12 @@
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])
+/code/code.py:39: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_flares = len(year_data[strong_condition])

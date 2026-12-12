@@ -35,8 +35,9 @@ import config
 from src.runner import SHIM
 
 # Conditions that must be identical for every run of a condition
-FINGERPRINT_KEYS = ("level", "base", "data_context", "model", "temperature", "max_tokens", "prompts", "runner_shims", "shim_hash")
-OLD_DEFAULTS = {"runner_shims": False, "shim_hash": None}      # manifests written before a key existed
+FINGERPRINT_KEYS = ("level", "base", "data_context", "model", "temperature", "max_tokens", "prompts", "runner_shims",
+                    "shim_hash", "tool_setup")
+OLD_DEFAULTS = {"runner_shims": False, "shim_hash": None, "tool_setup": None}   # manifests written before a key existed
 RUN_NAME = re.compile(r"^([a-z]+)_(\d+)$")
 
 
@@ -167,10 +168,13 @@ class Experiment:
     """One run of a condition. exp.id is the unit id '<condition>/<run>' (it is written into every trace line)."""
 
     def __init__(self, exp_id, level, prompts, seeds, base=None, data_context=None, note="", change="",
-                 runner_shims=False, person=None, new_run=False, root=None):
+                 runner_shims=False, person=None, new_run=False, root=None, tool_setup=None, compare_with=None):
         """
         exp_id        the condition, e.g. 'R1_2a' (one step + one change)
-        level         'baseline', '2a', '2b', '2c', ...
+        level         'baseline', '2a', '2b', '2c', '3a', '3b', ...
+        tool_setup    Step 3 only: {"tools": [...], "max_iter": n, "max_checks": n} (part of the fingerprint)
+        compare_with  Step 3 only: the condition a tool condition is compared with (e.g. 'B4_strong'); a tool run
+                      generates new code (no frozen v1), so it has no base run, only a reference
         prompts       {name: text} of every prompt this experiment uses
         seeds         list of ints, one case per seed
         base          the base RUN this one builds on, e.g. 'B4_strong/vanessa_1' (None for a baseline)
@@ -199,6 +203,8 @@ class Experiment:
             "temperature": config.TEMPERATURE,
             "max_tokens": config.MAX_TOKENS,
             "prompts": {name: sha(text) for name, text in prompts.items()},
+            "tool_setup": tool_setup,
+            "compare_with": compare_with,
         }
         self.run_manifest = {
             "person": self.person,

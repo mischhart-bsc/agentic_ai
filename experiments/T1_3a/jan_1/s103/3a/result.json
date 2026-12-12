@@ -1,0 +1,179 @@
+{
+  "experiment": "T1_3a/jan_1",
+  "seed": 103,
+  "version": "3a",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": false,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": null,
+  "n_plots": 2,
+  "cost": {
+    "llm_calls": 1,
+    "prompt_tokens": 1634,
+    "completion_tokens": 1099,
+    "llm_seconds": 36.9,
+    "exec_seconds": 1.0,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": false,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 4,
+  "report": {
+    "overall": 0.903,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.933,
+      "correctness": 0.833,
+      "method": 0.857,
+      "plots": 1.0
+    },
+    "flags": [
+      "falsche Aussage im Text: strong_share_trend",
+      "trend not over the full years 2022-2025"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": false,
+        "json_keys": 1.0,
+        "n_sentences": 6,
+        "length_ok": 1.0,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.667,
+        "n_plots": 2,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 0,
+        "text_precision": null,
+        "text_json_consistency": null,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": true,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": false
+        },
+        "claims_score": 0.5,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": true,
+          "busiest_month_count": null,
+          "n_strong": null,
+          "strong_share_increasing": false
+        },
+        "text_fact_score": 0.5
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 2,
+        "files": [
+          {
+            "name": "monthly_flare_counts.png",
+            "bytes": 45397,
+            "std": 0.1571,
+            "ok": true
+          },
+          {
+            "name": "strong_flare_share_by_year.png",
+            "bytes": 38137,
+            "std": 0.0954,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 1.0
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 1,
+    "calls": 1,
+    "valid": 1,
+    "by_tool": {
+      "run_python": {
+        "calls": 1,
+        "valid": 1
+      }
+    },
+    "status": {
+      "ok": 1
+    },
+    "runs": 1,
+    "runs_failed": 0,
+    "recovered": null,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "submitted": false,
+    "ended_by": "single_turn",
+    "code_in_text": false,
+    "tool_call_as_text": false
+  }
+}

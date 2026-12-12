@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "<frozen runpy>", line 290, in run_path
+  File "<frozen runpy>", line 259, in _get_code_from_file
+  File "/code/code.py", line 86
+    report = f"Monthly flare counts show an evolution from February 2021 to February 2026. The busiest month is {str(busiest_month)} with {busiest_month_count} flares. There are {len(yearly_counts)} years of data with a total of {sum(yearly_counts['flares_per_year'])} flares. Strong flares (M or X class) account for a total of {n_strong} flares. The percentage of strong flares per year is as follows: {yearly_strong_percent}. The share of strong flares increases from year to year (2022-2025) is {strong_share_increasing}.
+             ^
+SyntaxError: unterminated string literal (detected at line 86)

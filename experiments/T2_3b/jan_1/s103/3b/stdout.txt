@@ -1,0 +1,6 @@
+The monthly number of flares has evolved from February 2021 to February 2026, with the busiest month being 2024-9 with 1724 flares.
+The number of flares per year is: {2024: 12330, 2025: 7662, 2023: 6469, 2022: 4787, 2026: 1134, 2021: 694}
+The number of strong flares is: 1637
+The percentage of strong flares per year is: {np.int32(2021): np.float64(4.178674351585014), np.int32(2022): np.float64(5.159807812826405), np.int32(2023): np.float64(5.394960581233575), np.int32(2024): np.float64(5.158150851581508), np.int32(2025): np.float64(3.86322109109893), np.int32(2026): np.float64(7.054673721340388)}
+The share of strong flares is increasing from year to year: False
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-9', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2024: 12330, 2025: 7662, 2023: 6469, 2022: 4787, 2026: 1134, 2021: 694}, 'n_strong': np.int64(1637), 'pct_strong_per_year': {np.int32(2021): np.float64(4.178674351585014), np.int32(2022): np.float64(5.159807812826405), np.int32(2023): np.float64(5.394960581233575), np.int32(2024): np.float64(5.158150851581508), np.int32(2025): np.float64(3.86322109109893), np.int32(2026): np.float64(7.054673721340388)}, 'strong_share_increasing': False}

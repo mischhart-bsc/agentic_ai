@@ -64,6 +64,59 @@ after an interruption, `--new` starts a further chain). Single conditions: `pyth
 After each run: `python analyze.py`, then read the error categories of the run in `PERFORMANCE_LOG.md` and
 `python analyze.py --trace <condition>/<run> 101` for one trace. Write the top errors into the table above before the next run.
 
+## Step 3: tool use (from 2026-12-02)
+
+Built on the **B4 setup** (task of `step1_baseline_v2`, `--schema`, `--shims`): only the hand-over changes. The model
+calls `run_python(code=...)` instead of answering with a code block. `run_python` is **stateless** (a fresh container
+per call, the same runner and shims as Step 1/2). A tool run writes new code per seed (no frozen v1), so it has no base
+run; it is compared with B4_strong (`compare_with`, same seeds, not paired). Reflection is deliberately NOT stacked
+underneath: first measure what tools alone do (T1-T4), then add the best of Step 2 in tool form (T5).
+
+Before T1: `python tools/smoke_tools.py` must report a native tool call (the model answers with the `tool_calls` field,
+not with text that looks like a call).
+
+| Run | Date | Command differs from the previous run by | Question | Compare with | Top errors we saw | Decision |
+|---|---|---|---|---|---|---|
+| T1 | 2026-12-02 | B4 setup, code handed over by the tool `run_python`, one turn, the result does not go back (3a) | How often are tools called correctly (valid JSON, right name and arguments)? | B4 | Run `jan_1`. Tool calls valid 4/5: s101 was rejected by Ollama (HTTP 500, arguments not valid JSON), now counted as `bad_json` / `invalid_tool_call` (first attempt of the run counted it as an infrastructure failure; code fixed, run deleted and repeated, same results). No seed answered with a code block as text. 2/5 run (s103, s104, both 100 % facts), crashes: s102 `KeyError: 0`, s105 `KeyError: 'year'`. `json_strict` 0/5: every script prints `print(f"RESULTS_JSON: {results}")` (Python dict, single quotes) instead of `json.dumps`, so the funnel stops at depth 4. Score 39.7 (B4/jan_1: 55.6), strict facts 40 % (B4/jan_1: 54 %) | Tool calling works with qwen3-4b (native `tool_calls`). Without feedback the tool alone brings nothing; the lower score comes from 2 vs 3 running seeds of newly generated code (not paired). Next: T2, the loop |
+| T2 | 2026-12-02 | T1 + loop: the result of every `run_python` call goes back, at most 6 turns (3b) | Does an automatic loop replace the one manual feedback round of R2 (2b)? Recovery rate, turns until success; is s102 (`datetime64` vs `str`) fixed now? | B4, R2 | Run `jan_1`. 5/5 run, tool calls valid 8/8, recovered 2/2: s101 after 3 runs (`Unknown format code 'd'` as in B4 s104, then `Length mismatch`, then ok), s103 after 2 (dtype error in `add`). 2.6 turns per seed, 10,391 tokens per seed (R2/jan_1: 9,702). Strict facts 85.7 % (R2/jan_1: 68.6 %, R3/jan_1: 85.7 %), score 82.9 (R2/jan_1: 70.4, R3/jan_1: 87.8). The whole gap to R3 is the funnel depth: `json_strict` 0/5 again (f-string dict, no `json.dumps` in any seed; R3: `json.dumps` in 5/5). Silent error not caught: s105 ran in turn 1 with wrong values (`n_months` 12, `busiest_month` 2021-09, shares 0 %) and the model stopped, because a run without traceback looks finished | The automatic loop replaces 2b (better than R2, as good as R3 in facts, similar cost). Two gaps remain: the printed results format (-> T3, `submit_results`) and wrong values without an error (-> T5, `check_results`). Hypothesis for the lost `json.dumps`: the code travels as a JSON string inside the tool call, nested quotes need escaping; not checked yet. 1 run, 5 seeds, not paired: a tendency |
+| T3 | 2026-12-02 | T2 + `submit_results(results, report)` as the last tool call; the script part of the prompt is the same as T2 (third attempt, see below) | Does a structured end remove the format error (`json_strict` 0/5 in T2)? | T2 | Run `jan_1`. Tool calls valid 26/26, no script calls a tool from the code (the fix worked). Only 1/5 runs: s102, s104, s105 fail 6 of 6 runs, mostly with the SAME error again and again (s104 `KeyError: 'pct_strong_per_year'` 5x in a row, s105 `KeyError: 'start_UTC.dt.year'` 5x, s102 `KeyError: 'year'` 4 of 6 runs); s103 `SyntaxError: unterminated string literal` 4 of 6 runs. Same error as the run before: 11 times (T2: 0). Submitted 0/5, so `json_strict` stays 0/5. Score 22.0, strict facts 17 %, 41,000 tokens per seed (T2: 82.9, 86 %, 10,400) | Goal not reached: the model rarely calls submit_results and ends with a text answer. The low score comes from seeds stuck on one error, not from the tool (T4 has the same tools + unused ones and scores 85.8): with 5 seeds the spread between conditions is as large as the effect. -> T6 targets the repeated error |
+| T4 | 2026-12-03 | T3 + 8 tools the task does not need (`--distractors 8`) | When does a larger tool set make the calls worse? | T3 | Run `jan_1`. Tool calls valid 13/13, 1 call of a useless tool (`get_current_time`) in 5 seeds. 5/5 run, strict facts 86 %, score 85.8, 17,200 tokens per seed. Submitted 1/5 (grounded 100 %). Same error as the run before: 0 | 8 extra tools do not hurt this model: almost never called, no invalid calls. That T4 scores far above T3 although it only ADDS unused tools shows the noise of 5 seeds: a small prompt change gives every seed a different first script. No test with 3 tools needed |
+| T5 | 2026-12-03 | T3 + the 2c fact check as tool `check_results` (supported / refuted / missing, max 1 call) | Is the combination better than our best system so far (R3)? | R3, T3 | Run `jan_1`. Tool calls valid 23/23. 5/5 run, strict facts 74 %, score 79.9 (R3/jan_1: 87.8, T2: 82.9), 32,600 tokens per seed (R3: 9,800). check_results used in 2/5 seeds, submitted 2/5 (both grounded 100 %, s101 100 % facts and depth 8, s103 86 %). Same error as the run before: 3 (longest streak 4) | Not better than R3 or T2 at 3x the tokens. The check is used rarely, because the model mostly ends with a text answer before it checks or submits. With 5 seeds no ranking among T2-T5 can be claimed |
+| T6 | – | T3 + a note in the tool answer when `run_python` fails with the same error as the run before (`--repeat-hint`; the note names the error and says the last change did not remove its cause, never the solution) | Does the loop get unstuck? T3 repeated the same error 11 times (up to 5 in a row). Because a run with the same seeds is deterministic, T6 is identical to T3 in every seed up to the first note: every difference comes from the note (paired) | T3 | | |
+
+**First attempt of T3-T5 (2026-12-02, deleted).** The `submit_results` variant of the prompt REPLACED the B4 output
+lines ("Print your findings", "print RESULTS_JSON") instead of adding to them. Every script then printed nothing
+("(nothing was printed)" in every tool answer), the model never saw its computed values and submitted invented ones:
+facts 0 % in all 15 seeds, e.g. T3 s102 `flares_per_year` 145, 198, 234, ... (true: 694, 4,787, 6,469, ...) and
+88 % strong flares (true: about 4-5 %). In T5 the check refuted every value; the model ran its script again, still saw
+no output and submitted the same invented numbers. A second change hidden in T3 (the printed output disappeared) broke
+the "one change per run" rule, so the runs were deleted. Fix: `submit_results` is added after the printed RESULTS_JSON
+(`step3_tools.py: RESULTS_SUBMIT`), and a new metric `grounded` (`src/tool_metrics.py`) measures which share of the
+submitted values had appeared in a printed output before the submit. Finding for the report: a tool to hand in results
+invites invented numbers when the values are not in the context; grounding matters more than the format.
+
+**Second attempt of T3-T5 (2026-12-02, deleted).** The scripts printed their results again, but the submit
+instruction stood in the list of SCRIPT requirements ("- After the script has run, call the tool submit_results ...").
+Two new error kinds that T1/T2 never had: `NameError: name 'submit_results' is not defined` (2x: the script called the
+tool as a Python function) and `SyntaxError: unterminated string literal` (7x: the report was built as a long string
+literal in the code, to hand it over). Failed script runs: T3 16/19 (T2: 3/8); tokens per seed about 29,000 (T2:
+10,400); score T3 53.0, T5 60.9, T4 51.4 (T2: 82.9). Where a seed submitted, the values were grounded (100 % in T4/T5)
+and the three T5 seeds that submitted reached 100 % facts and funnel depth 8. Distractors were almost ignored (1 call
+in 21). Fix: the script part of the prompt is now identical for every tool set (= T2); submit/check are only in the
+tool instructions, named as tools that "do not exist inside the Python script", and the model is told to copy
+`results` and `report` from the printed output. Checked before the third attempt: `tools/replay_step3.py` replays the
+real T1-T5 runs through the code (all 25 seeds identical, and two deliberate faults were caught), and
+`tools/probe_step3.py` runs one live seed before the real runs (`tools/run_step3_t3_t5.sh` starts with it).
+
+**Third attempt of T3-T5 (2026-12-02/03, kept).** Run with the fixed prompt after `tools/probe_step3.py` passed. Results in the rows above. Three findings for the report: (1) the fix worked (no tool called from the code, every submitted value grounded); (2) only 3 of 15 seeds end with submit_results (the others end with a text answer or hit the turn limit); (3) the loop can get stuck on one error (up to 5 times in a row), which is what decides most of the spread between the conditions. New metric `same_error_repeats` / `longest_error_streak` (`src/tool_metrics.py`), counted for every run.
+
+**First attempt of T6 (2026-12-03, deleted).** The note was first added to T2. T2 never repeats an error (`same_error_repeats` 0, known before the run), so the note never fired and the run was identical to T2 in every seed (same scripts, tokens and score 82.9): a third confirmation that runs are deterministic, no information on the note. T6 now builds on T3, where the repeated errors happen.
+
+**Noise.** All conditions use the seeds 101-105 (decision 2026-12-03: stay at 5 seeds). A repetition with the same seeds on the same machine gives the same result (T1 was run twice: identical), so it measures nothing. T3 and T4 differ only by 8 tools that are not used, yet score 22.0 and 85.8: differences between T conditions below about 30 points cannot be told from noise. What holds: the loop (3b) beats 3a and B4; tool calls are reliable (> 98 % valid); without visible values the model invents numbers.
+
+Note on T5: the check uses the same ground truth as the scoring (as in R3). As a tool the model could call it until
+everything is "supported", so the number of calls is limited (`--max-checks`); say this in the report.
+
 ## Decisions without a run
 
 Things we considered and decided, so that the reasons are written down. They have no run number because nothing was run.

@@ -46,6 +46,9 @@ def _creates_key(code, key):
     return False
 
 
+INVALID_CALL = "invalid tool call"     # Step 3: stderr of a seed whose tool calls were all invalid (step3_tools.py)
+
+
 def error_info(stderr, exit_code, code):
     """Type, message, line and category of the error that ended the script ({} if it ran fine)."""
     if exit_code == 0:
@@ -53,7 +56,7 @@ def error_info(stderr, exit_code, code):
     stderr = (stderr or "").strip()
     if exit_code is None:
         return {"error_type": None, "error_message": stderr[:200], "error_line": None,
-                "error_category": "no_code"}
+                "error_category": "invalid_tool_call" if stderr.startswith(INVALID_CALL) else "no_code"}
 
     # last line that is not indented = the exception line, e.g. "KeyError: 'date'"
     last = [l for l in stderr.splitlines() if l.strip() and not l.startswith(" ")]
@@ -545,12 +548,13 @@ def version_cost(version):
     }
 
 
-def evaluate_version(version, code, res=None, llm_error=None):
+def evaluate_version(version, code, res=None, llm_error=None, extra=None):
     """
     version    trace.Version that was just generated (and executed)
     code       the extracted code, or None if the answer had no code block
     res        result of run_code(), or None if nothing was executed
     llm_error  name of the exception if an LLM call failed (e.g. 'TimeoutError'); then nothing was executed
+    extra      more fields for result.json (Step 3: the tool-use metrics); they do not change the scoring
     """
     res = res or {"exit_code": None, "stdout": "", "stderr": llm_error or "no code block found"}
     stdout, stderr = res.get("stdout", ""), res.get("stderr", "")
@@ -579,6 +583,7 @@ def evaluate_version(version, code, res=None, llm_error=None):
     result["funnel"], result["funnel_depth"] = f["stages"], f["depth"]
     rq = report_quality(code, stdout, sorted(out_dir.glob("*.png")), result, out_dir)
     result["report"] = {k: rq[k] for k in ("overall", "dimensions", "flags", "details")}
+    result.update(extra or {})
     return version.write_result(result)
 
 

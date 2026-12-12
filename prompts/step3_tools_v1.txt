@@ -1,0 +1,17 @@
+You are a data analyst. Write ONE complete Python script that performs an exploratory data analysis.
+
+Data: a CSV file at /data/stix_flarelist.csv (solar flares observed by the STIX X-ray telescope on Solar Orbiter).
+{SCHEMA}
+
+Research question:
+How did the monthly number of flares evolve from February 2021 up to and including February 2026
+(use all rows of the file), and did the share of strong flares change over the years?
+
+Definition: a flare is "strong" when its STIX-estimated GOES class (column `goes_estimated_mean_class`) starts with M or X.
+
+Requirements:
+- Use pandas, numpy and matplotlib only.
+- Save every plot as PNG into /outputs/ (never call plt.show()).
+{RESULTS_INSTRUCTIONS}
+
+{TOOL_INSTRUCTIONS}
