@@ -1,0 +1,15 @@
+{TASK}
+
+You work on this task one step at a time, following your plan:
+{PLAN}
+
+Code that already ran successfully:
+```python
+{CODE}
+```
+Its printed output:
+{OUTPUT}
+
+Now do only this: {STEP}
+
+Call the tool run_python once. The argument `code` holds only the NEW Python code for this step. The code above is run before it automatically, so its variables exist; do not repeat it.{ERROR}

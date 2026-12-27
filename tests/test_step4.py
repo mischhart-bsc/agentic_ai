@@ -39,6 +39,44 @@ def test_plan_goes_into_the_loop_and_counts_as_cost():
         print(result["cost"])
 
 
+def test_json_plan_is_requested_checked_and_passed_on():
+    good = '{"steps": [{"step": 1, "action": "load", "columns": []}]}'
+    assert s4.check_plan(good) == (True, "ok")
+    for bad in ("1. load", "[]", "{}", '{"steps": []}', '{"steps": [{"step": 1, "action": "load"}]}'):
+        assert not s4.check_plan(bad)[0], bad
+    asked = {}
+
+    def plan(run, messages, label="llm_call", **kw):
+        asked.update(kw)
+        return good
+
+    fake, seen = scripted([("", [("run_python", {"code": GOOD})]), ("Done.", [])])
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.object(s4, "chat", plan), \
+            mock.patch.object(s3, "chat_tools", fake), mock.patch.object(runner.subprocess, "run", docker):
+        case = Case(make_exp(tmp, "P2", "4a", ["run_python"]), 101)
+        s4.run_planned(case, "TASK", schemas(["run_python"]), shims=True, fmt="json")
+        assert asked["response_format"] == {"type": "json_object"}
+        assert seen[0][0]["content"].endswith(good)
+        assert (case.dir / "4a" / "plan.json").exists() and (case.dir / "4a" / "plan_check.json").exists()
+
+
+def test_stepwise_keeps_working_code_and_retries_only_the_step():
+    plan = lambda run, messages, label="llm_call", **kw: '{"steps": [{"step": 1, "action": "load", "columns": []}]}'
+    fake, seen = scripted([("", [("run_python", {"code": "broken"})]),
+                           ("", [("run_python", {"code": GOOD})]),
+                           ("", [("run_python", {"code": "print('last')"})])])
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.object(s4, "chat", plan), \
+            mock.patch.object(s4, "chat_tools", fake), mock.patch.object(runner.subprocess, "run", docker):
+        case = Case(make_exp(tmp, "P3", "4a", ["run_python"]), 101)
+        result = s4.run_stepwise(case, "TASK", "TASK", schemas(["run_python"]), shims=True)
+        assert "Your last code for this step" in seen[1][0]["content"]          # retry sees the error
+        assert "broken" not in seen[2][0]["content"] and GOOD.strip() in seen[2][0]["content"]
+        assert result["exit_code"] == 0                                         # old code + last step together
+        assert result["tool_use"]["turns"] == 3 and result["tool_use"]["runs_failed"] == 1
+
+
 if __name__ == "__main__":
+    test_stepwise_keeps_working_code_and_retries_only_the_step()
     test_plan_goes_into_the_loop_and_counts_as_cost()
+    test_json_plan_is_requested_checked_and_passed_on()
     print("ok")

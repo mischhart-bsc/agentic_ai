@@ -5,6 +5,16 @@ run, count the errors, fix the most frequent one, run again. `PERFORMANCE_LOG.md
 numbers; the "Run log" below records, for each run, the command, what changed against the previous run
 and which errors we saw.
 
+## Summary so far (2026-12-27)
+
+| Step | What we tried | What we learned | Why we went on |
+|---|---|---|---|
+| 1 Baseline (B1-B4) | one prompt; added schema, shims, definition of "strong" one at a time | each addition helped; 3 of 5 seeds of B4 (`vanessa_1`) still crash | crashes show in the traceback -> reflection |
+| 2 Reflection (R1-R3) | the model reviews its code, then also sees the output, then a fact check | seeing the output (R2) brings the big gain; R3 adds little | Step 3, tools on the B4 task |
+| 3 Tool use (T1-T6) | `run_python` without and with a loop, more tools, a hint | the loop (T2) beats T1 and B4, but not R2 on `vanessa_1` (57.8 vs 67.1); adding more tools (T3-T6) gives nothing we can tell apart from noise | planning needs a loop -> build on T2 |
+| 4 Planning (P1-P3) | a plan as text, as JSON, then executed step by step | a plan in the prompt did not help (33.7, 47.1 vs T2 57.8); step by step did (75.4, `vanessa_1`), at much higher cost | P3 is the best measured system -> Step 5 builds on it |
+| 5 Multi-agent | roles: data preparer, analyst, critic; fixed order (5a), then a manager (5b) | open | open |
+
 ## Group work: who ran what
 
 This is a group project of Vanessa, Mischa and Jan, and each of us runs experiments on their own computer. Every result
@@ -56,6 +66,8 @@ Success score 0-100, mean over the 5 seeds of a run. Source: `PERFORMANCE_LOG.md
 | T5_check | T3 + `check_results` | 55.2 | – | 79.9 | 67.6 |
 | T6_submit_hint | T3 + note on a repeated error | 69.6 | – | 22.0 | 45.8 |
 | P1_plan_text | T2 + free-text plan before the loop | 33.7 | – | – | 33.7 |
+| P2_plan_json | P1, but the plan is JSON | 47.1 | – | – | 47.1 |
+| P3_steps | P2, one model call per plan step | 75.4 | – | – | 75.4 |
 
 Mischa's R1 and R2 are incomplete: the other seeds have no score because of LLM timeouts or because they were not run. Their
 scores, and the means that contain them, are only a hint.
@@ -71,7 +83,7 @@ automatically. Prompt, schema, shims, level and tools come from the existing con
 | Repeat one baseline condition | `python step1_baseline.py --exp B4_strong --repeat` |
 | Repeat one reflection condition | `python step2_reflection.py --exp R2_2b --base B4_strong/<person>_<n> --repeat` (use your OWN B4 run, e.g. `B4_strong/vanessa_1` for Vanessa) |
 | Repeat one tool condition | `python step3_tools.py --exp T2_3b --repeat` (before your first one: `python tools/smoke_tools.py`) |
-| Repeat the planning condition | `python step4_planning.py --exp P1_plan_text --repeat` |
+| Repeat a planning condition | `python step4_planning.py --exp P1_plan_text --repeat` (P2: `--exp P2_plan_json --plan json`, P3: `--exp P3_steps --stepwise`) |
 | Continue an interrupted run | the same command without `--repeat` |
 | Rebuild `PERFORMANCE_LOG.md` | `python analyze.py` |
 | Read one trace | `python analyze.py --trace <condition>/<run> 101` |
@@ -185,6 +197,18 @@ everything is "supported", so the number of calls is limited (`--max-checks`); s
 | Run | Date | Command differs from the previous run by | Top errors we saw | Decision |
 |---|---|---|---|---|
 | P1 | 2026-12-27 | T2 + one call before the loop: the model writes a free-text plan, which is added to the task prompt (`step4_planning.py`, `prompts/step4_plan_v1.txt`). Question: does the plan cover what the data needs, is it followed, does it reduce wrong values? Compared with: T2 | Run `vanessa_1`. 2/5 run (T2: 4/5). 18 of 20 script runs failed (`SyntaxError` 8, `KeyError` 8, `AttributeError` 2). Score 33.7 (T2: 57.8), strict facts 26 % (T2: 51 %), 33,800 tokens per seed (T2: 20,100). No plan mentions that 2021 and 2026 are partial years; s101 and s105 restrict the strong-flare shares to 2022-2025, and the result of s105 follows that (2021 and 2026 missing) | A free-text plan did not help and cost more (1 run, 5 seeds: a tendency, not a proof). **Next: P2, the same plan as JSON** (structured output, asked for by the handout) |
+| P2 | 2026-12-27 | P1, but the plan is one JSON object with `step`, `action`, `columns` (`--plan json`, `prompts/step4_plan_v2.txt`, Ollama JSON mode). Question: does structured output help? Compared with: P1, T2 | Run `vanessa_1`. Valid JSON 5/5, but in s104 the model closed the `steps` list after the first step: the second step it wrote is lost. Our format check (`check_plan`) did not notice. 3/5 run (P1: 2/5, T2: 4/5). 11 of 14 script runs failed (`AttributeError` 8, `KeyError` 2, `SyntaxError` 1). Score 47.1 (P1: 33.7, T2: 57.8), strict facts 40 %, 29,200 tokens per seed | Better than P1, still below T2 (1 run, 5 seeds: not beyond the noise). A plan in the prompt did not help in either form; most failures are in date handling and syntax. **Next: P3, one model call per plan step** (the handout asks for steps as a sequence of model calls) |
+| P3 | 2026-12-27 | P2, but every plan step is its own model call; code that ran is kept and new code is run behind it (at most 10 steps plus a fixed last step, 3 tries each; `--stepwise`, `prompts/step4_step_v1.txt`). Question: does executing the plan step by step help? Compared with: P2, T2 | Run `vanessa_1`. 5/5 run (P2: 3/5, T2: 4/5). 21 of 62 script runs failed, but the loop got past them. Score 75.4 (P2: 47.1, T2: 57.8, R3: 69.2), strict facts 71 % (T2: 51 %), 77,400 tokens per seed (P2: 29,200, T2: 20,100). The model mostly rewrote the whole script in every step although asked for the new code only. s104 ran only one plan step (broken JSON list, as in P2) and reached 3/7 facts | Executing the plan step by step gave our best score on `vanessa_1`, at 4x the tokens of T2 (1 run, 5 seeds: the lead over R3 is inside the noise). Step 4 finished. **Next: Step 5 (multi-agent), building on P3** (code that ran is kept and handed on) and compared with it |
+
+## Step 5: Multi-agent (design before coding, 2026-12-27)
+
+| Role | Task | Tool | Aimed at |
+|---|---|---|---|
+| Data preparer | load the CSV, convert types, add the columns the analysis needs | `run_python` | date and column errors |
+| Analyst | results, plots, report, on top of the preparer's code | `run_python` | the task itself |
+| Critic | check code and output for completeness and consistency; may send back once | none | wrong values without an error |
+
+5a: fixed order preparer -> analyst -> critic -> at most one revision by the analyst. 5b (later): a manager decides which role works next and what its job is. The critic gets no ground truth; no prompt names a known error. Compared with the best single-agent system (P3).
 
 ## Decisions without a run
 
@@ -200,6 +224,12 @@ Things we considered and decided, so that the reasons are written down. They hav
 | 2026-11-10 | Which years count in `flares_per_year` and `pct_strong_per_year`: all six or only full years 2022-2025 | **All six years (2021-2026) count.** No change to the prompt, the ground truth or the checker | The research question asks for Feb 2021 up to and including Feb 2026 and says "use all rows of the file", so 2021 and 2026 are part of the answer. A run that leaves them out (B4 s101, s103) made an error: it filtered on its own. `strong_share_increasing` stays tied to the full years 2022-2025 |
 | 2026-12-02 | What Step 3 builds on: the best reflection system (R2/R3) or the B4 baseline | **B4 setup** (`step1_baseline_v2`, `--schema`, `--shims`) | Only the hand-over changes, so a difference can be attributed to the tool. Reflection on top would add a second change; its fact check comes back later as a tool (T5) |
 | 2026-12-27 | Which system Step 4 (planning) builds on: R2/R3 (reflection) or one of T2-T6 | **T2_3b** | Planning executes steps as model calls and needs a loop that feeds results back; reflection has no such loop. T2 is the simplest loop: one tool, so a change in P1 can be attributed to the plan. Chosen by design, not by score (T2-T6 cannot be ranked) |
+
+## Open points (2026-12-27)
+
+- The LLM judge (`src/judge.py`) has not run and is not validated against our own ratings (the handout requires it).
+- Limitation: the score does not check what a plot shows, only that the file is readable and has a title and axes (P3 s105 shows 6 of 61 months without any effect on the score).
+- The score weights (35/15/15/10/25) are not justified anywhere beyond the general reasoning of 2026-11-25: to be discussed in the group.
 
 ## Prompts kept
 
