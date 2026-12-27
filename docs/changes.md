@@ -55,6 +55,7 @@ Success score 0-100, mean over the 5 seeds of a run. Source: `PERFORMANCE_LOG.md
 | T4_d8 | T3 + 8 tools the task does not need | 64.6 | – | 85.8 | 75.2 |
 | T5_check | T3 + `check_results` | 55.2 | – | 79.9 | 67.6 |
 | T6_submit_hint | T3 + note on a repeated error | 69.6 | – | 22.0 | 45.8 |
+| P1_plan_text | T2 + free-text plan before the loop | 33.7 | – | – | 33.7 |
 
 Mischa's R1 and R2 are incomplete: the other seeds have no score because of LLM timeouts or because they were not run. Their
 scores, and the means that contain them, are only a hint.
@@ -70,6 +71,7 @@ automatically. Prompt, schema, shims, level and tools come from the existing con
 | Repeat one baseline condition | `python step1_baseline.py --exp B4_strong --repeat` |
 | Repeat one reflection condition | `python step2_reflection.py --exp R2_2b --base B4_strong/<person>_<n> --repeat` (use your OWN B4 run, e.g. `B4_strong/vanessa_1` for Vanessa) |
 | Repeat one tool condition | `python step3_tools.py --exp T2_3b --repeat` (before your first one: `python tools/smoke_tools.py`) |
+| Repeat the planning condition | `python step4_planning.py --exp P1_plan_text --repeat` |
 | Continue an interrupted run | the same command without `--repeat` |
 | Rebuild `PERFORMANCE_LOG.md` | `python analyze.py` |
 | Read one trace | `python analyze.py --trace <condition>/<run> 101` |
@@ -182,7 +184,7 @@ everything is "supported", so the number of calls is limited (`--max-checks`); s
 
 | Run | Date | Command differs from the previous run by | Top errors we saw | Decision |
 |---|---|---|---|---|
-| P1 | 2026-12-27 | T2 + one call before the loop: the model writes a free-text plan, which is added to the task prompt (`step4_planning.py`, `prompts/step4_plan_v1.txt`). Question: does the plan cover what the data needs, is it followed, does it reduce wrong values? Compared with: T2 | open | open |
+| P1 | 2026-12-27 | T2 + one call before the loop: the model writes a free-text plan, which is added to the task prompt (`step4_planning.py`, `prompts/step4_plan_v1.txt`). Question: does the plan cover what the data needs, is it followed, does it reduce wrong values? Compared with: T2 | Run `vanessa_1`. 2/5 run (T2: 4/5). 18 of 20 script runs failed (`SyntaxError` 8, `KeyError` 8, `AttributeError` 2). Score 33.7 (T2: 57.8), strict facts 26 % (T2: 51 %), 33,800 tokens per seed (T2: 20,100). No plan mentions that 2021 and 2026 are partial years; s101 and s105 restrict the strong-flare shares to 2022-2025, and the result of s105 follows that (2021 and 2026 missing) | A free-text plan did not help and cost more (1 run, 5 seeds: a tendency, not a proof). **Next: P2, the same plan as JSON** (structured output, asked for by the handout) |
 
 ## Decisions without a run
 

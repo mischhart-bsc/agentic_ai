@@ -1,0 +1,29 @@
+{
+  "id": "P1_plan_text",
+  "level": "4a",
+  "base": null,
+  "change": "T2 + a free-text plan written before the loop",
+  "note": "",
+  "data_context": "schema",
+  "runner_shims": true,
+  "shim_hash": "sha256:8bda74ec8201",
+  "model": "qwen3-4b-instruct-16k",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "prompts": {
+    "generate": "sha256:0b32981584c3",
+    "schema": "sha256:b445db2c809c",
+    "tools": "sha256:64155ddaf67b",
+    "plan": "sha256:c991c1efad8f",
+    "follow": "sha256:205ddd04a4b3"
+  },
+  "tool_setup": {
+    "tools": [
+      "run_python"
+    ],
+    "distractors": 0,
+    "max_iter": 6,
+    "max_checks": 0
+  },
+  "compare_with": "T2_3b"
+}
