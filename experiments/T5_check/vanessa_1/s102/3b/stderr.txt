@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "<frozen runpy>", line 290, in run_path
+  File "<frozen runpy>", line 259, in _get_code_from_file
+  File "/code/code.py", line 61
+    report = f"From February 2021 to February 2026, the monthly number of solar flares showed a peak in {busiest_month_str} with {busiest_month_count} flares. The total number of flares per year is as follows: {flares_per_year}. A total of {n_strong} flares were strong (classified as M or X in GOES). The percentage of strong flares per year was {pct_strong_per_year}. The share of strong flares increased from year to year across 2022-2025: {strong_share_increasing}.")
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+SyntaxError: unmatched ')'
