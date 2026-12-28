@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "4-10 keV"
+    ],
+    "goal": "Examine whether there is a strong correlation between the GOES-equivalent flux and the 4-10 keV X-ray count to assess if the estimated flux aligns with the measured intensity in the 4-10 keV band.",
+    "question": "Does the GOES-equivalent flux closely match the observed 4-10 keV X-ray intensity, and is there a consistent relationship between the two metrics across flares?",
+    "title": "Correlation Between GOES Flux and 4-10 keV Intensity",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether flares occurring at specific positions (in arcseconds from the solar disk center) are more likely to be strong (M or X class), to explore if flare location influences strength or detection.",
+    "question": "Are strong flares (M or X class) more likely to occur at specific positions on the Sun, such as near the disk center or at the edges, and does this correlate with position data?",
+    "title": "Flare Strength by Location on the Sun",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Location on the Sun",
+      "question": "Are strong flares (M or X class) more likely to occur at specific positions on the Sun, such as near the disk center or at the edges, and does this correlate with position data?",
+      "kind": "comparison",
+      "goal": "Determine whether flares occurring at specific positions (in arcseconds from the solar disk center) are more likely to be strong (M or X class), to explore if flare location influences strength or detection. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether strong flares (M or X class) are more likely to occur at specific positions on the Sun, such as near the disk center or at the edges, by analyzing the distribution of flare positions in arcseconds from the disk center.",
+    "question": "Are strong flares (M or X class) more frequently observed at specific locations on the Sun, such as near the disk center or at the edges, and does this suggest a spatial preference in flare occurrence?",
+    "title": "Strong Flares by Position on the Sun",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "4-10 keV"
+    ],
+    "goal": "Examine whether there is a consistent relationship between the GOES-equivalent flux and the 4-10 keV X-ray count, to validate if the STIX-derived flux estimates align with the observed intensity in the 4-10 keV band and whether the measurements are reliable across different flare events.",
+    "question": "Do the GOES-equivalent flux estimates from STIX match the observed 4-10 keV X-ray intensity, and is there a clear correlation that supports the accuracy of the STIX measurements in estimating flare strength?",
+    "title": "Validation of STIX Flux Estimates Against 4-10 keV Observations",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

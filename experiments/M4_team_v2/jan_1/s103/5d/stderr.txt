@@ -1,0 +1,13 @@
+@@DATA@@flares_per_month_lineplot.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+@@DATA@@share_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+@@DATA@@median_4_10_kev_by_strength_class.png|[]
+@@DATA@@flux_vs_distance.png|[]
+/code/code.py:346: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  median_y_pos_by_group = valid_df[y_pos_col].groupby(distance_groups).median()
+@@DATA@@flare_position_vs_distance.png|[]
+/code/code.py:422: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  plt.tight_layout()
+@@DATA@@median_4_10_kev_by_distance.png|[]
+<string>:177: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+/code/code.py:425: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  plt.savefig("/outputs/median_4_10_kev_by_distance.png")

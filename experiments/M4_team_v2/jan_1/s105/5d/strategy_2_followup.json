@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count for each GOES class (e.g., A, B, C, M, X), to see if higher class flares consistently show higher X-ray counts across the full range of flare strength.",
+    "question": "Do stronger flares (as defined by GOES class) consistently show higher 4-10 keV X-ray counts, or is there a threshold beyond which the signal drops or plateaus?",
+    "title": "Flare Strength vs. 4-10 keV Count: Is There a Threshold?",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the median GOES class of flares in different heliographic longitude bins (e.g., 0° to 30°, 30° to 60°, etc.), to determine if certain solar longitudes are more prone to strong flares.",
+    "question": "Are strong flares (M/X class) more common in specific heliographic longitudes, such as near the solar disk center or at the limbs?",
+    "title": "Strong Flares by Solar Longitude: Is There a Regional Bias?",
+    "refused": "",
+    "job": {
+      "title": "Strong Flares by Solar Longitude: Is There a Regional Bias?",
+      "question": "Are strong flares (M/X class) more common in specific heliographic longitudes, such as near the solar disk center or at the limbs?",
+      "kind": "comparison",
+      "goal": "Compare the median GOES class of flares in different heliographic longitude bins (e.g., 0° to 30°, 30° to 60°, etc.), to determine if certain solar longitudes are more prone to strong flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count for strong flares grouped by heliographic longitude bins, to test whether flare intensity varies systematically with solar longitude, beyond just disk center or limb effects.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does their 4-10 keV intensity differ systematically across those regions?",
+    "title": "Strong Flares by Heliographic Longitude: Intensity Variation",
+    "refused": "",
+    "job": {
+      "title": "Strong Flares by Heliographic Longitude: Intensity Variation",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does their 4-10 keV intensity differ systematically across those regions?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count for strong flares grouped by heliographic longitude bins, to test whether flare intensity varies systematically with solar longitude, beyond just disk center or limb effects. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

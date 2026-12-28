@@ -1,0 +1,65 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to understand how flare intensity in lower energy bands correlates with higher energy responses.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_kev_stats (6 entries):
+  count: 33076
+  min: 3.032
+  25%: 3.237
+  median: 3.505
+  75%: 3.988
+  max: 7.435
+log_10_15_kev_stats (6 entries):
+  count: 33076
+  min: 1.69
+  25%: 2.223
+  median: 2.525
+  75%: 3.036
+  max: 5.677
+
+Investigate whether the distance of Solar Orbiter from the Sun affects the observed strength of flares, by comparing strong flares at different orbital distances. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+strong_flare_count (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_kev_by_flare_type (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Determine whether flares of different GOES classes occur more frequently at specific heliographic longitudes, revealing a potential spatial pattern in flare occurrence. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+strong_flare_count (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_kev_by_flare_type (2 entries):
+  strong: 270803
+  other: 3087
+  the largest is 87.7 times the smallest: a large difference
+
+Examine how the 4-10 keV X-ray intensity varies across different GOES classes to understand the relationship between flare strength and X-ray emissions in the general energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+strong_flare_count (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_kev_by_flare_type (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+

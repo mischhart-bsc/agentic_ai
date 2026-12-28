@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compare the distribution of 4-10 keV counts across different GOES class categories (e.g., B, C, M, X) to see how intensity varies between flare classes within the strong flares (M/X), revealing whether the strength distribution is consistent or asymmetric.",
+    "question": "How does the intensity of flares (measured by 4-10 keV counts) vary across different GOES classes (e.g., M1, M5, X1, X3), and is there a clear pattern in the intensity increase from weaker to stronger classes?",
+    "title": "Intensity Distribution by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Examine how flare position (in arcseconds from disk center) varies with Solar Orbiter's distance from the Sun, to check whether the observed flare intensity or position is systematically distorted at different distances.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the accuracy or apparent position of flares, and does this impact the observed flare distribution on the solar disk?",
+    "title": "Flare Position Bias by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Position Bias by Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the accuracy or apparent position of flares, and does this impact the observed flare distribution on the solar disk?",
+      "kind": "relationship",
+      "goal": "Examine how flare position (in arcseconds from disk center) varies with Solar Orbiter's distance from the Sun, to check whether the observed flare intensity or position is systematically distorted at different distances.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity of M/X-class flares, grouped by Solar Orbiter's distance from the Sun, to assess whether flare strength varies systematically with orbital distance.",
+    "question": "Does the strength of strong flares (M/X-class) change as Solar Orbiter moves closer or farther from the Sun, and is this variation consistent across flare classes?",
+    "title": "Strong Flare Intensity by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Intensity by Solar Orbiter Distance",
+      "question": "Does the strength of strong flares (M/X-class) change as Solar Orbiter moves closer or farther from the Sun, and is this variation consistent across flare classes?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV intensity of M/X-class flares, grouped by Solar Orbiter's distance from the Sun, to assess whether flare strength varies systematically with orbital distance. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

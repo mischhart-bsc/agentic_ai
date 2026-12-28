@@ -1,0 +1,34 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+
+
+Determine whether the distance of Solar Orbiter from the Sun correlates with the strength of flares observed, indicating potential observational biases. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+Rank Correlation Between Solar Orbiter Distance and Flare Flux: 0.4384 (moderate relationship)
+Median Flare Flux by Solar Orbiter Distance Quartile (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+
+Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, revealing a potential spatial pattern in flare occurrence and intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+

@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median flare flux and its distribution by heliographic longitude, grouped by flare strength (M/X vs. other), to test whether strong flares occur more frequently at specific longitudes and whether flux varies systematically with solar longitude.",
+    "question": "Do strong flares (M/X class) occur more often at specific heliographic longitudes, and does their measured flux correlate with solar longitude?",
+    "title": "Flare strength and solar longitude distribution",
+    "refused": "",
+    "job": {
+      "title": "Flare strength and solar longitude distribution",
+      "question": "Do strong flares (M/X class) occur more often at specific heliographic longitudes, and does their measured flux correlate with solar longitude?",
+      "kind": "comparison",
+      "goal": "Compute the median flare flux and its distribution by heliographic longitude, grouped by flare strength (M/X vs. other), to test whether strong flares occur more frequently at specific longitudes and whether flux varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "solo_position_AU_distance",
+      "att_in"
+    ],
+    "goal": "Compare the median 4-10 keV count rate by Solar Orbiter's distance from the Sun, stratified by whether the attenuator was inserted during the flare, to assess whether instrument attenuation or orbital distance introduces bias in measurements of strong flares.",
+    "question": "Does the presence of the protective attenuator during a flare reduce measured X-ray counts, and does this effect vary with Solar Orbiter's distance from the Sun?",
+    "title": "Impact of attenuator and distance on measured flare intensity",
+    "refused": "",
+    "job": {
+      "title": "Impact of attenuator and distance on measured flare intensity",
+      "question": "Does the presence of the protective attenuator during a flare reduce measured X-ray counts, and does this effect vary with Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV count rate by Solar Orbiter's distance from the Sun, stratified by whether the attenuator was inserted during the flare, to assess whether instrument attenuation or orbital distance introduces bias in measurements of strong flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "solo_position_AU_distance",
+        "att_in"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

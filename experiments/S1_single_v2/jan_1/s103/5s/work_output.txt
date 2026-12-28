@@ -1,0 +1,56 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray counts to understand how energy band measurements correlate and whether higher-energy flares are consistently stronger.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_kev_distribution (8 entries):
+  count: 33076
+  mean: 3.71
+  std: 0.6445
+  min: 3.032
+  25%: 3.237
+  50%: 3.505
+  75%: 3.988
+  max: 7.435
+log_10_15_kev_distribution (8 entries):
+  count: 33076
+  mean: 2.723
+  std: 0.6652
+  min: 1.69
+  25%: 2.223
+  50%: 2.525
+  75%: 3.036
+  max: 5.677
+
+Determine whether the distance of the Solar Orbiter from the Sun influences the strength or frequency of observed flares by comparing flare classes at different orbital distances. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_flux_distance: 0.4384 (moderate relationship)
+median_flux_by_distance_group, index (33076 entries):
+  largest: 33075 (33075), smallest: 0 (0)
+median_flux_by_distance_group, distance_group (33076 entries):
+  largest: 32 (3), smallest: 1049 (0)
+median_flux_by_distance_group, median_flux (33076 entries):
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07)
+
+Determine whether flares occurring on the Earth-facing side of the Sun are systematically stronger (higher GOES flux) than those on the far side, by comparing the distribution of GOES flux across Earth-facing and far-side flares.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_earth_facing: 1e-06
+median_flux_far_side: 1e-06
+rank_correlation_flux_visibility: 0.003792 (no relationship)
+
+Compare the distribution of GOES-estimated flux for flares visible from Earth versus those on the far side of the Sun to determine whether strong flares are systematically more likely to occur on the Earth-facing side of the Sun, and whether this introduces a bias in observational data.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+

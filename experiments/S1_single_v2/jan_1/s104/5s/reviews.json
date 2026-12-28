@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Effect of Solar Orbiter's Distance on Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

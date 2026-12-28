@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon"
+    ],
+    "goal": "Examine whether strong flares (M/X class) occur more frequently or at higher fluxes at specific heliographic longitudes, and whether the median flux varies systematically across longitudes.",
+    "question": "Do strong flares (M/X class) show a pattern in heliographic longitude, such as clustering at specific longitudes, and is there a relationship between longitude and flare strength?",
+    "title": "Flare Strength by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Investigate whether the strength of flares increases with Solar Orbiter's distance from the Sun, and whether the moderate rank correlation observed is consistent across different flare classes.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the measured strength of solar flares, and is this effect stronger for strong (M/X) flares than for weaker ones?",
+    "title": "Flare Strength vs Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lat"
+    ],
+    "goal": "Examine whether flares at higher heliographic latitudes are stronger or more frequent, as latitude may influence solar activity and flare occurrence.",
+    "question": "Do flares at higher heliographic latitudes (e.g., polar regions) have higher GOES-equivalent fluxes or occur more frequently than those at lower latitudes?",
+    "title": "Flare Strength by Heliographic Latitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether strong flares (M/X class) are more likely to occur on the Earth-facing side of the Sun, which may affect observational completeness and bias in recorded data.",
+    "question": "Are strong flares (M/X class) disproportionately observed on the Earth-facing side of the Sun, due to visibility constraints?",
+    "title": "Visibility Bias in Strong Flares",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lat"
+    ],
+    "goal": "Examine whether flares at higher heliographic latitudes have significantly higher GOES-equivalent fluxes, as latitude may influence the magnetically active regions and flare strength.",
+    "question": "Do flares occurring at higher heliographic latitudes have stronger GOES-equivalent fluxes than those at lower latitudes? Is there a systematic trend in flare strength with increasing latitude?",
+    "title": "Flare Strength by Heliographic Latitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether strong flares (M/X class) are more likely to occur on the Earth-facing side of the Sun, which could introduce a bias in observational records due to visibility constraints.",
+    "question": "Are strong flares (M/X class) disproportionately observed on the Earth-facing side of the Sun, leading to an underrepresentation of far-side flares in the data?",
+    "title": "Visibility Bias in Strong Flares",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  }
+]
