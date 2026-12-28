@@ -24,12 +24,28 @@ Broader report: add `--eda` (new condition), e.g.
 
 ### Step 5d: multi-agent with feedback (M4)
 ```
-python step5_team.py --exp M4_team --change "strategist with column meanings and follow-ups, critic after every analysis"
-python tools/side_by_side.py B4_strong P3_steps M4_team --seed 101 --blind      # read and rate the reports without knowing which is which
+python step5_team.py --exp M4_team_v2 --change "M4_team, corrected report()"
+python tools/side_by_side.py B4_strong P3_steps M4_team_v2 --seed 101 --blind      # read and rate the reports without knowing which is which
 ```
 Seed folder `5d/`: `report.html`, `strategy_1.json`, `strategy_2_followup.json`, `reviews.json` (every answer of the critic).
 
+### Step 5s: one agent in the harness of M4 (S1)
+```
+python step5_single.py --exp S1_single_v2 --change "M4 with one agent: one identity, one shared memory, checks its own work"
+python tools/side_by_side.py M4_team_v2 S1_single_v2 --seed 102 --blind
+```
+Same steps, instructions, checks and number of analyses as M4; the roles are the only difference. Seed folder `5s/`, same files as `5d/`.
+
 In the seed folder `5c/`: `plan.json`, `failed_jobs.txt` (jobs left out or unverified), `work_output.txt`, `critique.json`.
+
+### All missing runs in one go (every member)
+```
+git pull
+python tools/run_missing.py --dry-run     # what is done, what is missing for you
+python tools/run_missing.py               # runs it; same command again = continue
+```
+Main versions (one per step) are run by all three, small changes once by the person responsible (`OWNER` in the script). Needs pandas 3 (the schema
+in the prompts depends on it) and both Docker images. Commit only your run folders; one person runs `analyze.py`.
 
 ## Experiments: condition -> run -> seed
 Every result belongs to a **condition** (WHAT is tested: one step and one change, e.g. `B4_strong`) and to one

@@ -1,0 +1,26 @@
+@@DATA@@monthly_flare_trend.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+@@DATA@@share_of_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+@@DATA@@logarithm_4_10_vs_10_15_kev_distribution.png|[]
+@@DATA@@flux_vs_distance_solo.png|[]
+/code/code.py:239: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  strong_flares['hgs_lon_bin'] = pd.cut(strong_flares['hgs_lon'], bins=lon_bins, labels=lon_labels, right=False, include_lowest=True)
+/code/code.py:240: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  other_flares['hgs_lon_bin'] = pd.cut(other_flares['hgs_lon'], bins=lon_bins, labels=lon_labels, right=False, include_lowest=True)
+/code/code.py:247: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  strong_median_flux = strong_flares.groupby('hgs_lon_bin')['goes_estimated_mean_flux'].median()
+/code/code.py:248: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  other_median_flux = other_flares.groupby('hgs_lon_bin')['goes_estimated_mean_flux'].median()
+@@DATA@@flare_count_by_heliographic_longitude.png|[[35.0, 46.0, 39.0, 24.0, 26.0, 27.0, 48.0, 74.0, 30.0, 27.0, 45.0, 32.0, 29.0, 32.0, 29.0, 33.0, 43.0, 31.0, 22.0, 22.0, 31.0, 37.0, 45.0, 49.0, 65.0, 70.0, 74.0, 75.0, 38.0, 41.0, 56.0, 59.0, 37.0, 36.0, 33.0, 30.0, 672.0, 700.0, 655.0, 685.0, 688.0, 749.0, 1057.0, 1204.0, 881.0, 769.0, 680.0, 764.0, 689.0, 720.0, 640.0, 710.0, 752.0, 675.0, 665.0, 703.0, 716.0, 742.0, 747.0, 942.0, 1224.0, 1495.0, 1285.0, 917.0, 813.0, 855.0, 714.0, 825.0, 774.0, 689.0, 624.0, 710.0]]
+/code/code.py:305: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  strong_median_flux = strong_flares.groupby('hpc_x_solo_bin')['goes_estimated_mean_flux'].median()
+/code/code.py:306: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  other_median_flux = other_flares.groupby('hpc_x_solo_bin')['goes_estimated_mean_flux'].median()
+@@DATA@@flare_count_and_median_flux_by_hpc_x_solo.png|[[0.0, 0.0, 0.0, 0.0, nan], [0.0, 0.0, 0.0, 0.0, nan], [23.0, 790.0, 633.0, 24.0, 0.0, 958.0, 13853.0, 13018.0, 1300.0, 0.0]]

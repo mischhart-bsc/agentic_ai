@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "hgs_lat",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Examine whether flares at higher heliographic latitudes are associated with stronger emission in terms of GOES flux, as higher latitudes are known to host more active solar regions.",
+    "question": "Do flares occurring at higher heliographic latitudes have significantly higher GOES fluxes than those at lower latitudes?",
+    "title": "Heliographic Latitude and Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Investigate whether flares occurring at specific positions on the solar disk (as seen from Solar Orbiter) are correlated with stronger flare classes, to assess observational biases due to viewing angle.",
+    "question": "Are strong flares (M/X class) more likely to occur at specific off-disk positions, such as near the edges or at specific longitudes, compared to the center?",
+    "title": "Flare Strength and Solar Disk Position",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength and Solar Disk Position",
+      "question": "Are strong flares (M/X class) more likely to occur at specific off-disk positions, such as near the edges or at specific longitudes, compared to the center?",
+      "kind": "comparison",
+      "goal": "Investigate whether flares occurring at specific positions on the solar disk (as seen from Solar Orbiter) are correlated with stronger flare classes, to assess observational biases due to viewing angle. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine whether strong flares (M/X class) are more likely to occur at specific off-disk positions, such as near the edges of the solar disk, as seen from Solar Orbiter, to assess observational biases due to viewing angle.",
+    "question": "Are strong flares more frequently observed at the edges of the solar disk (as seen from Solar Orbiter) compared to the center, and does this indicate a directional bias in flare occurrence or detection?",
+    "title": "Strong Flares and Off-Disk Solar Position (hpc_x_solo)",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Examine whether flares at higher heliographic latitudes are associated with stronger GOES fluxes, as higher latitudes are known to host more active solar regions and may produce more powerful flares.",
+    "question": "Do flares occurring at higher heliographic latitudes have significantly higher GOES fluxes than those at lower latitudes?",
+    "title": "Heliographic Latitude and Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

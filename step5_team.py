@@ -239,7 +239,7 @@ class Team(s5.Team):
         for _ in range(3):
             left = n - len(jobs)
             data = self.ask_json("strategist", s5.fill(
-                read_prompt("strategist"), N=str(left), QUESTION=QUESTION, PROFILE=self.describe(self.usable), CONTEXT=context,
+                self.prompt("strategist"), N=str(left), QUESTION=QUESTION, PROFILE=self.describe(self.usable), CONTEXT=context,
                 ERROR=error), {"analyses": {"type": "array", "items": item, "minItems": left, "maxItems": left}})
             refused = []
             for a in [a for a in data.get("analyses") or [] if isinstance(a, dict)][:left]:
@@ -317,7 +317,7 @@ class Team(s5.Team):
         """Fixed yes/no questions about one analysis. Returns what to change, or ''."""
         yes_no = ("answers_question", "names_clear", "method_fits")
         data = self.ask_json("critic", s5.fill(
-            read_prompt("critic"), QUESTION=d["question"], GOAL=d["goal"], PROFILE=self.describe(d["columns"]),
+            self.prompt("critic"), QUESTION=d["question"], GOAL=d["goal"], PROFILE=self.describe(d["columns"]),
             CODE=self.cells[-1][1], OUTPUT=_shorten(d["text"], 2500)),
             {**{k: {"type": "boolean"} for k in yes_no}, "fix": {"type": "string"}})
         no, fix = [k for k in yes_no if data.get(k) is False], str(data.get("fix") or "").strip()
@@ -358,7 +358,7 @@ class Team(s5.Team):
                   "strong_answered": "Say whether the share of strong flares rose from year to year.",
                   "limits_named": "Say which years are incomplete."}
         shown = self.shown()
-        data = self.ask_json("critic", s5.fill(read_prompt("final"), QUESTION=QUESTION, REPORT=self.report, RESULTS=shown,
+        data = self.ask_json("critic", s5.fill(self.prompt("final"), QUESTION=QUESTION, REPORT=self.report, RESULTS=shown,
                                                DEVELOPMENT=self.course()),
                              {**{k: {"type": "boolean"} for k in yes_no}, "wrong_sentence": {"type": "string"}})
         problems += [text for k, text in yes_no.items() if data.get(k) is False]
@@ -369,9 +369,9 @@ class Team(s5.Team):
         return problems
 
 
-def run_team(case, prof, meaning, fixes=PARTS):
+def run_team(case, prof, meaning, fixes=PARTS, make=Team):
     """One seed. Whatever happens, the last script that ran is evaluated."""
-    team, ended_by, llm_error = Team(case, prof, meaning, fixes), "approved", None
+    team, ended_by, llm_error = make(case, prof, meaning, fixes), "approved", None
 
     def do(jobs, name):
         for job in jobs:
@@ -427,7 +427,7 @@ if __name__ == "__main__":
         setup["reasoning"] = config.REASONING
     try:
         exp = Experiment(args.exp, LEVEL, prompts, parse_seeds(args.seeds), data_context="schema", runner_shims=True,
-                         change=args.change, note=args.note, new_run=args.repeat, tool_setup=setup, compare_with="P3_steps")
+                         change=args.change, note=args.note, new_run=args.repeat, tool_setup=setup, compare_with="M4_team_v2" if off else "P3_steps")
     except ValueError as e:
         raise SystemExit(str(e))
 

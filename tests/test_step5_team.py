@@ -2,6 +2,8 @@
 
 Run:  python tests/test_step5_team.py
 """
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -10,6 +12,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import pandas as pd  # noqa: E402
 
 import config  # noqa: E402
 import step5_robust as s5  # noqa: E402
@@ -174,6 +178,24 @@ def test_report_rates_differences_and_keeps_group_names():
     assert "  C2: 4" in out and "the largest is 4 times the smallest: a large difference" in out
     assert "(no relationship)" in out and "(strong relationship)" in out
     assert "months before the busiest month" in m4.development({f"2024-{m:02d}": m % 7 for m in range(1, 13)})
+
+
+def test_report_does_not_mislead():
+    space = {"DATA": pd.DataFrame({"x": [1.0]})}
+    exec("import numpy as np\nimport pandas as pd\n" + robust.REPORT, space)          # noqa: S102 - our own helper
+
+    def out(value):
+        text = io.StringIO()
+        with contextlib.redirect_stdout(text):
+            space["report"]("v", value)
+        return text.getvalue()
+
+    stats = out(pd.Series([1.0, 2, 3, 40]).describe())
+    assert "50%: 2.5" in stats and "median" not in stats and "largest" not in stats and "times" not in stats
+    many = out(pd.Series(range(1, 123)))
+    assert "largest" in many and "median" not in many
+    for low, words in ((0.68, "a small difference"), (0.78, "hardly any difference"), (0.45, "a moderate difference"), (0.1, "a large difference")):
+        assert words in out(pd.Series({"strong": 0.79, "other": low})), low
 
 
 def test_pearson_is_not_accepted_as_rank_correlation():

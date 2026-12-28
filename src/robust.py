@@ -254,13 +254,14 @@ def report(name, value):
             return                              # rows of the data as they are, nothing computed
         shown = value if len(value) <= 15 else value.head(0)
         print(f"{name} ({len(value)} entries):" + "".join(f"\\n  {text(i)}: {text(v)}" for i, v in shown.items()))
+        if len({str(i).lower() for i in value.index} & {"count", "mean", "std", "min", "max", "median", "25%", "50%", "75%"}) >= 2:
+            return                              # describe(): its entries are different measures, not groups to compare
         if len(value) > 2 and value.dtype != bool:
-            print(f"  largest: {text(value.idxmax())} ({text(value.max())}), smallest: {text(value.idxmin())} ({text(value.min())}), "
-                  f"median: {text(value.median())}")
+            print(f"  largest: {text(value.idxmax())} ({text(value.max())}), smallest: {text(value.idxmin())} ({text(value.min())})")
         if 2 <= len(value) <= 8 and value.min() > 0:
             ratio = value.max() / value.min()
             print(f"  the largest is {ratio:.3g} times the smallest: "
-                  + ("hardly any difference" if ratio < 1.2 else "a moderate difference" if ratio < 2 else "a large difference"))
+                  + ("hardly any difference" if ratio < 1.05 else "a small difference" if ratio < 1.5 else "a moderate difference" if ratio < 2 else "a large difference"))
     elif isinstance(value, (int, float, np.number, np.bool_)):
         size = abs(value)
         meaning = "" if "corr" not in name.lower() or not size <= 1 else (

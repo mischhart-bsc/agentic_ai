@@ -391,6 +391,38 @@ and numbers, monthly plot correct, plot of the shares drawn by code (the analyst
 Changed after it: `report()` rates correlations and differences between groups in words, the reporter has to agree; group names are kept; the critic
 judges whether the numbers named in the job are there; the series for the required plots are ready to use. Then the setup is frozen for `M4_team`.
 
+### Step 5s: S1, one agent in the harness of M4 (design 2026-12-28, not run with a model yet)
+
+Question: what does the split into roles contribute, apart from the harness? `step5_single.py` runs the flow of M4 unchanged (steps, order,
+3 + 2 analyses, tries, checks in code, seeds, report). The instructions are the prompt files of M4; only the sentences that name a role are
+exchanged (`WORDING`). M4 itself behaves as in `M4_team`: `step5_team.py` only got the parameter `make` and `self.prompt()`.
+
+| | M4 | S1 |
+|---|---|---|
+| Identity | strategist, analyst, critic, reporter | one agent |
+| Sees | each role only its part | all columns in every call, plus its earlier steps: answers and reported values |
+| Check | critic, without knowing how the work came about | the agent checks its own work |
+
+To keep in mind: (1) identity, memory and self-check change together, the comparison cannot separate them. (2) The memory ends at 32,000 characters
+because of the 16k context; the oldest steps are dropped first (`memory` events in the trace count them). (3) S1 still gets one step at a time:
+it is a single agent with a fixed flow, not one big prompt. That case is B4, but without the harness. (4) M4 and S1 have similar scores if the harness
+does the work, so the extra analyses must be rated too, blind and with the same scheme for both.
+
+### M4_team_v2 and S1_single_v2: corrected `report()` (2026-12-28)
+
+First runs, 5 seeds each: `M4_team/jan_1` score 97.5, 52,700 tokens per seed, 22 of 86 script runs failed; `S1_single/jan_1` score 97.4, 184,800 tokens,
+8 of 67 failed. Both answered the research question correctly in every seed. No earlier step was dropped from the memory of S1.
+
+Reading the extra analyses showed a mistake in **our** helper `report()`, not in the model, in about 7 of 45 analyses (3 of M4, 4 of S1):
+
+- Tables got a line "median: ...", the median of the entries. For `describe()` this is the median of count, mean, std, ...; the model copied it as the
+  median of the data (S1 s103, s105: 3.608 instead of 3.505; M4 s103: 3455). The ratio of largest to smallest was meaningless there too.
+- Groups that differ by less than 20 % were called "hardly any difference". For the distance (0.79 and 0.68 AU) that led to "no influence".
+
+Changed: no median line; no comparison inside a `describe()` table; "hardly any difference" below 5 %, "a small difference" below 50 %.
+Nothing else. Expected: fewer wrong statements in the extra analyses, the same score (it does not see them).
+The old runs stay as the comparison before the change. Repetitions and `--without` runs use the corrected version.
+
 ## Open points (2026-12-27)
 
 - The LLM judge (`src/judge.py`) has not run and is not validated against our own ratings (the handout requires it).

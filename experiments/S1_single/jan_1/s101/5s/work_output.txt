@@ -1,0 +1,65 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to understand how flare intensity in lower energy bands correlates with higher energy responses.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_kev_stats (6 entries):
+  count: 33076
+  min: 3.032
+  25%: 3.237
+  median: 3.505
+  75%: 3.988
+  max: 7.435
+  largest: count (33076), smallest: min (3.032), median: 3.746
+  the largest is 1.09e+04 times the smallest: a large difference
+log_10_15_kev_stats (6 entries):
+  count: 33076
+  min: 1.69
+  25%: 2.223
+  median: 2.525
+  75%: 3.036
+  max: 5.677
+  largest: count (33076), smallest: min (1.69), median: 2.781
+  the largest is 1.96e+04 times the smallest: a large difference
+
+Investigate whether the distance of Solar Orbiter from the Sun affects the observed strength of flares, by comparing strong flares at different orbital distances. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+strong_flare_median_4_10_kev (33076 entries):
+  largest: 0.299 (27216076), smallest: 1.007 (51199), median: 253951
+strong_flare_count (33076 entries):
+  largest: 0.2926 (1), smallest: 0.2926 (1), median: 1
+other_flare_median_4_10_kev (33076 entries):
+  largest: 0.2928 (507903), smallest: 0.3503 (1076), median: 2943
+other_flare_count (33076 entries):
+  largest: 0.2926 (1), smallest: 0.2926 (1), median: 1
+
+Determine whether flares of different GOES classes occur more frequently at specific heliographic longitudes, revealing a potential spatial pattern in flare occurrence. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+strong_flare_median_4_10_kev (1470 entries):
+  largest: 4.742 (27216076), smallest: -169.2 (51199), median: 253951
+strong_flare_count (1470 entries):
+  largest: -179.8 (1), smallest: -179.8 (1), median: 1
+other_flare_median_4_10_kev (29130 entries):
+  largest: 136.4 (507903), smallest: -66.43 (1076), median: 2943
+other_flare_count (29130 entries):
+  largest: -179.9 (1), smallest: -179.9 (1), median: 1
+
+Examine how the median 4-10 keV intensity varies by GOES class (M/X vs. lower classes) to confirm whether higher-energy flares are consistently stronger and whether the intensity distribution differs across classes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_strong: 253951
+median_4_10_kev_other: 2943
+count_strong: 1637
+count_other: 31439
+

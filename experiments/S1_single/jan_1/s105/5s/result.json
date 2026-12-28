@@ -1,0 +1,209 @@
+{
+  "experiment": "S1_single/jan_1",
+  "seed": 105,
+  "version": "5s",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": 1.0,
+  "n_plots": 6,
+  "cost": {
+    "llm_calls": 32,
+    "prompt_tokens": 201070,
+    "completion_tokens": 7206,
+    "llm_seconds": 800.6,
+    "exec_seconds": 30.4,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 8,
+  "report": {
+    "overall": 0.907,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.867,
+      "correctness": 1.0,
+      "method": 0.714,
+      "plots": 0.834
+    },
+    "flags": [
+      "trend not over the full years 2022-2025",
+      "report text hard-coded (not generated from results)",
+      "plots not fully labelled"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 4,
+        "length_ok": 0.5,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": true
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 6,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 10,
+        "text_precision": 1.0,
+        "text_json_consistency": 1.0,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": true
+        },
+        "claims_score": 1.0,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": true,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 1.0
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 0.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 6,
+        "files": [
+          {
+            "name": "flare_count_and_median_flux_by_hpc_x_solo.png",
+            "bytes": 61717,
+            "std": 0.1665,
+            "ok": true
+          },
+          {
+            "name": "flare_count_by_heliographic_longitude.png",
+            "bytes": 74616,
+            "std": 0.205,
+            "ok": true
+          },
+          {
+            "name": "flux_vs_distance_solo.png",
+            "bytes": 392863,
+            "std": 0.1111,
+            "ok": true
+          },
+          {
+            "name": "logarithm_4_10_vs_10_15_kev_distribution.png",
+            "bytes": 37894,
+            "std": 0.1148,
+            "ok": true
+          },
+          {
+            "name": "monthly_flare_trend.png",
+            "bytes": 76633,
+            "std": 0.0896,
+            "ok": true
+          },
+          {
+            "name": "share_of_strong_flares_by_year.png",
+            "bytes": 19732,
+            "std": 0.1425,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 0.667
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 32,
+    "calls": 14,
+    "valid": 14,
+    "by_tool": {
+      "run_python": {
+        "calls": 14,
+        "valid": 14
+      }
+    },
+    "status": {
+      "ok": 14
+    },
+    "runs": 14,
+    "runs_failed": 2,
+    "recovered": true,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 1,
+    "longest_error_streak": 2,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "approved",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": []
+}

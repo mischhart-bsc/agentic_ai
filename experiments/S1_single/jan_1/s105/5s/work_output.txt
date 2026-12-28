@@ -1,0 +1,84 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray count bands to assess how higher-energy emissions correlate with flare intensity.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+Logarithm of 4-10 keV and 10-15 keV values, log_4_10_kev (8 entries):
+  count: 33076
+  mean: 3.71
+  std: 0.6445
+  min: 3.032
+  25%: 3.237
+  50%: 3.505
+  75%: 3.988
+  max: 7.435
+  largest: count (33076), smallest: std (0.6445), median: 3.608
+  the largest is 5.13e+04 times the smallest: a large difference
+Logarithm of 4-10 keV and 10-15 keV values, log_10_15_kev (8 entries):
+  count: 33076
+  mean: 2.723
+  std: 0.6652
+  min: 1.69
+  25%: 2.223
+  50%: 2.525
+  75%: 3.036
+  max: 5.677
+  largest: count (33076), smallest: std (0.6652), median: 2.624
+  the largest is 4.97e+04 times the smallest: a large difference
+
+Determine whether flares occurring at different distances of Solar Orbiter from the Sun show a difference in strength or frequency, based on the estimated GOES class. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+Rank correlation between GOES flux and Solar Orbiter distance: 0.4384 (moderate relationship)
+Median GOES flux by Solar Orbiter distance quartile (4 entries):
+  0: 6.212e-07
+  1: 9.121e-07
+  2: 1.154e-06
+  3: 1.462e-06
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07), median: 1.033e-06
+  the largest is 2.35 times the smallest: a large difference
+
+Determine whether flares occur more frequently at specific heliographic longitudes and how this relates to their strength, to explore if certain solar latitudes or longitudes are linked to stronger flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+Number of flares per heliographic longitude bin (36 entries):
+  largest: 90-100 (75), smallest: 0-10 (22), median: 36.5
+Median GOES flux per heliographic longitude bin, strong_median_flux (36 entries):
+  largest: -30--20 (3.052e-05), smallest: 0-10 (1.414e-05), median: 2e-05
+Median GOES flux per heliographic longitude bin, other_median_flux (36 entries):
+  largest: 80-90 (1.053e-06), smallest: -150--140 (8.368e-07), median: 9.982e-07
+
+Investigate whether flares occurring at specific positions on the solar disk (as seen from Solar Orbiter) are correlated with stronger flare classes, to assess observational biases due to viewing angle. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+Number of flares per hpc_x_solo position bin (5 entries):
+  -4800--2400: 23
+  -2400--0: 790
+  0--2400: 633
+  2400--4800: 24
+  4800+: 0
+  largest: -2400--0 (790), smallest: 4800+ (0), median: 24
+Median GOES flux per hpc_x_solo position bin, strong_median_flux (4 entries):
+  -4800--2400: 1.524e-05
+  -2400--0: 2.032e-05
+  0--2400: 2e-05
+  2400--4800: 1.899e-05
+  largest: -2400--0 (2.032e-05), smallest: -4800--2400 (1.524e-05), median: 1.949e-05
+  the largest is 1.33 times the smallest: a moderate difference
+Median GOES flux per hpc_x_solo position bin, other_median_flux (4 entries):
+  -4800--2400: 5.811e-07
+  -2400--0: 1e-06
+  0--2400: 1e-06
+  2400--4800: 5.531e-07
+  largest: -2400--0 (1e-06), smallest: 2400--4800 (5.531e-07), median: 7.905e-07
+  the largest is 1.81 times the smallest: a moderate difference
+

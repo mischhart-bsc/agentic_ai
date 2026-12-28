@@ -1,0 +1,79 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine the relationship between the 4-10 keV and 10-15 keV X-ray counts to understand how energy band measurements correlate and whether higher-energy flares are consistently stronger.",
+    "question": "How do the 4-10 keV and 10-15 keV X-ray counts relate to each other in solar flares, and does this relationship indicate a consistent pattern in flare energy distribution across the observed spectrum?",
+    "title": "X-Ray Energy Band Correlation",
+    "refused": "",
+    "job": {
+      "title": "X-Ray Energy Band Correlation",
+      "question": "How do the 4-10 keV and 10-15 keV X-ray counts relate to each other in solar flares, and does this relationship indicate a consistent pattern in flare energy distribution across the observed spectrum?",
+      "kind": "distribution",
+      "goal": "Examine the relationship between the 4-10 keV and 10-15 keV X-ray counts to understand how energy band measurements correlate and whether higher-energy flares are consistently stronger.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Determine whether the distance of the Solar Orbiter from the Sun influences the strength or frequency of observed flares by comparing flare classes at different orbital distances.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the strength or occurrence of solar flares as observed by STIX?",
+    "title": "Flare Strength vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the strength or occurrence of solar flares as observed by STIX?",
+      "kind": "relationship",
+      "goal": "Determine whether the distance of the Solar Orbiter from the Sun influences the strength or frequency of observed flares by comparing flare classes at different orbital distances. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the distribution of strong flares (M or X class) between flares visible from Earth and those on the far side of the Sun, to assess observational bias and flare location preferences.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun, or are they equally distributed across the solar disk?",
+    "title": "Strong Flares Visibility from Earth",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine the correlation between 4-10 keV and 10-15 keV X-ray counts to determine whether higher-energy flares are consistently associated with elevated counts in both bands, revealing a pattern in the energy spectrum of solar flares.",
+    "question": "Do flares with higher 4-10 keV counts also show elevated 10-15 keV counts, indicating a consistent energy spectrum across X-ray bands?",
+    "title": "Energy Band Correlation in Solar Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of strong flares (M or X class) between flares visible from Earth and those on the far side of the Sun, to assess whether strong flares are more likely to occur on the Earth-facing side of the Sun.",
+    "question": "Are strong flares more frequently observed on the Earth-facing side of the Sun, or are they equally distributed across the solar disk?",
+    "title": "Distribution of Strong Flares by Visibility",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  }
+]
