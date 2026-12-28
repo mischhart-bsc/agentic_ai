@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Strength vs. X-ray Count Distribution",
+    "answers_question": false,
+    "fix": "The job asks for the median of the 4-10 keV count in each group and the number of flares per group, but the reported median for 'strong' flares (2943) is extremely low compared to 'non-strong' (253951), suggesting a misalignment in the data or grouping — this contradicts the expectation that stronger flares should have higher counts, and the values are inconsistent with the physical interpretation of GOES class and X-ray emission; the analysis may have reversed or misapplied the grouping or the data interpretation.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flare Locations",
+    "answers_question": false,
+    "fix": "The job asks for a histogram of flare locations across the solar disk showing spatial concentration patterns, but the plot and numbers only address the logarithmic distribution of |hpc_x_solo|, not hpc_y_solo or spatial patterns (e.g., near limb or center), and does not include analysis of both x and y positions to assess regional concentration.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "4-10 keV Counts by Distance and Imaging Error Status",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Heliographic Longitude and Flare Intensity",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV count in each heliographic longitude bin and a comparison between strong and non-strong flares, but the code computes only the overall median across all bins, not per bin or by longitude location, and does not report the median per longitude bin as requested.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

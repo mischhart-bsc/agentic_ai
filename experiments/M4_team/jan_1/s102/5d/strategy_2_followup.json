@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count rate for each GOES class (B, C, M, X), and plot it to see how the measured X-ray intensity increases with flare strength.",
+    "question": "How does the strength of a flare (as defined by GOES class) correlate with its 4-10 keV X-ray count rate, and is there a non-linear or abrupt jump between classes like B/C and M/X?",
+    "title": "X-ray Intensity by Flare Strength Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_x_earth",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median flare positions (hpc_x_solo) for flares observed from the Earth-facing side (visible_from_earth = True) versus far side (False), and check how the distribution of hpc_x_earth differs between these groups.",
+    "question": "Do flares on the far side of the Sun (not visible from Earth) have systematically different positions or intensities compared to Earth-facing flares, and how does this affect our ability to observe them?",
+    "title": "Position Distribution: Earth-Facing vs Far-Side Flares",
+    "refused": "",
+    "job": {
+      "title": "Position Distribution: Earth-Facing vs Far-Side Flares",
+      "question": "Do flares on the far side of the Sun (not visible from Earth) have systematically different positions or intensities compared to Earth-facing flares, and how does this affect our ability to observe them?",
+      "kind": "comparison",
+      "goal": "Compare the median flare positions (hpc_x_solo) for flares observed from the Earth-facing side (visible_from_earth = True) versus far side (False), and check how the distribution of hpc_x_earth differs between these groups.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_x_earth",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lat"
+    ],
+    "goal": "Compute the median 4-10 keV count rate for strong flares (M or X class) grouped by heliographic latitude, and compare the distribution across latitudes to assess whether flare intensity varies with solar latitude, especially in the context of polar versus equatorial activity.",
+    "question": "Does the strength of strong flares (M or X class) vary with heliographic latitude, and is there a pattern in flare intensity at different latitudes across the solar disk? (Beyond the observed flare count evolution and strength distribution.)",
+    "title": "Strength of Strong Flares by Solar Latitude",
+    "refused": "",
+    "job": {
+      "title": "Strength of Strong Flares by Solar Latitude",
+      "question": "Does the strength of strong flares (M or X class) vary with heliographic latitude, and is there a pattern in flare intensity at different latitudes across the solar disk? (Beyond the observed flare count evolution and strength distribution.)",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count rate for strong flares (M or X class) grouped by heliographic latitude, and compare the distribution across latitudes to assess whether flare intensity varies with solar latitude, especially in the context of polar versus equatorial activity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

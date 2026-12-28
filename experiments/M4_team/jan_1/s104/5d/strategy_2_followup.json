@@ -1,0 +1,62 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median GOES-estimated flux for flares grouped by solar longitude (hgs_lon) and solar orbiter distance (solo_position_AU_distance), to check whether flare strength varies systematically with position and distance, and whether distance introduces bias in measurements.",
+    "question": "Do flares observed at different heliographic longitudes and Solar Orbiter distances show consistent differences in strength, and is the measured flux influenced by the spacecraft's distance from the Sun?",
+    "title": "Flare Strength by Solar Longitude and Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class",
+      "att_in"
+    ],
+    "goal": "Compare the median 4-10 keV count rate for flares with and without the protective attenuator inserted, to assess whether the attenuator affects the measured intensity and whether it masks strong flares in certain conditions.",
+    "question": "Does the presence of the protective attenuator during a flare systematically reduce the measured 4-10 keV counts, potentially distorting the observed intensity of strong flares?",
+    "title": "4-10 keV Count Rate with and without Attenuator",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Count Rate with and without Attenuator",
+      "question": "Does the presence of the protective attenuator during a flare systematically reduce the measured 4-10 keV counts, potentially distorting the observed intensity of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV count rate for flares with and without the protective attenuator inserted, to assess whether the attenuator affects the measured intensity and whether it masks strong flares in certain conditions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class",
+        "att_in"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median 4-10 keV count rate for strong flares (M/X class) grouped by Solar Orbiter's distance from the Sun, and compare it to the median for non-strong flares, to assess whether distance introduces a bias in the observed intensity of strong flares.",
+    "question": "Does the distance of the Solar Orbiter from the Sun systematically affect the measured intensity of strong flares, potentially distorting the observed strength of these events compared to in-situ or Earth-based measurements?",
+    "title": "Strength of Strong Flares vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strength of Strong Flares vs. Solar Orbiter Distance",
+      "question": "Does the distance of the Solar Orbiter from the Sun systematically affect the measured intensity of strong flares, potentially distorting the observed strength of these events compared to in-situ or Earth-based measurements?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count rate for strong flares (M/X class) grouped by Solar Orbiter's distance from the Sun, and compare it to the median for non-strong flares, to assess whether distance introduces a bias in the observed intensity of strong flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

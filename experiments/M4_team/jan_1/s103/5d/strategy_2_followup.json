@@ -1,0 +1,81 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compare the distribution of 4-10 keV intensity across the different strong flare classes (M and X), to see if higher classes are consistently stronger and whether the intensity distribution varies between M and X flares.",
+    "question": "Do M-class and X-class strong flares differ in their typical intensity (4-10 keV counts), and is there a clear intensity gradient within the strong flare category?",
+    "title": "Intensity Distribution by Strong Flare Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Examine how the estimated GOES flux of flares varies with Solar Orbiter's distance from the Sun, to assess whether distance distorts observations or introduces systematic bias in measured flare strength.",
+    "question": "Does the distance between Solar Orbiter and the Sun affect the measured strength of flares, and if so, is there a non-linear or systematic trend in GOES-equivalent flux across distances?",
+    "title": "Flare Flux vs Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV flux for each GOES class (e.g., B, C, M, X), and plot the distribution to see if higher classes are consistently associated with higher intensities, and whether the intensity distribution shifts across classes beyond just the class label.",
+    "question": "How does the intensity of flares (measured in 4-10 keV counts) vary with the estimated GOES class (e.g., B, C, M, X), and is there a clear intensity threshold between classes like B/C and M/X that is not just a label but a measurable physical shift?",
+    "title": "Intensity by Flare Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_earth",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median 4-10 keV intensity of flares that were visible from Earth to those that were not, to see if the Earth-facing side of the Sun produces stronger flares or if visibility affects the measured intensity.",
+    "question": "Do flares observed from Earth (visible_from_earth = True) have higher intensity (4-10 keV) than those on the far side of the Sun (visible_from_earth = False), or is there a systematic difference in flare strength based on viewing side?",
+    "title": "Flare Intensity by Earth Visibility",
+    "refused": "",
+    "job": {
+      "title": "Flare Intensity by Earth Visibility",
+      "question": "Do flares observed from Earth (visible_from_earth = True) have higher intensity (4-10 keV) than those on the far side of the Sun (visible_from_earth = False), or is there a systematic difference in flare strength based on viewing side?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV intensity of flares that were visible from Earth to those that were not, to see if the Earth-facing side of the Sun produces stronger flares or if visibility affects the measured intensity.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_earth",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each heliographic longitude bin, and plot how it varies with solar longitude (hpc_x_solo), stratified by flare strength (M/X vs. weaker classes), to assess whether flares occur more intensely in specific solar longitudes and whether strong flares are biased toward certain regions of the Sun.",
+    "question": "Are strong flares (M/X-class) more likely to occur in specific heliographic longitudes, and does their intensity vary systematically with solar longitude?",
+    "title": "Strong Flare Intensity by Solar Longitude",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Intensity by Solar Longitude",
+      "question": "Are strong flares (M/X-class) more likely to occur in specific heliographic longitudes, and does their intensity vary systematically with solar longitude?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV intensity for each heliographic longitude bin, and plot how it varies with solar longitude (hpc_x_solo), stratified by flare strength (M/X vs. weaker classes), to assess whether flares occur more intensely in specific solar longitudes and whether strong flares are biased toward certain regions of the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

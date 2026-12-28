@@ -1,0 +1,2 @@
+unverified: Compare the median 4-10 keV count rate for flares with and without the protective attenuator inserted, to assess whether the attenuator affects the measured intensity and whether it masks strong flares in certain conditions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

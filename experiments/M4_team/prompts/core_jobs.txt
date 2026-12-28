@@ -1,0 +1,58 @@
+[
+ {
+  "title": "",
+  "goal": "Count the flares per calendar month (by `start_UTC`) and find the busiest month.",
+  "columns": [
+   "start_UTC"
+  ],
+  "results": [
+   "flares_per_month",
+   "n_months",
+   "busiest_month",
+   "busiest_month_count"
+  ]
+ },
+ {
+  "title": "",
+  "goal": "Count all flares and the strong flares per calendar year, for every year in the data.",
+  "columns": [
+   "start_UTC",
+   "goes_estimated_mean_class"
+  ],
+  "results": [
+   "flares_per_year",
+   "n_strong",
+   "pct_strong_per_year"
+  ]
+ },
+ {
+  "title": "",
+  "goal": "Decide from results[\"pct_strong_per_year\"] whether the share of strong flares rises from each year to the next.",
+  "columns": [],
+  "results": [
+   "strong_share_increasing"
+  ]
+ },
+ {
+  "title": "Flares per month",
+  "goal": "Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.",
+  "setup": "monthly = pd.Series(results['flares_per_month'])",
+  "question": "How did the number of flares per month develop?",
+  "columns": [
+   "start_UTC"
+  ],
+  "results": [],
+  "core": "month"
+ },
+ {
+  "title": "Share of strong flares per year",
+  "goal": "Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.",
+  "setup": "share = pd.Series(results['pct_strong_per_year'])",
+  "question": "Did the share of strong flares change over the years?",
+  "columns": [
+   "goes_estimated_mean_class"
+  ],
+  "results": [],
+  "core": "year"
+ }
+]
