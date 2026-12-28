@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "problems": [
+    "The percentage of strong flares is calculated as 0 for all years, which is inconsistent with the presence of 1637 strong flares and the definition of strong flares as M or X class.",
+    "The flares per year data shows a significant jump from 2021 to 2023, but the percentage of strong flares remains at 0, contradicting the claim that the share of strong flares rose over the years.",
+    "The yearly percentage of strong flares is computed incorrectly because the years in the dataset are not properly grouped; the calculation does not account for monthly data and uses invalid year-month indices.",
+    "The 'strong_share_increasing' flag is false because the percentage of strong flares is 0 for all years, yet the dataset contains actual strong flares, indicating a logical error in the calculation.",
+    "The 'n_months' is 61, which is inconsistent with the full span from February 2021 to February 2026 (which should be 60 months: 2021-02 to 2026-02).",
+    "The report states that the share of strong flares rose over the years, but the data shows 0% for all years, making this claim false and inconsistent with the actual findings."
+  ]
+}

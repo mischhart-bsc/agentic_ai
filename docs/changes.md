@@ -13,7 +13,7 @@ and which errors we saw.
 | 2 Reflection (R1-R3) | the model reviews its code, then also sees the output, then a fact check | seeing the output (R2) brings the big gain; R3 adds little | Step 3, tools on the B4 task |
 | 3 Tool use (T1-T6) | `run_python` without and with a loop, more tools, a hint | the loop (T2) beats T1 and B4, but not R2 on `vanessa_1` (57.8 vs 67.1); adding more tools (T3-T6) gives nothing we can tell apart from noise | planning needs a loop -> build on T2 |
 | 4 Planning (P1-P3) | a plan as text, as JSON, then executed step by step | a plan in the prompt did not help (33.7, 47.1 vs T2 57.8); step by step did (75.4, `vanessa_1`), at much higher cost | P3 is the best measured system -> Step 5 builds on it |
-| 5 Multi-agent | roles: data preparer, analyst, critic; fixed order (5a), then a manager (5b) | open | open |
+| 5 Multi-agent | roles: data preparer, analyst, critic; fixed order (M1), then a manager (M2) | neither beat P3 (48.7 and 61.0 vs 75.4); the critic helps the report text, not the numbers; the manager does not finish | Step 6: combine and conclude |
 
 ## Group work: who ran what
 
@@ -68,6 +68,8 @@ Success score 0-100, mean over the 5 seeds of a run. Source: `PERFORMANCE_LOG.md
 | P1_plan_text | T2 + free-text plan before the loop | 33.7 | – | – | 33.7 |
 | P2_plan_json | P1, but the plan is JSON | 47.1 | – | – | 47.1 |
 | P3_steps | P2, one model call per plan step | 75.4 | – | – | 75.4 |
+| M1_linear | three roles in a fixed order | 48.7 | – | – | 48.7 |
+| M2_manager | a manager decides who works next | 61.0 | – | – | 61.0 |
 
 Mischa's R1 and R2 are incomplete: the other seeds have no score because of LLM timeouts or because they were not run. Their
 scores, and the means that contain them, are only a hint.
@@ -84,6 +86,7 @@ automatically. Prompt, schema, shims, level and tools come from the existing con
 | Repeat one reflection condition | `python step2_reflection.py --exp R2_2b --base B4_strong/<person>_<n> --repeat` (use your OWN B4 run, e.g. `B4_strong/vanessa_1` for Vanessa) |
 | Repeat one tool condition | `python step3_tools.py --exp T2_3b --repeat` (before your first one: `python tools/smoke_tools.py`) |
 | Repeat a planning condition | `python step4_planning.py --exp P1_plan_text --repeat` (P2: `--exp P2_plan_json --plan json`, P3: `--exp P3_steps --stepwise`) |
+| Repeat a multi-agent condition | `python step5_multiagent.py --exp M1_linear --repeat` (M2: `--exp M2_manager --wiring manager`) |
 | Continue an interrupted run | the same command without `--repeat` |
 | Rebuild `PERFORMANCE_LOG.md` | `python analyze.py` |
 | Read one trace | `python analyze.py --trace <condition>/<run> 101` |
@@ -210,6 +213,8 @@ everything is "supported", so the number of calls is limited (`--max-checks`); s
 
 5a: fixed order preparer -> analyst -> critic -> at most one revision by the analyst. 5b (later): a manager decides which role works next and what its job is. The critic gets no ground truth; no prompt names a known error. Compared with the best single-agent system (P3).
 
+**First attempt of M1 (2026-12-27, `M1_linear/vanessa_1`, stopped in seed 103 and deleted).** The preparer got the whole task, which starts with "Write ONE complete Python script": it wrote the complete analysis including the `RESULTS_JSON` line in every call, so the three roles did not exist. When it failed (s102), the analyst was still told the data was prepared. Fix: the preparer gets only the data description, the research question and the definition of "strong", and is told not to compute or plot; the analyst is told when nothing was prepared. Also seen, not changed: the model wrote a stray space before `df[...]` (`IndentationError`) three times in a row although the error went back to it.
+
 ## Decisions without a run
 
 Things we considered and decided, so that the reasons are written down. They have no run number because nothing was run.
@@ -224,6 +229,23 @@ Things we considered and decided, so that the reasons are written down. They hav
 | 2026-11-10 | Which years count in `flares_per_year` and `pct_strong_per_year`: all six or only full years 2022-2025 | **All six years (2021-2026) count.** No change to the prompt, the ground truth or the checker | The research question asks for Feb 2021 up to and including Feb 2026 and says "use all rows of the file", so 2021 and 2026 are part of the answer. A run that leaves them out (B4 s101, s103) made an error: it filtered on its own. `strong_share_increasing` stays tied to the full years 2022-2025 |
 | 2026-12-02 | What Step 3 builds on: the best reflection system (R2/R3) or the B4 baseline | **B4 setup** (`step1_baseline_v2`, `--schema`, `--shims`) | Only the hand-over changes, so a difference can be attributed to the tool. Reflection on top would add a second change; its fact check comes back later as a tool (T5) |
 | 2026-12-27 | Which system Step 4 (planning) builds on: R2/R3 (reflection) or one of T2-T6 | **T2_3b** | Planning executes steps as model calls and needs a loop that feeds results back; reflection has no such loop. T2 is the simplest loop: one tool, so a change in P1 can be attributed to the plan. Chosen by design, not by score (T2-T6 cannot be ranked) |
+
+**Why these roles.** Chosen from the errors we had observed, and as few as possible. It is a reasoned assumption, not measured: we did not try other role sets.
+
+- **Data preparer:** most crashes were about dates and columns; solved once, the next role need not care.
+- **Analyst:** someone has to do the actual task.
+- **Critic:** many runs finished with wrong values, and Step 2 had shown that a critic who sees the output helps.
+- **Left out** (examples in the checklist): a visualizer, because no metric of ours measures plot content; a domain expert with the papers, because the research question needs hardly any solar physics and the definition of "strong" is already in the prompt.
+- **Manager:** not a free choice, the handout asks to compare a fixed hand-off with a manager.
+
+**Finding: the data preparer keeps its role but does only half the job** (10 seeds of M1 and M2, `vanessa_1`, read from its code). It converted the dates in all 10 and added a column for strong flares in 8, but a year column in only 2 (both M1). The analyst mostly uses these columns, so the hand-off works, but it still has to build year and month itself, where many errors happen. The preparer also mostly prints long table dumps (about 2,000 characters) that end up in the report. Likely cause: the prompt only says "add the helper columns the analyst will need", so the model has to guess. A coordination failure: the role does not know what the next one needs. Not changed, because naming `year` and `month` would hand over the fix for an error we have seen. Next idea (not run): give the preparer the list of requested results and let it derive what to prepare.
+
+### Step 5 run log
+
+| Run | Date | Command differs from the previous run by | Top errors we saw | Decision |
+|---|---|---|---|---|
+| M1 | 2026-12-27 | P3 without the plan: three roles in a fixed order (`step5_multiagent.py`). Compared with: P3 | Run `vanessa_1`. 3/5 run (P3: 5/5). The analyst failed in s102 and s103 with the same kind of pandas error three times. Score 48.7 (P3: 75.4), strict facts 43 %, 19,900 tokens per seed. The critic rejected every report it saw (3 of 3): it found real false sentences in the report text (s104, s105 corrected by the revision; s101 not) but also named problems that are none; the `RESULTS_JSON` values never changed. The preparer's check output becomes part of the report | Roles alone did not help: the analyst again writes one large script. **Next: M2, a manager that splits the work into small jobs** |
+| M2 | 2026-12-27 | M1, but a manager decides who works next and words the job, at most 8 times; workers get their job, not the whole task (`--wiring manager`). Compared with: M1, P3 | Run `vanessa_1`. Score 61.0 (M1: 48.7, P3: 75.4), strict facts 51 % (M1: 43 %, P3: 71 %), 88,900 tokens and 1,028 s per seed (M1: 19,900 and 313 s). 39 of 54 script runs failed. The manager never said `finish` (5/5 ended at the limit of 8), often repeated almost the same job (s101: six analyst jobs, all failed) or sent only the critic (s102: six times). The critic never sees code that failed. `ran` 5/5 is not comparable with M1: M2 evaluates the last script that ran, so s101 counts as run although only the preparer's code did (0/7 facts) | Better than M1, about level with T2 (57.8), below P3 at more tokens than any other system (1 run, 5 seeds: a tendency). **The multi-agent system did not beat the best single-agent system (P3).** Step 5 finished. **Next: Step 6, combine and conclude** |
 
 ## Open points (2026-12-27)
 

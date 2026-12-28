@@ -1,0 +1,52 @@
+start_UTC                               str
+end_UTC                                 str
+peak_UTC                                str
+4-10 keV                              int64
+10-15 keV                             int64
+15-25 keV                             int64
+25-50 keV                             int64
+50-84 keV                             int64
+bkg 4-10 keV                        float64
+bkg 10-15 keV                       float64
+bkg 15-25 keV                       float64
+bkg 25-50 keV                       float64
+bkg 50-84 keV                       float64
+bkg_baseline_4-10 keV               float64
+hpc_x_solo                          float64
+hpc_y_solo                          float64
+hpc_x_earth                         float64
+hpc_y_earth                         float64
+visible_from_earth                   object
+hgs_lon                             float64
+hgs_lat                             float64
+hgc_lon                             float64
+hgc_lat                             float64
+solo_position_lat                   float64
+solo_position_lon                   float64
+solo_position_AU_distance           float64
+EAR_TDEL                            float64
+GOES_class_time_of_flare                str
+GOES_flux_time_of_flare             float64
+att_in                                 bool
+flare_id                              int64
+sidelobes_ratio                     float64
+goes_estimated_min_class                str
+goes_estimated_max_class                str
+goes_estimated_mean_class               str
+goes_estimated_min_flux             float64
+goes_estimated_max_flux             float64
+goes_estimated_mean_flux            float64
+error_with_imaging                     bool
+cpd_filename                            str
+start_UTC_date               datetime64[us]
+end_UTC_date                 datetime64[us]
+dtype: object
+                             start_UTC  ... end_UTC_date
+peak_UTC_date                           ...             
+2021-02-14     2021-02-14T01:41:06.670  ...   2021-02-14
+2021-02-14     2021-02-14T13:21:34.741  ...   2021-02-14
+2021-02-14     2021-02-14T19:34:46.779  ...   2021-02-14
+2021-02-15     2021-02-15T07:22:43.151  ...   2021-02-15
+2021-02-15     2021-02-15T08:14:39.159  ...   2021-02-15
+
+[5 rows x 42 columns]

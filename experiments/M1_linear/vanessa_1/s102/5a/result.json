@@ -1,0 +1,165 @@
+{
+  "experiment": "M1_linear/vanessa_1",
+  "seed": 102,
+  "version": "5a",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 1,
+  "error_type": "KeyError",
+  "error_category": "hallucinated_column",
+  "error_message": "KeyError: 0",
+  "error_line": 82,
+  "results_json_found": false,
+  "results_json_strict": false,
+  "checks": {
+    "n_months": false,
+    "busiest_month": false,
+    "busiest_month_count": false,
+    "flares_per_year": false,
+    "n_strong": false,
+    "pct_strong_per_year": false,
+    "strong_share_increasing": false
+  },
+  "fact_score": 0.0,
+  "credits": {
+    "n_months": 0.0,
+    "busiest_month": 0.0,
+    "busiest_month_count": 0.0,
+    "flares_per_year": 0.0,
+    "n_strong": 0.0,
+    "pct_strong_per_year": 0.0,
+    "strong_share_increasing": 0.0
+  },
+  "fact_score_partial": 0.0,
+  "report_precision": 0.143,
+  "n_plots": 0,
+  "cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 14020,
+    "completion_tokens": 3901,
+    "llm_seconds": 258.6,
+    "exec_seconds": 6.7,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": false,
+    "json_found": false,
+    "json_strict": false,
+    "keys_complete": false,
+    "any_fact": false,
+    "all_facts": false
+  },
+  "funnel_depth": 2,
+  "report": {
+    "overall": 0.206,
+    "dimensions": {
+      "execution": 0.291,
+      "completeness": 0.067,
+      "correctness": 0.048,
+      "method": 0.857,
+      "plots": 0.0
+    },
+    "flags": [
+      "RESULTS_JSON missing/unreadable",
+      "numbers in the report text do not match the data",
+      "report text hard-coded (not generated from results)",
+      "no plots"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 0.582
+      },
+      "completeness": {
+        "json_present": false,
+        "json_strict": false,
+        "json_keys": 0.0,
+        "n_sentences": 18,
+        "length_ok": 0.0,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": false,
+          "trend_answer": false,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.333,
+        "n_plots": 0,
+        "plots_present": 0.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": false,
+          "busiest_month": false,
+          "busiest_month_count": false,
+          "flares_per_year": false,
+          "n_strong": false,
+          "pct_strong_per_year": false,
+          "strong_share_increasing": false
+        },
+        "fact_score": 0.0,
+        "text_numbers": 49,
+        "text_precision": 0.143,
+        "text_json_consistency": null,
+        "claims": {},
+        "claims_score": null,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": null,
+          "busiest_month_count": null,
+          "n_strong": null,
+          "strong_share_increasing": null
+        },
+        "text_fact_score": null
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 1.0,
+        "dynamic_report": 0.0,
+        "errors_coerce": true,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 0,
+        "files": []
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 4,
+    "calls": 4,
+    "valid": 4,
+    "by_tool": {
+      "run_python": {
+        "calls": 4,
+        "valid": 4
+      }
+    },
+    "status": {
+      "ok": 4
+    },
+    "runs": 4,
+    "runs_failed": 3,
+    "recovered": false,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 2,
+    "longest_error_streak": 3,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "analyst_failed",
+    "code_in_text": false,
+    "tool_call_as_text": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "problems": [
+    "The percentage of strong flares decreases from 2024 to 2025, contradicting the claim that it increases from year to year, and the 'strong_share_increasing' flag is incorrectly set to False when the trend is not rising.",
+    "The report states that the share of strong flares increases from year to year, but the data shows a decrease from 2024 to 2025 (5.16% to 3.86%), making this claim factually incorrect.",
+    "The value for 'pct_strong_per_year' in 2025 is 3.86%, which is lower than in 2024 (5.16%), contradicting the assertion in the report that the share rises each year.",
+    "The 'strong_share_increasing' flag is correctly set to False because the percentage does not increase from 2023 to 2024 (5.39% to 5.16%), but the report falsely claims it increases, leading to a contradiction between report and data.",
+    "The busiest month is correctly identified as 2024-09 with 1724 flares, which is consistent with the data, but the report misstates the trend of strong flares.",
+    "The yearly flare counts show a sharp increase in 2024 (12,330 flares), followed by a drop in 2025 (7,662), which contradicts the narrative of increasing solar activity.",
+    "The reported percentage of strong flares in 2022 is 5.16%, but the actual value in the JSON is 5.16%, which is accurate, yet the trend from 2024 to 2025 is a decrease, invalidating the claim of increasing share over time."
+  ]
+}
