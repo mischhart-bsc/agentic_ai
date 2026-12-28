@@ -1,0 +1,10 @@
+{
+  "approved": false,
+  "problems": [
+    "The report states that the total number of flares increased from 694 in 2021 to 12,330 in 2024, but the results show that the total flares per year for 2024 is 12,330 and for 2025 is 7,662, which contradicts the report's claim that it 'dropped to 7,662 in 2025 before falling to 1,134 in 2026' as a continuation of the increase.",
+    "The report claims the share of strong flares rose to 0.0539 in 2023, then dropped to 0.0386 in 2025, and increased to 0.0705 in 2026, but the results show that the share in 2023 is 0.0539, in 2024 is 0.0516, in 2025 is 0.0386, and in 2026 is 0.0705 — the report incorrectly implies a rise from 2023 to 2025 and then a jump to 2026, while the data shows a drop from 2024 to 2025 and a rise from 2025 to 2026.",
+    "The report states that the busiest month was 2024-09 with 1724 flares, which is correct according to the results, but it does not mention that the data covers 61 months from February 2021 to February 2026, violating the requirement to use all rows in the period.",
+    "The report claims the share of strong flares increased over the years, but the results state 'strong_share_increasing': false, which contradicts the report's conclusion.",
+    "The research question asks about the evolution of the monthly number of flares and whether the share of strong flares changed over the years. The report does not provide a clear timeline of monthly evolution, only stating the busiest month and yearly totals, thus failing to address the monthly evolution as required."
+  ]
+}

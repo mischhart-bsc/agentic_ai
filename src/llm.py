@@ -40,6 +40,8 @@ def _call(run, messages, label, max_tokens, model, temperature, tools, kw):
     parts, calls = [], {}
     state = {"stream": None, "usage": None, "finish": None, "error": None}
     extra = {"tools": tools} if tools else {}
+    if config.REASONING:
+        extra["reasoning_effort"] = config.REASONING
 
     def consume():
         try:

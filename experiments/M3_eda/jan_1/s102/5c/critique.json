@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "problems": [
+    "The report states that the total number of flares increased significantly, but the results show a decrease from 2024 to 2025 and 2026, contradicting the claim of an overall increase.",
+    "The report claims the share of strong flares rose to 5.4% in 2023 and then declined to 3.9% in 2025, but the results indicate the share was 5.4% in 2023, 5.2% in 2024, 3.9% in 2025, and 7.1% in 2026, so the claim of a decline in 2025 is accurate, but the statement that it 'did not increase' over years 2022 to 2025 is incorrect because it increased from 2021 to 2024, and the final value in 2026 is higher than in 2025.",
+    "The report states that the share of strong flares did not increase over the years 2022 to 2025, but the results show it increased from 5.2% in 2024 to 3.9% in 2025, then rose again in 2026, so the claim that it did not increase is false.",
+    "The report mentions the comparison of strong flare shares is limited because the data does not show changes in total flares or detection method, but the results include annual flare counts and strong share percentages, which are already provided, and no such limitation is actually present in the data as per the results."
+  ]
+}

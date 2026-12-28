@@ -1,0 +1,151 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+class Years(dict):
+    """{year: value}; results["x"][2024] and results["x"]["2024"] both work."""
+
+    def __missing__(self, key):
+        if isinstance(key, str):
+            raise KeyError(key)
+        return self[str(key)]
+
+    def get(self, key, default=None):
+        return dict.get(self, str(key), default)
+
+    def __contains__(self, key):
+        return dict.__contains__(self, str(key))
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC column to determine the total number of months 
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC and count them
+unique_months = df['start_UTC'].dt.to_period('M').unique()
+n_months = len(unique_months)
+
+# Store in results
+results["n_months"] = n_months
+
+# Print the number of months
+print(n_months)
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+# ---- Count the total number of flares per month and identify the busiest month by flare count
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract the month from peak_UTC and group by month
+df['month'] = df['peak_UTC'].dt.to_period('M')
+
+# Count flares per month
+monthly_flares = df['month'].value_counts().to_dict()
+
+# Find the busiest month
+busiest_month_str = max(monthly_flares, key=monthly_flares.get)
+busiest_month_count = monthly_flares[busiest_month_str]
+
+# Group by year to get flares per year
+flares_per_year = {}
+for _, row in df.iterrows():
+    year = row['peak_UTC'].year
+    flares_per_year[year] = flares_per_year.get(year, 0) + 1
+
+# Store results
+results["busiest_month"] = busiest_month_str.strftime("%Y-%m")
+results["busiest_month_count"] = busiest_month_count
+results["flares_per_year"] = flares_per_year
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+# ---- Count the total number of strong flares (where goes_estimated_mean_class starts with 'M' or 'X') and
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Count total number of strong flares and compute percentage per year
+strong_flares = df[df['goes_estimated_mean_class'].str.startswith('M') | df['goes_estimated_mean_class'].str.startswith('X')]
+n_strong = len(strong_flares)
+
+# Compute percentage of strong flares per year
+years = ["2021", "2022", "2023", "2024", "2025", "2026"]
+pct_strong_per_year = {}
+for year in years:
+    year_flares = df[df['start_UTC'].dt.year == int(year)]
+    total_year_flares = len(year_flares)
+    if total_year_flares > 0:
+        strong_in_year = year_flares[year_flares['goes_estimated_mean_class'].str.startswith('M') | year_flares['goes_estimated_mean_class'].str.startswith('X')]
+        pct = (len(strong_in_year) / total_year_flares) * 100
+        pct_strong_per_year[year] = round(pct, 1)
+    else:
+        pct_strong_per_year[year] = 0.0
+
+# Store result in results
+results["n_strong"] = n_strong
+results["pct_strong_per_year"] = pct_strong_per_year
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+# ---- Determine whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing co
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Check if the yearly percentage of strong flares increases from 2022 to 2025
+strong_share_increasing = False
+pct_strong_per_year = results["pct_strong_per_year"]
+years = ["2022", "2023", "2024", "2025"]
+
+# Compare consecutive years: 2022->2023, 2023->2024, 2024->2025
+for i in range(len(years) - 1):
+    current_year = years[i]
+    next_year = years[i + 1]
+    if pct_strong_per_year[current_year] >= pct_strong_per_year[next_year]:
+        strong_share_increasing = False
+        break
+    elif pct_strong_per_year[current_year] < pct_strong_per_year[next_year]:
+        strong_share_increasing = True
+
+# Set strong_share_increasing to True only if it increases in all consecutive years
+for i in range(len(years) - 1):
+    current_year = years[i]
+    next_year = years[i + 1]
+    if pct_strong_per_year[current_year] >= pct_strong_per_year[next_year]:
+        strong_share_increasing = False
+        break
+    else:
+        strong_share_increasing = True
+
+results["strong_share_increasing"] = strong_share_increasing
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+print("@@RESULTS@@" + json.dumps(results))

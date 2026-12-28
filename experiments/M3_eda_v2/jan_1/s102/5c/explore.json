@@ -1,0 +1,58 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "4-10 keV"
+        ],
+        "goal": "Show the distribution of the 4-10 keV intensity, which reflects the energy output of flares in a key X-ray band, on a logarithmic scale to reveal its heavy-tailed nature.",
+        "kind": "distribution",
+        "title": "Distribution of 4-10 keV Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show how the strength of flares (as defined by GOES class) relates to their estimated mean flux, and print the rank correlation to assess monotonic relationship.",
+        "kind": "relationship",
+        "title": "Relationship Between Flare Strength and Mean Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "4-10 keV"
+        ],
+        "goal": "Compare the 4-10 keV intensity of flares across different GOES classes, to see if stronger flares exhibit higher energy output, highlighting differences in flare behavior by strength category.",
+        "kind": "comparison",
+        "title": "Energy Output by Flare Strength Class"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Missing values",
+      "goal": "Show how many values are missing per column, only for the columns that have missing values. Print column name and number.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of 4-10 keV Flux",
+      "goal": "Show the distribution of the 4-10 keV intensity, which reflects the energy output of flares in a key X-ray band, on a logarithmic scale to reveal its heavy-tailed nature. Columns: 4-10 keV.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship",
+      "goal": "Show how two important numeric columns relate to each other and print their rank correlation.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Energy Output by Flare Strength Class",
+      "goal": "Compare the 4-10 keV intensity of flares across different GOES classes, to see if stronger flares exhibit higher energy output, highlighting differences in flare behavior by strength category. Columns: goes_estimated_mean_class, 4-10 keV.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

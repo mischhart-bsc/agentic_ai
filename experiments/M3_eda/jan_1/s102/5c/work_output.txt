@@ -1,0 +1,120 @@
+Extract the list of unique months from the start_UTC column to determine the total number of months in the period from February 2021 to February 2026
+61
+
+Count the total number of flares per month and identify the busiest month with its flare count
+Busiest month: 2024-09
+Number of flares in the busiest month: 1724
+
+Group flares by year and count the total number of flares per year
+Year 2021: 694 flares
+Year 2022: 4787 flares
+Year 2023: 6469 flares
+Year 2024: 12330 flares
+Year 2025: 7662 flares
+Year 2026: 1134 flares
+
+Identify how many flares are classified as strong (where goes_estimated_mean_class starts with 'M' or 'X') and compute the share of strong flares per year
+Total strong flares: 1637
+Year 2021: 4.2% strong flares
+Year 2022: 5.2% strong flares
+Year 2023: 5.4% strong flares
+Year 2024: 5.2% strong flares
+Year 2025: 3.9% strong flares
+Year 2026: 7.1% strong flares
+
+Determine whether the percentage of strong flares increased from year to year across 2022 to 2025
+Percentage of strong flares per year (2022-2025):
+2022: 5.2%
+2023: 5.4%
+2024: 5.2%
+2025: 3.9%
+
+Create a plot showing the number of flares per month over time
+2021-02: 694
+2021-03: 694
+2021-04: 694
+2021-05: 694
+2021-06: 694
+2021-07: 694
+2021-08: 694
+2021-09: 694
+2021-10: 694
+2021-11: 694
+2021-12: 694
+2022-01: 4787
+2022-02: 4787
+2022-03: 4787
+2022-04: 4787
+2022-05: 4787
+2022-06: 4787
+2022-07: 4787
+2022-08: 4787
+2022-09: 4787
+2022-10: 4787
+2022-11: 4787
+2022-12: 4787
+2023-01: 6469
+2023-02: 6469
+2023-03: 6469
+2023-04: 6469
+2023-05: 6469
+2023-06: 6469
+2023-07: 6469
+2023-08: 6469
+2023-09: 6469
+2023-10: 6469
+2023-11: 6469
+2023-12: 6469
+2024-01: 12330
+2024-02: 12330
+2024-03: 12330
+2024-04: 12330
+2024-05: 12330
+2024-06: 12330
+2024-07: 12330
+2024-08: 12330
+2024-09: 1724
+2024-10: 12330
+2024-11: 12330
+2024-12: 12330
+2025-01: 7662
+2025-02: 7662
+2025-03: 7662
+2025-04: 7662
+2025-05: 7662
+2025-06: 7662
+2025-07: 7662
+2025-08: 7662
+2025-09: 7662
+2025-10: 7662
+2025-11: 7662
+2025-12: 7662
+2026-01: 1134
+2026-02: 1134
+
+Make one plot that answers the first part of the research question and one plot that answers the second part.
+Share of strong flares per year:
+2021: 4.2%
+2022: 5.2%
+2023: 5.4%
+2024: 5.2%
+2025: 3.9%
+2026: 7.1%
+
+Show how many values are missing in each of the GOES class columns, to assess data quality and completeness of class estimates. Columns: goes_estimated_min_class, goes_estimated_max_class.
+Missing values in goes_estimated_min_class: 0
+Missing values in goes_estimated_max_class: 0
+
+Show the distribution of the solar orbiter's high precision position (X and Y) at the time of flares, using a logarithmic scale to highlight the spread of values. Columns: hpc_x_solo, hpc_y_solo.
+hpc_x_solo: min=-4773, max=4811, range=9584
+hpc_y_solo: min=-4624, max=4749, range=9374
+hpc_x_solo distribution: 50 bins, log scale, peak at ~0
+hpc_y_solo distribution: 50 bins, log scale, peak at ~0
+
+Show how the estimated mean GOES class correlates with the estimated mean flux, and print the rank correlation between them to assess the strength of the relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.
+Rank correlation between mean GOES class and mean flux: 0.426
+
+Compare the share of strong flares (M or X class) between flares visible from Earth and those not visible, to assess observational bias. Columns: goes_estimated_mean_class, visible_from_earth.
+Share of strong flares for flares visible from Earth: 0.045
+Share of strong flares for flares not visible from Earth: 0.051
+

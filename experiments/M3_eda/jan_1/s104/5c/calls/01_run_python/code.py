@@ -1,0 +1,56 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC
+df['start_UTC'] = pd.to_datetime(df['start_UTC'])
+months = df['start_UTC'].dt.to_period('M').dropna().unique()
+
+# Count months and find busiest month
+n_months = len(months)
+busiest_month = None
+busiest_month_count = 0
+
+for month in months:
+    count = df['start_UTC'].dt.to_period('M') == month
+    month_count = df[count].shape[0]
+    if month_count > busiest_month_count:
+        busiest_month_count = month_count
+        busiest_month = str(month)
+
+# Store in results
+results["n_months"] = n_months
+results["busiest_month"] = busiest_month
+results["busiest_month_count"] = busiest_month_count
+results = json.loads(json.dumps(results, default=_plain_result))
+
+
+print("@@RESULTS@@" + json.dumps(results))

@@ -69,8 +69,8 @@ json.dump = _safe_dump
 '''
 
 
-def run_code(run, code: str, shims=False):
-    """shims=True: the SHIM text of src/runner.py is run before the code (display, numpy-safe json). The code itself is unchanged."""
+def run_code(run, code: str, shims=False, preload=""):
+    """preload: extra text that runs after the shims and before the code (Step 5c). shims=True: the SHIM text of src/runner.py is run before the code (display, numpy-safe json). The code itself is unchanged."""
     path = run.save_code(code)
     out_dir = run.dir / "outputs"
     cmd = ["docker", "run", "--rm", "--network", "none", "--memory", "2g", "--cpus", "2",
@@ -81,7 +81,7 @@ def run_code(run, code: str, shims=False):
         # one -c program: the helper text, then the generated file; runpy keeps the name /code/<file> in tracebacks,
         # so error lines are read the same way as without shims
         cmd += [config.DOCKER_IMAGE, "python", "-c",
-                SHIM + f"\nimport runpy\nrunpy.run_path('/code/{path.name}', run_name='__main__')\n"]
+                SHIM + preload + f"\nimport runpy\nrunpy.run_path('/code/{path.name}', run_name='__main__')\n"]
     else:
         cmd += [config.DOCKER_IMAGE, "python", f"/code/{path.name}"]
     t = timer()

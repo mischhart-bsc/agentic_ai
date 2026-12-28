@@ -182,7 +182,8 @@ class ToolBox:
     """Executes the tool calls of one version (one seed of a Step-3 run) and keeps what is needed afterwards:
     the last executed script, the submitted results and every call with its status (for the metrics)."""
 
-    def __init__(self, version, tools, shims=False, max_checks=1, repeat_hint=False):
+    def __init__(self, version, tools, shims=False, max_checks=1, repeat_hint=False, preload=""):
+        self.preload = preload           # Step 5c: text that runs in the sandbox before the code (src/robust.py)
         self.version, self.tools, self.shims, self.max_checks = version, tools, shims, max_checks
         self.repeat_hint = repeat_hint   # T6: say so when run_python fails with the same error as the run before
         self.last_error, self.error_streak = None, 0
@@ -203,7 +204,7 @@ class ToolBox:
         elif name == "run_python":
             self.n_runs += 1
             attempt = Attempt(self.version, self.n_runs)
-            res = run_code(attempt, args["code"], shims=self.shims)
+            res = run_code(attempt, args["code"], shims=self.shims, preload=self.preload)
             exit_code = res["exit_code"]
             self.last_run = {"code": args["code"], "res": res, "dir": attempt.dir}
             answer = run_result_text(res, attempt.dir / "outputs")

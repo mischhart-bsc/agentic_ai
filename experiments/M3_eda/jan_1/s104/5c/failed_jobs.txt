@@ -1,0 +1,2 @@
+unverified: Compute the percentage of strong flares (M or X) for each year from 2022 to 2025
+unverified: Create a line plot showing the monthly count of flares from February 2021 to February 2026

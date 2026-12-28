@@ -1,0 +1,3 @@
+How did the monthly number of flares evolve from February 2021 up to and including February 2026 (use all rows of the file), and did the share of strong flares change over the years?
+The data: solar flares observed by the STIX X-ray telescope on Solar Orbiter, one row per flare.
+Definition: a flare is "strong" when its STIX-estimated GOES class (column `goes_estimated_mean_class`) starts with M or X.

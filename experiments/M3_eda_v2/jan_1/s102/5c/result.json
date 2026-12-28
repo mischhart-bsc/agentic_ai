@@ -1,0 +1,209 @@
+{
+  "experiment": "M3_eda_v2/jan_1",
+  "seed": 102,
+  "version": "5c",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": 1.0,
+  "n_plots": 6,
+  "cost": {
+    "llm_calls": 24,
+    "prompt_tokens": 32892,
+    "completion_tokens": 5523,
+    "llm_seconds": 324.0,
+    "exec_seconds": 27.8,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 8,
+  "report": {
+    "overall": 0.97,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.967,
+      "correctness": 1.0,
+      "method": 0.857,
+      "plots": 1.0
+    },
+    "flags": [
+      "trend not over the full years 2022-2025"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 5,
+        "length_ok": 1.0,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": true,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 6,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 15,
+        "text_precision": 1.0,
+        "text_json_consistency": 1.0,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": true
+        },
+        "claims_score": 1.0,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": true,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 1.0
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 6,
+        "files": [
+          {
+            "name": "4-10_keV_log_distribution.png",
+            "bytes": 30711,
+            "std": 0.1267,
+            "ok": true
+          },
+          {
+            "name": "class_intensity_vs_flux.png",
+            "bytes": 32051,
+            "std": 0.114,
+            "ok": true
+          },
+          {
+            "name": "flare_count_per_month.png",
+            "bytes": 68419,
+            "std": 0.102,
+            "ok": true
+          },
+          {
+            "name": "mean_4_10_kev_by_goes_class.png",
+            "bytes": 38916,
+            "std": 0.189,
+            "ok": true
+          },
+          {
+            "name": "monthly_flare_count.png",
+            "bytes": 65714,
+            "std": 0.1008,
+            "ok": true
+          },
+          {
+            "name": "share_strong_flares_per_year.png",
+            "bytes": 25010,
+            "std": 0.1473,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 1.0
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 24,
+    "calls": 14,
+    "valid": 14,
+    "by_tool": {
+      "run_python": {
+        "calls": 14,
+        "valid": 14
+      }
+    },
+    "status": {
+      "ok": 14
+    },
+    "runs": 14,
+    "runs_failed": 0,
+    "recovered": null,
+    "turn_first_success": 3,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 0,
+    "longest_error_streak": 0,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "revised",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": [
+    "unverified: Show how many values are missing per column, only for the columns that have missing values. Print column name and number."
+  ]
+}

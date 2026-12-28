@@ -1,0 +1,129 @@
+Extract the list of unique months from the start_UTC column to determine the number of months and identify the busiest month by count
+61
+2024-09
+1724
+
+Count the total number of flares and classify each flare as strong (M or X in goes_estimated_mean_class) to compute the total number of strong flares and the share of strong flares per year
+
+
+Determine whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years
+Yearly percentage of strong flares (2022-2025):
+2022: 5.16%
+2023: 5.39%
+2024: 5.16%
+2025: 3.86%
+
+Create a plot showing the monthly number of flares from February 2021 to February 2026
+2021-02: 6
+2021-03: 18
+2021-04: 9
+2021-05: 49
+2021-06: 25
+2021-07: 59
+2021-08: 107
+2021-09: 107
+2021-10: 125
+2021-11: 32
+2021-12: 157
+2022-01: 151
+2022-02: 111
+2022-03: 461
+2022-04: 697
+2022-05: 451
+2022-06: 111
+2022-07: 159
+2022-08: 490
+2022-09: 1135
+2022-10: 252
+2022-11: 326
+2022-12: 443
+2023-01: 533
+2023-02: 624
+2023-03: 433
+2023-04: 540
+2023-05: 679
+2023-06: 345
+2023-07: 912
+2023-08: 469
+2023-09: 605
+2023-10: 464
+2023-11: 463
+2023-12: 402
+2024-01: 404
+2024-02: 747
+2024-03: 1098
+2024-04: 921
+2024-05: 1400
+2024-06: 710
+2024-07: 934
+2024-08: 1182
+2024-09: 1724
+2024-10: 1484
+2024-11: 920
+2024-12: 806
+2025-01: 547
+2025-02: 693
+2025-03: 630
+2025-04: 1150
+2025-05: 297
+2025-06: 237
+2025-07: 337
+2025-08: 952
+2025-09: 985
+2025-10: 713
+2025-11: 587
+2025-12: 534
+2026-01: 394
+2026-02: 740
+
+Create a plot showing the share of strong flares (M or X) across each year from 2022 to 2025
+2022: 5.16%
+2023: 5.39%
+2024: 5.16%
+2025: 3.86%
+
+Show how many values are missing per column, focusing only on columns with missing values to assess data quality and completeness. Columns: goes_estimated_mean_class.
+0
+
+Show the distribution of the solar orbiter's position in the heliographic coordinate system (X and Y) to understand the spatial coverage of flares observed. Columns: hpc_x_solo, hpc_y_solo.
+Mean X: 2.88
+Mean Y: -76.93
+Std X: 1334.32
+Std Y: 647.15
+Min X: -4772.82
+Min Y: -4624.38
+Max X: 4810.85
+Max Y: 4749.25
+Total flares: 33076
+X range: -4772.82 to 4810.85
+Y range: -4624.38 to 4749.25
+
+Show the relationship between the estimated GOES class and flux of flares to understand how flare intensity is correlated with energy output. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.
+Mean flux (W/m²) for strong flares by GOES class:
+M1: 0.000012
+M10: 0.000097
+M2: 0.000019
+M3: 0.000030
+M4: 0.000040
+M5: 0.000049
+M6: 0.000060
+M7: 0.000070
+M8: 0.000080
+M9: 0.000090
+X1: 0.000113
+X10: 0.001014
+X12: 0.001198
+X14: 0.001404
+X2: 0.000198
+X3: 0.000291
+X4: 0.000392
+X5: 0.000463
+X6: 0.000603
+X7: 0.000705
+X8: 0.000854
+X9: 0.000909
+
+Compare the share of strong flares (M or X class) when observed from Earth versus when not visible, to assess observational bias. Columns: visible_from_earth, goes_estimated_mean_class.
+Share of strong flares visible from Earth: 0.43
+Share of strong flares not visible from Earth: 0.47
+

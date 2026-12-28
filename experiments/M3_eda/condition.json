@@ -1,0 +1,49 @@
+{
+  "id": "M3_eda",
+  "level": "5c",
+  "base": null,
+  "change": "M3 with a broader exploratory report",
+  "note": "",
+  "data_context": "schema",
+  "runner_shims": true,
+  "shim_hash": "sha256:8bda74ec8201",
+  "model": "qwen3-4b-instruct-16k",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "prompts": {
+    "planner": "sha256:fc12d87220f4",
+    "analyst": "sha256:2b24700c0cd0",
+    "reporter": "sha256:3a5c3f6710fd",
+    "critic": "sha256:47f1f471b584",
+    "question": "sha256:04b3980da7ee",
+    "contract": "sha256:a33be6587c39",
+    "profile": "sha256:fd48e5ed86f5",
+    "loader": "sha256:c5c5b0f8ab7d",
+    "epilogue": "sha256:8058360d8c38",
+    "state_hook": "sha256:b0886468d0c0",
+    "plot_hook": "sha256:c46ab550074c",
+    "explorer": "sha256:a5f7b5fb381f",
+    "section": "sha256:8815cf9b7569",
+    "kinds": "sha256:6b60eeba33d8"
+  },
+  "tool_setup": {
+    "tools": [
+      "run_python"
+    ],
+    "distractors": 0,
+    "max_iter": 4,
+    "max_checks": 0,
+    "wiring": "jobs",
+    "handover": "code block",
+    "fixes": [
+      "typed",
+      "state",
+      "reseed",
+      "verify",
+      "critic"
+    ],
+    "image": "agai-sandbox:py312",
+    "scope": "eda"
+  },
+  "compare_with": "M1_linear"
+}

@@ -1,0 +1,2 @@
+/code/code.py:295: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  plt.boxplot([strong_4_10, weaker_4_10], labels=['Strong Flares (M/X)', 'Weaker Flares (B/C)'], patch_artist=True)

@@ -1,0 +1,21 @@
+{
+  "person": "jan",
+  "base_run": null,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "model_digest": "8b939f12b0f9",
+  "llm_max_seconds": 600,
+  "git_commit": "908d48c",
+  "git_dirty": true,
+  "machine": "MacBook-Air-von-Jan.local (Darwin, 10 CPUs)",
+  "ollama_url": "http://localhost:11434/v1",
+  "docker_image": "agai-sandbox:py312",
+  "started": "2026-12-28T13:34:49",
+  "finished": "2026-12-28T14:05:57",
+  "status": "complete"
+}

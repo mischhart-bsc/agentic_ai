@@ -1,0 +1,204 @@
+{
+  "experiment": "M3_eda_v2/jan_1",
+  "seed": 104,
+  "version": "5c",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": false,
+    "strong_share_increasing": true
+  },
+  "fact_score": 0.857,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 0.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 0.857,
+  "report_precision": 1.0,
+  "n_plots": 5,
+  "cost": {
+    "llm_calls": 33,
+    "prompt_tokens": 50956,
+    "completion_tokens": 7068,
+    "llm_seconds": 421.9,
+    "exec_seconds": 39.2,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": false
+  },
+  "funnel_depth": 7,
+  "report": {
+    "overall": 0.942,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.867,
+      "correctness": 0.928,
+      "method": 1.0,
+      "plots": 1.0
+    },
+    "flags": [
+      "wrong JSON values: pct_strong_per_year"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 4,
+        "length_ok": 0.5,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": true,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 5,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": false,
+          "strong_share_increasing": true
+        },
+        "fact_score": 0.857,
+        "text_numbers": 14,
+        "text_precision": 1.0,
+        "text_json_consistency": 1.0,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": true
+        },
+        "claims_score": 1.0,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": null,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 1.0
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 1.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 5,
+        "files": [
+          {
+            "name": "4-10_keV_distribution_log.png",
+            "bytes": 24467,
+            "std": 0.1233,
+            "ok": true
+          },
+          {
+            "name": "4_10_keV_energy_distribution.png",
+            "bytes": 27880,
+            "std": 0.1169,
+            "ok": true
+          },
+          {
+            "name": "monthly_flares.png",
+            "bytes": 65146,
+            "std": 0.0975,
+            "ok": true
+          },
+          {
+            "name": "rank_correlation_4_10_vs_10_15.png",
+            "bytes": 34466,
+            "std": 0.1205,
+            "ok": true
+          },
+          {
+            "name": "strong_flare_percentage_trend.png",
+            "bytes": 51800,
+            "std": 0.088,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 1.0
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 33,
+    "calls": 23,
+    "valid": 23,
+    "by_tool": {
+      "run_python": {
+        "calls": 23,
+        "valid": 23
+      }
+    },
+    "status": {
+      "ok": 23
+    },
+    "runs": 23,
+    "runs_failed": 5,
+    "recovered": true,
+    "turn_first_success": 5,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 0,
+    "longest_error_streak": 1,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "revised",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": [
+    "unverified: Compute the percentage of strong flares (M or X) for each year from 2022 to 2025",
+    "unverified: Show how many values are missing per column, only for the columns that have missing values. Print column name and number."
+  ]
+}

@@ -1,0 +1,12 @@
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]
+/code/code.py:96: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  strong_in_year = year_data[strong_mask]

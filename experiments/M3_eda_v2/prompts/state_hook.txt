@@ -1,0 +1,32 @@
+
+import sys as _sys
+
+
+def _state(kind, value, tb):
+    import traceback
+    import pandas as pd
+    scope, t = {}, tb
+    while t is not None:
+        if t.tb_frame.f_code.co_filename.startswith("/code/"):
+            scope = {**scope, **t.tb_frame.f_locals}
+        t = t.tb_next
+    lines = []
+    for name, v in scope.items():
+        if name.startswith("_"):
+            continue
+        if isinstance(v, pd.DataFrame):
+            cols = ", ".join(f"{c} ({d})" for c, d in list(v.dtypes.items())[-12:])
+            more = f"last 12 of {v.shape[1]} columns: " if v.shape[1] > 12 else "columns: "
+            lines.append(f"  {name}: DataFrame, {len(v)} rows, {more}{cols}")
+        elif isinstance(v, pd.Series):
+            lines.append(f"  {name}: Series of {v.dtype}, {len(v)} values, index {type(v.index).__name__} of {v.index.dtype}")
+        elif isinstance(v, (int, float, str)):
+            lines.append(f"  {name}: {type(v).__name__} = {str(v)[:60]!r}")
+    if lines:
+        print("Variables when the error happened:\n" + "\n".join(lines[-15:]), file=_sys.stderr)
+    frames = [f for f in traceback.extract_tb(tb) if f.filename.startswith("/code/")]
+    print("Traceback (most recent call last):\n" + "".join(traceback.format_list(frames))
+          + "".join(traceback.format_exception_only(kind, value)), file=_sys.stderr)
+
+
+_sys.excepthook = _state

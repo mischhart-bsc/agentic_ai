@@ -1,0 +1,4 @@
+/code/code.py:49: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  monthly_groups = df.groupby(pd.Grouper(key='start_UTC', freq='M')).agg({
+/code/code.py:54: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  total_flares = df.groupby(pd.Grouper(key='start_UTC', freq='M')).size().reset_index(name='total')

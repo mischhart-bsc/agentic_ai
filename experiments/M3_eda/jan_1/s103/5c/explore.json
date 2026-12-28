@@ -1,0 +1,67 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show the distribution of the solar orbiter's high-resolution position (hpc_x_solo and hpc_y_solo) in solar longitude and latitude, and their spatial coherence over time.",
+        "kind": "distribution",
+        "title": "Distribution of Solar Orbiter's Position (HPC)"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show how the estimated mean GOES flux relates to the strength of flares, and compute the rank correlation between flare strength and flux magnitude.",
+        "kind": "relationship",
+        "title": "Flare Strength vs. GOES Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "4-10 keV"
+        ],
+        "goal": "Compare the 4-10 keV emission intensity between strong flares (M/X class) and weaker flares (C/B class) to assess how energy output scales with flare strength.",
+        "kind": "comparison",
+        "title": "Energy Output by Flare Strength"
+      },
+      {
+        "columns": [
+          "visible_from_earth"
+        ],
+        "goal": "Show how many flares were visible from Earth, and how that proportion changed over time, by plotting the number of visible flares per month.",
+        "kind": "distribution",
+        "title": "Visibility of Flares from Earth Over Time"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Data quality",
+      "goal": "Show how many values are missing per column, for the columns that have missing values.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of Solar Orbiter's Position (HPC)",
+      "goal": "Show the distribution of the solar orbiter's high-resolution position (hpc_x_solo and hpc_y_solo) in solar longitude and latitude, and their spatial coherence over time. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Flare Strength vs. GOES Flux",
+      "goal": "Show how the estimated mean GOES flux relates to the strength of flares, and compute the rank correlation between flare strength and flux magnitude. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Energy Output by Flare Strength",
+      "goal": "Compare the 4-10 keV emission intensity between strong flares (M/X class) and weaker flares (C/B class) to assess how energy output scales with flare strength. Columns: goes_estimated_mean_class, 4-10 keV.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

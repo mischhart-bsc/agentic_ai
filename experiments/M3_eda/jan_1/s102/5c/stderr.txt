@@ -1,0 +1,5 @@
+/code/code.py:329: RuntimeWarning: invalid value encountered in log10
+  x_bins = np.logspace(np.log10(x_min), np.log10(x_max), 51)
+/code/code.py:330: RuntimeWarning: invalid value encountered in log10
+  y_bins = np.logspace(np.log10(y_min), np.log10(y_max), 51)
+@@PLOT@@hpc_position_log_scale.png|it shows no valid values
