@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compare the median 4-10 keV counts for strong flares (M/X class) and weak flares (B/C class) across different years to see if the gap in flare strength has widened or narrowed over time.",
+    "question": "Has the strength gap between strong and weak flares evolved over time, especially during years with high overall flare activity?",
+    "title": "Evolution of the strength gap between strong and weak flares over time",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "visible_from_earth"
+    ],
+    "goal": "Examine whether flares on the far side of the Sun (not visible from Earth) are systematically weaker or less frequently detected, and how this varies by year to assess observational bias.",
+    "question": "Do far-side flares (not visible from Earth) show a consistent difference in strength or frequency compared to Earth-facing flares, and does this pattern change over time?",
+    "title": "Visibility bias: strength and frequency of far-side versus Earth-facing flares",
+    "refused": "",
+    "job": {
+      "title": "Visibility bias: strength and frequency of far-side versus Earth-facing flares",
+      "question": "Do far-side flares (not visible from Earth) show a consistent difference in strength or frequency compared to Earth-facing flares, and does this pattern change over time?",
+      "kind": "comparison",
+      "goal": "Examine whether flares on the far side of the Sun (not visible from Earth) are systematically weaker or less frequently detected, and how this varies by year to assess observational bias.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count for each quartile of flare longitude (hpc_x_solo) grouped by flare strength (strong vs. weak), to assess whether flares at different disk positions show systematically different intensity patterns.",
+    "question": "Do flares occurring at specific longitudes (e.g., near the solar disk edge or center) have systematically different 4-10 keV intensities, and does this differ between strong and weak flares?",
+    "title": "Median 4-10 keV by Longitude Quartile and Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Median 4-10 keV by Longitude Quartile and Flare Strength",
+      "question": "Do flares occurring at specific longitudes (e.g., near the solar disk edge or center) have systematically different 4-10 keV intensities, and does this differ between strong and weak flares?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count for each quartile of flare longitude (hpc_x_solo) grouped by flare strength (strong vs. weak), to assess whether flares at different disk positions show systematically different intensity patterns. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

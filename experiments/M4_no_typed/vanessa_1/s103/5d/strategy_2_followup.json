@@ -1,0 +1,62 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine how the distribution of flare strength (GOES class) relates to the 4-10 keV and 10-15 keV X-ray count rates to assess whether higher-energy flares show a consistent increase in the 10-15 keV band relative to the 4-10 keV band, revealing a potential energy scaling pattern that differs across classes.",
+    "question": "Does the ratio of 10-15 keV to 4-10 keV X-ray count rates increase with flare strength (as defined by GOES class), and is this pattern consistent across different flare classes?",
+    "title": "Energy Band Ratio by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of heliographic longitude (hgs_lon) for strong flares (M/X class) versus other flares, and check whether flares on the Earth-facing side (visible_from_earth=True) are more likely to occur at specific longitudes, suggesting regional activity patterns or observational biases.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does visibility from Earth influence the spatial distribution of strong flares?",
+    "title": "Spatial Distribution of Strong Flares by Hemisphere and Visibility",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Hemisphere and Visibility",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does visibility from Earth influence the spatial distribution of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of heliographic longitude (hgs_lon) for strong flares (M/X class) versus other flares, and check whether flares on the Earth-facing side (visible_from_earth=True) are more likely to occur at specific longitudes, suggesting regional activity patterns or observational biases. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count rate for strong flares, grouped by Solar Orbiter's distance from the Sun, to see if flare intensity decreases as the spacecraft moves farther from the Sun.",
+    "question": "Does the strength of strong flares (as measured by 4-10 keV count rate) decrease as Solar Orbiter moves farther from the Sun?",
+    "title": "Flare Strength vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. Solar Orbiter Distance",
+      "question": "Does the strength of strong flares (as measured by 4-10 keV count rate) decrease as Solar Orbiter moves farther from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count rate for strong flares, grouped by Solar Orbiter's distance from the Sun, to see if flare intensity decreases as the spacecraft moves farther from the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

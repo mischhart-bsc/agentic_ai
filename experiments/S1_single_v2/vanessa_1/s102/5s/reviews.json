@@ -1,0 +1,31 @@
+[
+  {
+    "title": "X-Ray Band Correlation",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Orbital Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Heliographic Longitude",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

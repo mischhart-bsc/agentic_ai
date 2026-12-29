@@ -1,0 +1,79 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count rate, revealing whether stronger flares consistently produce higher emissions in this band.",
+    "question": "Does the strength of a solar flare (as estimated by GOES class) correlate with its 4-10 keV X-ray emission level?",
+    "title": "Flare Strength vs. 4-10 keV Emission",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. 4-10 keV Emission",
+      "question": "Does the strength of a solar flare (as estimated by GOES class) correlate with its 4-10 keV X-ray emission level?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count rate, revealing whether stronger flares consistently produce higher emissions in this band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the measured flare position accuracy, particularly in the x-direction, to assess observational bias due to viewing angle.",
+    "question": "How does Solar Orbiter's distance from the Sun influence the accuracy of flare position measurements?",
+    "title": "Position Accuracy by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Position Accuracy by Solar Orbiter Distance",
+      "question": "How does Solar Orbiter's distance from the Sun influence the accuracy of flare position measurements?",
+      "kind": "relationship",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the measured flare position accuracy, particularly in the x-direction, to assess observational bias due to viewing angle.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the distribution of flare strength between flares visible from Earth and those on the far side of the Sun, to assess whether Earth-facing flares are systematically stronger or more frequent.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun?",
+    "title": "Strength of Flares by Visibility from Earth",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute and plot the distribution of flare strength categories (M/X/B/C) across different distances of the Solar Orbiter from the Sun, to assess whether flares at different orbital positions show a shift in observed strength distribution.",
+    "question": "Does the estimated strength of solar flares (as classified by GOES) vary depending on the Solar Orbiter's distance from the Sun?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Orbiter Distance",
+      "question": "Does the estimated strength of solar flares (as classified by GOES) vary depending on the Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute and plot the distribution of flare strength categories (M/X/B/C) across different distances of the Solar Orbiter from the Sun, to assess whether flares at different orbital positions show a shift in observed strength distribution. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

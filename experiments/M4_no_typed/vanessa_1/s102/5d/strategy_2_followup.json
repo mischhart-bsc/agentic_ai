@@ -1,0 +1,74 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Compare the distribution of 4-10 keV X-ray counts across flare strength classes, and examine the relationship between 4-10 keV and 10-15 keV counts within each strength category to assess whether higher-energy bands show a consistent scaling with flare strength.",
+    "question": "Does the 4-10 keV X-ray count consistently increase with the GOES class (strong vs. non-strong), and is there a clear relationship between 4-10 keV and 10-15 keV counts that differs by flare strength?",
+    "title": "Energy Band Scaling in Strong vs. Non-Strong Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine how the heliographic longitude of flares varies by strength class and whether the distribution shifts at different Solar Orbiter distances, to determine if flare location is influenced by viewing angle or spacecraft position.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this pattern change as Solar Orbiter moves farther from the Sun?",
+    "title": "Heliographic Longitude Distribution by Flare Strength and Distance",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Longitude Distribution by Flare Strength and Distance",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this pattern change as Solar Orbiter moves farther from the Sun?",
+      "kind": "comparison",
+      "goal": "Examine how the heliographic longitude of flares varies by strength class and whether the distribution shifts at different Solar Orbiter distances, to determine if flare location is influenced by viewing angle or spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median GOES class of flares by heliographic longitude and solar orbiter distance, to see if strong flares are more likely to occur at specific longitudes or when Solar Orbiter is at certain distances from the Sun.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this pattern change depending on Solar Orbiter's distance from the Sun?",
+    "title": "Strong Flares by Heliographic Longitude and Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray count for each heliographic longitude bin (0 to 180 degrees), stratified by flare strength (strong vs. non-strong), to identify whether strong flares are more likely to occur at specific longitudes on the solar disk.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this pattern differ from weaker flares? Could this indicate a regional preference in solar magnetic activity or flare generation zones? (This goes beyond the original research question by linking flare strength to spatial location on the Sun, independent of the STIX observation geometry.)",
+    "title": "Strong Flares by Heliographic Longitude: Strength vs. Location",
+    "refused": "",
+    "job": {
+      "title": "Strong Flares by Heliographic Longitude: Strength vs. Location",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this pattern differ from weaker flares? Could this indicate a regional preference in solar magnetic activity or flare generation zones? (This goes beyond the original research question by linking flare strength to spatial location on the Sun, independent of the STIX observation geometry.)",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV X-ray count for each heliographic longitude bin (0 to 180 degrees), stratified by flare strength (strong vs. non-strong), to identify whether strong flares are more likely to occur at specific longitudes on the solar disk. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

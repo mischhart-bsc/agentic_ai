@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray count for each GOES class category to see if stronger flares (e.g., M/X-class) consistently have higher energy emissions across the observed period.",
+    "question": "Do stronger flares (as defined by GOES class) show a consistent pattern in 4-10 keV X-ray counts, and is there a systematic difference between M/X-class and weaker flares?",
+    "title": "Energy Output by Flare Strength Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median flare positions (in arcseconds from disk center) in the hpc_x_solo and hpc_y_solo for flares visible from Earth versus those not visible (far-side flares), to assess whether observation bias affects position accuracy or distribution.",
+    "question": "Are flares on the far side of the Sun (not visible from Earth) systematically different in position or occurrence compared to Earth-facing flares?",
+    "title": "Position Bias by Visibility from Earth",
+    "refused": "",
+    "job": {
+      "title": "Position Bias by Visibility from Earth",
+      "question": "Are flares on the far side of the Sun (not visible from Earth) systematically different in position or occurrence compared to Earth-facing flares?",
+      "kind": "comparison",
+      "goal": "Compare the median flare positions (in arcseconds from disk center) in the hpc_x_solo and hpc_y_solo for flares visible from Earth versus those not visible (far-side flares), to assess whether observation bias affects position accuracy or distribution.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray count for each GOES class, stratified by Solar Orbiter's distance from the Sun, to assess whether flare strength varies systematically with the spacecraft's position relative to the Sun.",
+    "question": "Does the strength of solar flares (as measured by 4-10 keV counts) differ by GOES class at different distances between Solar Orbiter and the Sun? And is this relationship consistent across flare classes or does it emerge only in specific classes or distance ranges?",
+    "title": "Flare Strength by GOES Class and Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by GOES Class and Solar Orbiter Distance",
+      "question": "Does the strength of solar flares (as measured by 4-10 keV counts) differ by GOES class at different distances between Solar Orbiter and the Sun? And is this relationship consistent across flare classes or does it emerge only in specific classes or distance ranges?",
+      "kind": "relationship",
+      "goal": "Compute the median 4-10 keV X-ray count for each GOES class, stratified by Solar Orbiter's distance from the Sun, to assess whether flare strength varies systematically with the spacecraft's position relative to the Sun. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "4-10 keV",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

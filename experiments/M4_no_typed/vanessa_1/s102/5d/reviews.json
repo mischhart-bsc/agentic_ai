@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Flare Strength vs. 4-10 keV Emission",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV flux and count for each group, but the reported median flux for strong flares (253,951) is extremely high and inconsistent with typical flare energy responses—this suggests a possible outlier or error in the data or grouping, and the analysis does not verify whether the relationship is consistent across flare strength levels as requested.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "answers_question": false,
+    "fix": "The job asks for a histogram of the spatial distribution of flares across the solar disk based on hpc_x_solo and hpc_y_solo, including count, min, quartiles, median, and max of the column — but the output only provides statistics for hpc_x_solo, not hpc_y_solo, and does not address the spatial distribution in terms of position on the solar disk as seen from Solar Orbiter, which requires analysis of both coordinates or a 2D distribution, not just one dimension.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength and Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Heliographic Longitude Distribution by Flare Strength and Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Strong Flares by Heliographic Longitude: Strength vs. Location",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

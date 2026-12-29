@@ -1,0 +1,58 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray counts to understand how energy band measurements correlate and whether higher-energy flares are consistently stronger.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_kev_stats (6 entries):
+  count: 33076
+  min: 3.032
+  25th_percentile: 3.237
+  median: 3.505
+  75th_percentile: 3.988
+  max: 7.435
+log_10_15_kev_stats (6 entries):
+  count: 33076
+  min: 1.69
+  25th_percentile: 2.223
+  median: 2.525
+  75th_percentile: 3.036
+  max: 5.677
+
+Explore whether the distance of Solar Orbiter from the Sun influences the strength of detected flares, by comparing flare strength across different orbital distances. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_solo_distance_vs_flux: 0.4384 (moderate relationship)
+
+Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, indicating a geographic preference for strong flares on the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+total_flares_per_strength_group (2 entries):
+  strong: 1470
+  non_strong: 29130
+  the largest is 19.8 times the smallest: a large difference
+median_flux_per_strength_group (2 entries):
+  strong: 2e-05
+  non_strong: 1e-06
+  the largest is 20 times the smallest: a large difference
+
+Examine how the 4-10 keV X-ray count varies with flare strength, to assess whether higher-flare strength is consistently associated with higher 4-10 keV counts, and whether there is a threshold beyond which the signal increases sharply. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+total_flares_per_strength_group (2 entries):
+  strong: 1637
+  non_strong: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_kev_per_strength_group (2 entries):
+  strong: 253951
+  non_strong: 2943
+  the largest is 86.3 times the smallest: a large difference
+

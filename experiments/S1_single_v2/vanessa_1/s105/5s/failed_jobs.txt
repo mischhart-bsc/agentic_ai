@@ -1,0 +1,4 @@
+left out: Compute and plot the average strength of strong flares (M or X class) by Solar Orbiter's distance from the Sun to assess whether flare intensity varies with spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+unverified: Compute and plot the distribution of flares by heliographic longitude, grouped by whether they were visible from Earth, to reveal regional patterns in flare occurrence.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

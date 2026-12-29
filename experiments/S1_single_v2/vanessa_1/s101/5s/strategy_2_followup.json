@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether strong flares (M/X class) are more likely to occur on the Earth-facing side of the Sun, which could suggest a directional bias in solar activity or observational visibility.",
+    "question": "Are strong solar flares more common on the Earth-facing side of the Sun compared to the far side?",
+    "title": "Strong Flares on Earth-Facing vs. Far Side of the Sun",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Assess how the 4-10 keV count varies between strong flares (M/X) and weaker flares (A–C), to understand whether the 4-10 keV band is a reliable proxy for flare strength.",
+    "question": "Does the 4-10 keV count increase systematically with the strength of the flare (as defined by GOES class), and is it consistent across different flare classes?",
+    "title": "4-10 keV Count by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Count by Flare Strength",
+      "question": "Does the 4-10 keV count increase systematically with the strength of the flare (as defined by GOES class), and is it consistent across different flare classes?",
+      "kind": "comparison",
+      "goal": "Assess how the 4-10 keV count varies between strong flares (M/X) and weaker flares (A–C), to understand whether the 4-10 keV band is a reliable proxy for flare strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Assess how the 4-10 keV count varies between strong flares (M/X) and weaker flares (A–C), to understand whether the 4-10 keV band is a reliable proxy for flare strength and whether there is a systematic relationship between count magnitude and GOES class.",
+    "question": "Does the 4-10 keV count increase systematically with the strength of the flare (as defined by GOES class), and is it consistent across different flare classes? Is the 4-10 keV band a reliable indicator of flare intensity?",
+    "title": "4-10 keV Count by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether strong flares (M/X class) are more likely to occur on the Earth-facing side of the Sun, which could indicate a directional bias in solar activity or observational visibility, and explore whether the distribution of strong flares differs between Earth-facing and far-side flares.",
+    "question": "Are strong solar flares more common on the Earth-facing side of the Sun compared to the far side, and does this vary by year or flare strength class?",
+    "title": "Strong Flares on Earth-Facing vs. Far Side of the Sun",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  }
+]

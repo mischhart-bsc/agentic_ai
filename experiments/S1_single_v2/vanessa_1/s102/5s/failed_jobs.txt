@@ -1,0 +1,2 @@
+left out: Analyze how the heliographic longitude of flares relates to whether they were visible from Earth, to understand the spatial distribution and Earth-facing flare activity.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

@@ -1,0 +1,2 @@
+unverified: Compute the median heliographic longitude (hgs_lon) for strong and non-strong flares separately, and plot the distribution to see whether strong flares cluster in specific longitudes—such as near the solar equator or at high latitudes—potentially revealing a pattern related to solar activity zones. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

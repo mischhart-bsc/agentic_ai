@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Flare Strength vs. X-ray Count Distribution",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Position Measurement Reliability by Orbital Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by GOES Class and Solar Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV X-ray count stratified by GOES class and distance, but the code uses goes_estimated_mean_flux (GOES-equivalent flux) instead of the 4-10 keV count column, so it does not answer the question about flare strength as measured by 4-10 keV counts.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

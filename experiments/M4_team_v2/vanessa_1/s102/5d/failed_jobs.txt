@@ -1,0 +1,2 @@
+left out: Compute the distribution of 4-10 keV emission for strong flares (M/X class) across different distances of Solar Orbiter from the Sun, to see whether flare intensity varies with spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

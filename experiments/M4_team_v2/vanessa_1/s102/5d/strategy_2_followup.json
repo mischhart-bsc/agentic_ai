@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the distribution of 4-10 keV emission for strong flares (M/X class) across different distances of Solar Orbiter from the Sun, to see whether flare intensity varies with spacecraft position.",
+    "question": "Does the strength of strong flares (as measured by 4-10 keV emission) depend on Solar Orbiter's distance from the Sun, and is this relationship consistent across flare locations on the Sun?",
+    "title": "Strength of Strong Flares by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strength of Strong Flares by Solar Orbiter Distance",
+      "question": "Does the strength of strong flares (as measured by 4-10 keV emission) depend on Solar Orbiter's distance from the Sun, and is this relationship consistent across flare locations on the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of 4-10 keV emission for strong flares (M/X class) across different distances of Solar Orbiter from the Sun, to see whether flare intensity varies with spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median heliographic longitude of strong flares between flares visible from Earth and those on the far side of the Sun, to explore whether strong flares are preferentially located in specific solar regions or sides.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun than on the far side, and does this affect the distribution of their heliographic longitude?",
+    "title": "Heliographic Longitude of Strong Flares by Visibility from Earth",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Longitude of Strong Flares by Visibility from Earth",
+      "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun than on the far side, and does this affect the distribution of their heliographic longitude?",
+      "kind": "comparison",
+      "goal": "Compare the median heliographic longitude of strong flares between flares visible from Earth and those on the far side of the Sun, to explore whether strong flares are preferentially located in specific solar regions or sides. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

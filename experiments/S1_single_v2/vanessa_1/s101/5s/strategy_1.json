@@ -1,0 +1,79 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Plot the distribution of 4-10 keV counts and show how it relates to 10-15 keV counts to understand the energy response of flares across different X-ray bands.",
+    "question": "How do the X-ray counts in the 4-10 keV and 10-15 keV bands correlate, and what does this reveal about flare intensity?",
+    "title": "Energy Band Correlation in Solar Flares",
+    "refused": "",
+    "job": {
+      "title": "Energy Band Correlation in Solar Flares",
+      "question": "How do the X-ray counts in the 4-10 keV and 10-15 keV bands correlate, and what does this reveal about flare intensity?",
+      "kind": "distribution",
+      "goal": "Plot the distribution of 4-10 keV counts and show how it relates to 10-15 keV counts to understand the energy response of flares across different X-ray bands.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compare the share of strong flares (M/X class) across different Solar Orbiter distances to assess how orbital position influences flare strength.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the frequency or strength of strong flares?",
+    "title": "Strong Flare Frequency vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Frequency vs. Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the frequency or strength of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the share of strong flares (M/X class) across different Solar Orbiter distances to assess how orbital position influences flare strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute and compare the number of strong flares (M/X) on the Earth-facing side versus the far side of the Sun.",
+    "question": "Are strong flares more common on the Earth-facing side of the Sun?",
+    "title": "Strong Flares on Earth-Facing vs. Far Side of the Sun",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine the distribution of 4-10 keV counts and assess how they correlate with 10-15 keV counts to understand the energy response of flares and the consistency of X-ray emission across different bands.",
+    "question": "How do the X-ray counts in the 4-10 keV and 10-15 keV bands correlate, and what does this reveal about flare intensity and energy distribution?",
+    "title": "Energy Band Correlation in Solar Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compute the number of strong flares (M/X class) on the Earth-facing side versus the far side of the Sun to identify whether strong flares are more likely to occur on the side visible from Earth.",
+    "question": "Are strong solar flares more frequent on the Earth-facing side of the Sun compared to the far side?",
+    "title": "Strong Flares on Earth-Facing vs. Far Side of the Sun",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  }
+]

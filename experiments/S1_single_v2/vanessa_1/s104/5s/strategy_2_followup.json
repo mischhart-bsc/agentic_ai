@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV",
+      "hgs_lon"
+    ],
+    "goal": "Examine whether strong flares are more likely to occur at high heliographic longitudes (e.g., near active regions), and whether the 4-10 keV and 10-15 keV counts correlate differently in those regions.",
+    "question": "Are strong flares more common at specific heliographic longitudes, and does the energy band correlation differ in those regions?",
+    "title": "Heliographic Longitude and Energy Band Correlation in Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Longitude and Energy Band Correlation in Strong Flares",
+      "question": "Are strong flares more common at specific heliographic longitudes, and does the energy band correlation differ in those regions?",
+      "kind": "relationship",
+      "goal": "Examine whether strong flares are more likely to occur at high heliographic longitudes (e.g., near active regions), and whether the 4-10 keV and 10-15 keV counts correlate differently in those regions.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance",
+      "hgs_lat"
+    ],
+    "goal": "Investigate whether the strength of flares varies with solar latitude and whether the observed flux is higher when Solar Orbiter is closer to the Sun, particularly at higher latitudes where active regions are often located.",
+    "question": "Does flare strength depend on solar latitude and Solar Orbiter's distance from the Sun?",
+    "title": "Flare Strength by Solar Latitude and Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Latitude and Orbiter Distance",
+      "question": "Does flare strength depend on solar latitude and Solar Orbiter's distance from the Sun?",
+      "kind": "relationship",
+      "goal": "Investigate whether the strength of flares varies with solar latitude and whether the observed flux is higher when Solar Orbiter is closer to the Sun, particularly at higher latitudes where active regions are often located.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

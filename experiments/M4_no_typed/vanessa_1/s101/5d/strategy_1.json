@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV X-ray count intensity, revealing whether stronger flares consistently show higher emission in this energy band.",
+    "question": "Is there a clear relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count intensity? Does the intensity increase systematically with flare strength?",
+    "title": "Flare Strength and X-ray Emission Intensity",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength and X-ray Emission Intensity",
+      "question": "Is there a clear relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count intensity? Does the intensity increase systematically with flare strength?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV X-ray count intensity, revealing whether stronger flares consistently show higher emission in this energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Map the spatial distribution of flares across the solar disk as seen from Solar Orbiter, showing whether flares are clustered in specific regions or spread uniformly.",
+    "question": "Where on the solar disk do flares tend to occur, and is there a preferred location based on the observation geometry?",
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flares on the Solar Disk",
+      "question": "Where on the solar disk do flares tend to occur, and is there a preferred location based on the observation geometry?",
+      "kind": "distribution",
+      "goal": "Map the spatial distribution of flares across the solar disk as seen from Solar Orbiter, showing whether flares are clustered in specific regions or spread uniformly.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether the likelihood of observing strong flares (M/X-class) changes with Solar Orbiter’s distance from the Sun, indicating observational bias or physical variation.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the observed frequency or strength of strong flares?",
+    "title": "Distance of Solar Orbiter and Strength of Observed Flares",
+    "refused": "",
+    "job": {
+      "title": "Distance of Solar Orbiter and Strength of Observed Flares",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the observed frequency or strength of strong flares?",
+      "kind": "comparison",
+      "goal": "Determine whether the likelihood of observing strong flares (M/X-class) changes with Solar Orbiter’s distance from the Sun, indicating observational bias or physical variation. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,121 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine the relationship between the 4-10 keV and 10-15 keV X-ray counts to understand how lower and higher energy bands correlate in flares.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+Summary Statistics: 4-10 keV (5 entries):
+  count: 33076
+  min: 1076
+  median: 3199
+  mean: 41884
+  max: 27216076
+Summary Statistics: 10-15 keV (5 entries):
+  count: 33076
+  min: 49
+  median: 335
+  mean: 4522
+  max: 475135
+
+Explore whether the distance of Solar Orbiter from the Sun influences the observed GOES class of flares, potentially indicating observational biases. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+Rank Correlation between goes_estimated_mean_flux and solo_position_AU_distance: 0.4384 (moderate relationship)
+Median goes_estimated_mean_flux by quartile of solo_position_AU_distance (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+
+Explore whether flares occurring at specific heliographic longitudes (e.g., near active regions) are more likely to be strong (M/X class), to identify regional patterns in flare activity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+Number of strong flares per hgs_lon_group (10 entries):
+  0: 133
+  1: 124
+  2: 156
+  3: 114
+  4: 123
+  5: 102
+  6: 182
+  7: 231
+  8: 183
+  9: 122
+  largest: 7 (231), smallest: 5 (102)
+Median 4-10 keV for strong flares per hgs_lon_group (10 entries):
+  0: 237567
+  1: 278527
+  2: 204799
+  3: 278527
+  4: 278527
+  5: 278527
+  6: 229375
+  7: 278527
+  8: 278527
+  9: 221183
+  largest: 1 (278527), smallest: 2 (204799)
+Number of non-strong flares per hgs_lon_group (10 entries):
+  0: 2438
+  1: 3025
+  2: 3141
+  3: 2578
+  4: 2512
+  5: 2507
+  6: 3554
+  7: 3967
+  8: 2947
+  9: 2461
+  largest: 7 (3967), smallest: 0 (2438)
+Median 4-10 keV for non-strong flares per hgs_lon_group (10 entries):
+  0: 2943
+  1: 3199
+  2: 2943
+  3: 2718
+  4: 2943
+  5: 2943
+  6: 2943
+  7: 3199
+  8: 3199
+  9: 3199
+  largest: 1 (3199), smallest: 3 (2718)
+
+Examine whether strong flares are more likely to occur at high heliographic longitudes (e.g., near active regions), and whether the 4-10 keV and 10-15 keV counts correlate differently in those regions.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+Median 4-10 keV for strong flares per hgs_lon_group (4 entries):
+  (-179.906, -89.896]: 253951
+  (-89.896, 13.793]: 237567
+  (13.793, 87.244]: 237567
+  (87.244, 179.999]: 278527
+  largest: (87.244, 179.999] (278527), smallest: (-89.896, 13.793] (237567)
+  the largest is 1.17 times the smallest: a small difference
+Median 10-15 keV for strong flares per hgs_lon_group (4 entries):
+  (-179.906, -89.896]: 29695
+  (-89.896, 13.793]: 27647
+  (13.793, 87.244]: 27647
+  (87.244, 179.999]: 34815
+  largest: (87.244, 179.999] (34815), smallest: (-89.896, 13.793] (27647)
+  the largest is 1.26 times the smallest: a small difference
+Rank correlation between 4-10 keV and 10-15 keV for strong flares: 0.9714 (strong relationship)
+
+Investigate whether the strength of flares varies with solar latitude and whether the observed flux is higher when Solar Orbiter is closer to the Sun, particularly at higher latitudes where active regions are often located.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+Rank correlation between goes_estimated_mean_flux and hgs_lat: -0.03246 (no relationship)
+Median goes_estimated_mean_flux by quartile of hgs_lat (4 entries):
+  (-87.51700000000001, -16.926]: 1.019e-06
+  (-16.926, -8.506]: 1.026e-06
+  (-8.506, 14.964]: 1e-06
+  (14.964, 89.344]: 1e-06
+  largest: (-16.926, -8.506] (1.026e-06), smallest: (-8.506, 14.964] (1e-06)
+  the largest is 1.03 times the smallest: hardly any difference
+

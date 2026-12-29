@@ -1,0 +1,82 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV X-ray count intensity, revealing whether stronger flares consistently show higher emission in this energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_class_vs_4_10_kev_medians (2 entries):
+  Strong: 253951
+  Other: 2943
+  the largest is 86.3 times the smallest: a large difference
+flare_class_vs_4_10_kev_counts (2 entries):
+  Strong: 1637
+  Other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Map the spatial distribution of flares across the solar disk as seen from Solar Orbiter, showing whether flares are clustered in specific regions or spread uniformly.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+spatial_distribution_stats (5 entries):
+  count: 61200
+  minimum: 0.008997
+  quartiles: 323.8
+  median: 590.3
+  maximum: 4811
+
+Determine whether the likelihood of observing strong flares (M/X-class) changes with Solar Orbiter’s distance from the Sun, indicating observational bias or physical variation. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_solo_distance_by_group (2 entries):
+  strong: 0.7863
+  other: 0.6767
+  the largest is 1.16 times the smallest: a small difference
+
+Compute the median heliographic longitude (hgs_lon) for strong and non-strong flares separately, and plot the distribution to see whether strong flares cluster in specific longitudes—such as near the solar equator or at high latitudes—potentially revealing a pattern related to solar activity zones. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+
+Compute the median hpc_x_solo (flare longitude) for strong and non-strong flares, stratified by Solar Orbiter's distance from the Sun, to see whether flare location shifts with spacecraft position and whether strong flares occur more frequently at specific disk locations when Solar Orbiter is at different distances. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_hpc_x_solo_by_group_and_distance, non-strong (721 entries):
+  largest: 0.368 (1825), smallest: 0.502 (-1811)
+median_hpc_x_solo_by_group_and_distance, strong (721 entries):
+  largest: 0.304 (3101), smallest: 0.311 (-3052)
+flare_count_by_group_and_distance, non-strong (33076 entries):
+  largest: 0.2926 (1), smallest: 0.2926 (1)
+flare_count_by_group_and_distance, strong (33076 entries):
+  largest: 0.2926 (1), smallest: 0.2926 (1)
+

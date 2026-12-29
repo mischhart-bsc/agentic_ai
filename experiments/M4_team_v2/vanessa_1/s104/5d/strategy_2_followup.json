@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of 4-10 keV count rates for flares categorized by their GOES-equivalent class (M/X vs. lower classes) to assess whether strong flares consistently show higher X-ray emission intensity.",
+    "question": "Do strong flares (M/X class) consistently show higher 4-10 keV count rates compared to weaker flares (B/C class), indicating more intense X-ray emission?",
+    "title": "Strength of Flares and X-Ray Emission Intensity",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux",
+      "hgs_lat"
+    ],
+    "goal": "Examine how the estimated GOES flux of flares varies with Solar Orbiter's distance from the Sun, and whether this relationship differs by heliographic latitude to determine if observational distance or solar location distorts flux measurements.",
+    "question": "Does the measured GOES flux of flares systematically change as Solar Orbiter moves closer or farther from the Sun, and does this effect vary by flare latitude?",
+    "title": "Flux Variation with Distance and Latitude",
+    "refused": "",
+    "job": {
+      "title": "Flux Variation with Distance and Latitude",
+      "question": "Does the measured GOES flux of flares systematically change as Solar Orbiter moves closer or farther from the Sun, and does this effect vary by flare latitude?",
+      "kind": "relationship",
+      "goal": "Examine how the estimated GOES flux of flares varies with Solar Orbiter's distance from the Sun, and whether this relationship differs by heliographic latitude to determine if observational distance or solar location distorts flux measurements.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Compute the median GOES-estimated flux and the distribution of flare classes (M/X vs. lower classes) across heliographic latitudes to see if strong flares are more common at high latitudes, where solar activity is known to be more intense.",
+    "question": "Are strong flares (M/X class) more likely to occur at high heliographic latitudes, where solar activity tends to be stronger, and does this pattern hold when considering the estimated flux of the flares?",
+    "title": "Latitudinal Bias of Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Latitudinal Bias of Strong Flares",
+      "question": "Are strong flares (M/X class) more likely to occur at high heliographic latitudes, where solar activity tends to be stronger, and does this pattern hold when considering the estimated flux of the flares?",
+      "kind": "comparison",
+      "goal": "Compute the median GOES-estimated flux and the distribution of flare classes (M/X vs. lower classes) across heliographic latitudes to see if strong flares are more common at high latitudes, where solar activity is known to be more intense. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lat",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

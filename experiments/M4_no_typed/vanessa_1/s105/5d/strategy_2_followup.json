@@ -1,0 +1,71 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray emission level for each GOES class group to see whether stronger flares (M/X-class) consistently show higher emission, and whether the distribution of emission levels differs between strong and non-strong flares.",
+    "question": "Does the strength of a solar flare (as estimated by GOES class) correlate with its 4-10 keV X-ray emission level, and is this relationship consistent across different flare classes?",
+    "title": "Flare Strength vs. 4-10 keV Emission",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo"
+    ],
+    "goal": "Compare the median hpc_x_solo position (flare location on the Sun) across GOES class groups to investigate whether strong flares tend to occur at specific longitudes or locations on the Sun, and whether positioning bias exists for stronger events.",
+    "question": "Do strong flares (M/X-class) occur more frequently at certain positions on the Sun compared to weaker flares, and is there a positional bias associated with flare strength?",
+    "title": "Flare Position by Strength Class",
+    "refused": "",
+    "job": {
+      "title": "Flare Position by Strength Class",
+      "question": "Do strong flares (M/X-class) occur more frequently at certain positions on the Sun compared to weaker flares, and is there a positional bias associated with flare strength?",
+      "kind": "comparison",
+      "goal": "Compare the median hpc_x_solo position (flare location on the Sun) across GOES class groups to investigate whether strong flares tend to occur at specific longitudes or locations on the Sun, and whether positioning bias exists for stronger events. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Compute the median flare position (in arcseconds from disk center) for each GOES class group, and plot the distribution of positions across strength classes to see if stronger flares occur in specific solar latitudes or longitudes.",
+    "question": "Do stronger solar flares (classified as M or X in GOES) occur more frequently at specific heliographic latitudes or longitudes, as inferred from their observed positions on the Sun?",
+    "title": "Positional Bias of Strong Flares by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hpc_x_solo"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray emission for each GOES class, and plot it against the median flare position (hpc_x_solo) in arcseconds, to explore whether stronger flares tend to occur at specific disk positions relative to the solar disk center.",
+    "question": "Do stronger flares (as classified by GOES) occur more frequently at particular positions on the Sun's disk, as observed from Solar Orbiter, and does this vary by flare strength class?",
+    "title": "Flare Strength and Positional Distribution on the Solar Disk",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength and Positional Distribution on the Solar Disk",
+      "question": "Do stronger flares (as classified by GOES) occur more frequently at particular positions on the Sun's disk, as observed from Solar Orbiter, and does this vary by flare strength class?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV X-ray emission for each GOES class, and plot it against the median flare position (hpc_x_solo) in arcseconds, to explore whether stronger flares tend to occur at specific disk positions relative to the solar disk center. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

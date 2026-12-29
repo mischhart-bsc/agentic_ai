@@ -1,0 +1,79 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare strength (by GOES class) correlates with the 4-10 keV X-ray count, which is a general measure of flare size. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_group (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+count_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Examine how the solar orbital distance of Solar Orbiter affects the accuracy or measured position of flares, particularly in the x-direction.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_solo_distance_x_position: -0.03222 (no relationship)
+median_hpc_x_solo_by_quartile_solo_distance (4 entries):
+  0: 270.8
+  1: 165.7
+  2: -262.2
+  3: -71.59
+  largest: 0 (270.8), smallest: 2 (-262.2)
+
+Compute and plot the median 4-10 keV count for each GOES class, grouped by Solar Orbiter's distance from the Sun, to explore whether flare intensity varies with spacecraft viewing distance. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_distance_quartiles (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+rank_correlation: 0.4384 (moderate relationship)
+
+Compare the median flare positions (in arcseconds from disk center) in the hpc_x_solo and hpc_y_solo for flares visible from Earth versus those not visible (far-side flares), to assess whether observation bias affects position accuracy or distribution.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+
+Compute the median 4-10 keV X-ray count for each GOES class, stratified by Solar Orbiter's distance from the Sun, to assess whether flare strength varies systematically with the spacecraft's position relative to the Sun. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_4_10_kev_by_class_distance_group, distance_group (8 entries):
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 0
+  5: 1
+  6: 2
+  7: 3
+  largest: 3 (3), smallest: 0 (0)
+median_4_10_kev_by_class_distance_group, median_4_10_kev (8 entries):
+  0: 3711
+  1: 3199
+  2: 2943
+  3: 2687
+  4: 753663
+  5: 311295
+  6: 221183
+  7: 139263
+  largest: 4 (753663), smallest: 3 (2687)
+  the largest is 280 times the smallest: a large difference
+rank_correlation: -0.0543 (no relationship)
+

@@ -1,0 +1,216 @@
+{
+  "experiment": "M4_no_typed/vanessa_1",
+  "seed": 104,
+  "version": "5d",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": 0.467,
+  "n_plots": 7,
+  "cost": {
+    "llm_calls": 42,
+    "prompt_tokens": 55190,
+    "completion_tokens": 12820,
+    "llm_seconds": 765.2,
+    "exec_seconds": 65.2,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 8,
+  "report": {
+    "overall": 0.899,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.867,
+      "correctness": 0.867,
+      "method": 0.857,
+      "plots": 1.0
+    },
+    "flags": [
+      "numbers in the report text do not match the data",
+      "trend not over the full years 2022-2025"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 4,
+        "length_ok": 0.5,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": true
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 7,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 15,
+        "text_precision": 0.467,
+        "text_json_consistency": 0.467,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": true
+        },
+        "claims_score": 1.0,
+        "text_facts": {
+          "n_months": false,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": true,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 0.8
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 7,
+        "files": [
+          {
+            "name": "flare_class_vs_4_10_kev_distribution.png",
+            "bytes": 30567,
+            "std": 0.0908,
+            "ok": true
+          },
+          {
+            "name": "hpc_x_solo_distribution.png",
+            "bytes": 29659,
+            "std": 0.1283,
+            "ok": true
+          },
+          {
+            "name": "median_4_10_kev_by_strength_quartiles.png",
+            "bytes": 43535,
+            "std": 0.2235,
+            "ok": true
+          },
+          {
+            "name": "median_flux_visible_vs_far_side.png",
+            "bytes": 40005,
+            "std": 0.1235,
+            "ok": true
+          },
+          {
+            "name": "monthly_flares_plot.png",
+            "bytes": 66883,
+            "std": 0.1394,
+            "ok": true
+          },
+          {
+            "name": "share_strong_flares_by_year.png",
+            "bytes": 17655,
+            "std": 0.1725,
+            "ok": true
+          },
+          {
+            "name": "solar_orbiter_distance_vs_flux.png",
+            "bytes": 239543,
+            "std": 0.1661,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 1.0
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 42,
+    "calls": 25,
+    "valid": 25,
+    "by_tool": {
+      "run_python": {
+        "calls": 25,
+        "valid": 25
+      }
+    },
+    "status": {
+      "ok": 25
+    },
+    "runs": 25,
+    "runs_failed": 10,
+    "recovered": true,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 3,
+    "longest_error_streak": 2,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "approved",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": [
+    "unverified: Compute the median 4-10 keV count for each quartile of flare longitude (hpc_x_solo) grouped by flare strength (strong vs. weak), to assess whether flares at different disk positions show systematically different intensity patterns. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index."
+  ]
+}

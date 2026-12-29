@@ -1,0 +1,46 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median 4-10 keV count for each GOES class to see how flare intensity in the 4-10 keV band varies with GOES class, revealing the relationship between measured X-ray intensity and flare strength classification.",
+    "question": "How does the X-ray intensity in the 4-10 keV band vary with the GOES class of the flare?",
+    "title": "X-ray Intensity by GOES Class",
+    "refused": "",
+    "job": {
+      "title": "X-ray Intensity by GOES Class",
+      "question": "How does the X-ray intensity in the 4-10 keV band vary with the GOES class of the flare?",
+      "kind": "relationship",
+      "goal": "Compute the median 4-10 keV count for each GOES class to see how flare intensity in the 4-10 keV band varies with GOES class, revealing the relationship between measured X-ray intensity and flare strength classification. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute and compare the average strength of strong flares (M or X class) across Solar Orbiter's distance from the Sun to determine if flare intensity is influenced by the spacecraft's orbital position.",
+    "question": "Does the strength of strong flares (M or X class) depend on Solar Orbiter's distance from the Sun?",
+    "title": "Strong Flare Strength vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Strength vs. Solar Orbiter Distance",
+      "question": "Does the strength of strong flares (M or X class) depend on Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute and compare the average strength of strong flares (M or X class) across Solar Orbiter's distance from the Sun to determine if flare intensity is influenced by the spacecraft's orbital position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

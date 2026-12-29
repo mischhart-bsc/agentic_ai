@@ -1,0 +1,2 @@
+left out: Compare the distribution of flares observed from Earth-facing versus far-side locations at different Solar Orbiter distances, to see if observation angle affects detectability.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

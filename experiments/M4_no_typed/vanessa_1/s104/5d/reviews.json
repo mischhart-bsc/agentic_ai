@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Energy Output by Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Sun",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Observational Bias by Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Visibility bias: strength and frequency of far-side versus Earth-facing flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Median 4-10 keV by Longitude Quartile and Flare Strength",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV count for each quartile of longitude grouped by strong vs. weak flares, with a series showing the median per group (weak and strong), but the current code computes a single median per group across all quartiles, not per quartile, and does not report the breakdown by quartile or the number of flares in each group as required.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

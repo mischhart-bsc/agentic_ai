@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon"
+    ],
+    "goal": "Examine whether flares occurring at specific heliographic longitudes (e.g., near active regions) are stronger on average, by analyzing the relationship between GOES-equivalent flux and heliographic longitude.",
+    "question": "Are flares at high heliographic longitudes (e.g., active regions) stronger than those at other longitudes, based on GOES-equivalent flux?",
+    "title": "Flare Strength by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Heliographic Longitude",
+      "question": "Are flares at high heliographic longitudes (e.g., active regions) stronger than those at other longitudes, based on GOES-equivalent flux?",
+      "kind": "relationship",
+      "goal": "Examine whether flares occurring at specific heliographic longitudes (e.g., near active regions) are stronger on average, by analyzing the relationship between GOES-equivalent flux and heliographic longitude.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether Earth-facing flares (visible_from_earth == True) are more likely to be strong (M or X class) than far-side flares, which could indicate a bias in detection or activity distribution.",
+    "question": "Does the share of strong flares differ between Earth-facing and far-side flares?",
+    "title": "Strong Flare Share by Visibility",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lat"
+    ],
+    "goal": "Determine whether flares occurring at high heliographic latitudes (e.g., near polar regions) are stronger on average, as high latitudes are known to host active regions and flares, by analyzing the relationship between GOES-equivalent flux and heliographic latitude.",
+    "question": "Are flares at high heliographic latitudes (e.g., near the solar poles) stronger than those at equatorial latitudes, based on GOES-equivalent flux?",
+    "title": "Flare Strength by Heliographic Latitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon"
+    ],
+    "goal": "Determine whether flares at specific heliographic longitudes—such as those near active regions (e.g., around ±90°)—are stronger on average than those at other longitudes, by analyzing the relationship between GOES-equivalent flux and heliographic longitude.",
+    "question": "Are flares occurring at high heliographic longitudes (e.g., near active regions) stronger than those at equatorial longitudes, based on GOES-equivalent flux?",
+    "title": "Flare Strength by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

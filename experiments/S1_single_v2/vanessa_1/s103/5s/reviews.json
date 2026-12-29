@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Energy Band Correlation in Flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Impact of Solar Orbiter Distance on Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Geographic Distribution of Strong Flares by Heliographic Longitude",
+    "answers_question": false,
+    "fix": "The analysis does not examine whether strong flares are more common at specific heliographic longitudes; it only compares median flux across all longitudes and does not assess regional patterns or group distributions by longitude.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "4-10 keV Count vs. Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

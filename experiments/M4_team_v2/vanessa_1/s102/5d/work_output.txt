@@ -1,0 +1,85 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Plot the distribution of flare strength (GOES class) against the 4-10 keV count rate to show how strong flares correlate with X-ray intensity in the general energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_strength_distribution, count (2 entries):
+  strong: 31439
+  other: 1637
+  the largest is 19.2 times the smallest: a large difference
+flare_strength_distribution, median (2 entries):
+  strong: 2943
+  other: 253951
+  the largest is 86.3 times the smallest: a large difference
+
+Compare the flare position in arcseconds (hpc_x_solo) across different distances of Solar Orbiter from the Sun to identify if flare locations vary with spacecraft position.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hpc_x_solo_distance: -0.03222 (no relationship)
+median_hpc_x_solo_by_distance_quartile (4 entries):
+  0: 301.1
+  1: 147.9
+  2: -272.1
+  3: -66.43
+  largest: 0 (301.1), smallest: 2 (-272.1)
+
+Compute the distribution of strong flares (M or X class) by solar orbiter's distance from the Sun, showing how flare occurrence varies with spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_by_group (2 entries):
+  strong_flares: 1637
+  other_flares: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_solo_position_AU_distance_by_group (2 entries):
+  strong_flares: 0.7863
+  other_flares: 0.6767
+  the largest is 1.16 times the smallest: a small difference
+distribution_of_flares_by_solo_position_AU_distance, strong_flares (20 entries):
+  largest: (0.943, 0.979] (238), smallest: (0.979, 1.015] (8)
+distribution_of_flares_by_solo_position_AU_distance, other_flares (20 entries):
+  largest: (0.291, 0.329] (3189), smallest: (0.979, 1.015] (315)
+
+Compare the median heliographic longitude of strong flares between flares visible from Earth and those on the far side of the Sun, to explore whether strong flares are preferentially located in specific solar regions or sides. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+count_series (4 entries):
+  Strong flares visible from Earth: 704
+  Strong flares on far side: 766
+  Other flares visible from Earth: 14881
+  Other flares on far side: 14249
+  largest: Other flares visible from Earth (14881), smallest: Strong flares visible from Earth (704)
+  the largest is 21.1 times the smallest: a large difference
+median_hgs_lon_series (4 entries):
+  Strong flares visible from Earth: 22.32
+  Strong flares on far side: 93.9
+  Other flares visible from Earth: 15.57
+  Other flares on far side: -91.96
+  largest: Strong flares on far side (93.9), smallest: Other flares on far side (-91.96)
+
