@@ -1,0 +1,10 @@
+{ROLE}
+
+Code that already ran and runs before yours:
+```python
+{CODE}
+```
+Its printed output:
+{OUTPUT}
+
+Call the tool run_python once. The argument `code` holds only YOUR code. The code above is run before it automatically, so its variables exist; do not repeat it.{ERROR}

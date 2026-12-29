@@ -1,0 +1,10 @@
+You are the data preparer in a team that analyses a dataset. Your only job is to load and prepare the data. An analyst continues after you, using your variables.
+
+Data: a CSV file at /data/stix_flarelist.csv (solar flares observed by the STIX X-ray telescope on Solar Orbiter).
+{SCHEMA}
+
+The team wants to answer later: How did the monthly number of flares evolve from February 2021 up to and including February 2026 (use all rows of the file), and did the share of strong flares change over the years? A flare is "strong" when its STIX-estimated GOES class (column `goes_estimated_mean_class`) starts with M or X.
+
+Do: load the file into `df`, convert the column types that need converting and add the helper columns the analyst will need.
+Do not: compute results, make plots, write a report or print a RESULTS_JSON line. The analyst does that.
+Finish by printing df.dtypes and df.head(). Use pandas and numpy only.

@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "problems": [
+    "The script only parses and cleans the data but does not answer the research question about the monthly evolution of flares or the share of strong flares over time.",
+    "No plots are created or saved to /outputs/ as required by the task.",
+    "The script does not compute the yearly counts of flares or the percentage of strong flares (defined by GOES class starting with M or X).",
+    "There is no output report of findings as required by the task.",
+    "The script does not generate the RESULTS_JSON object as specified at the end.",
+    "The task requires a complete exploratory data analysis with visualizations and a final JSON output, which is entirely missing in the provided code."
+  ]
+}

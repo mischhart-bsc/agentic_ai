@@ -1,0 +1,52 @@
+start_UTC                    datetime64[us]
+end_UTC                      datetime64[us]
+peak_UTC                     datetime64[us]
+4-10 keV                              int64
+10-15 keV                             int64
+15-25 keV                             int64
+25-50 keV                             int64
+50-84 keV                             int64
+bkg 4-10 keV                        float64
+bkg 10-15 keV                       float64
+bkg 15-25 keV                       float64
+bkg 25-50 keV                       float64
+bkg 50-84 keV                       float64
+bkg_baseline_4-10 keV               float64
+hpc_x_solo                          float64
+hpc_y_solo                          float64
+hpc_x_earth                         float64
+hpc_y_earth                         float64
+visible_from_earth                   object
+hgs_lon                             float64
+hgs_lat                             float64
+hgc_lon                             float64
+hgc_lat                             float64
+solo_position_lat                   float64
+solo_position_lon                   float64
+solo_position_AU_distance           float64
+EAR_TDEL                            float64
+GOES_class_time_of_flare                str
+GOES_flux_time_of_flare             float64
+att_in                                 bool
+flare_id                              int64
+sidelobes_ratio                     float64
+goes_estimated_min_class                str
+goes_estimated_max_class                str
+goes_estimated_mean_class               str
+goes_estimated_min_flux             float64
+goes_estimated_max_flux             float64
+goes_estimated_mean_flux            float64
+error_with_imaging                     bool
+cpd_filename                            str
+is_strong_flare                        bool
+dtype: object
+                start_UTC  ... is_strong_flare
+0 2021-02-14 01:41:06.670  ...           False
+1 2021-02-14 13:21:34.741  ...           False
+2 2021-02-14 19:34:46.779  ...           False
+3 2021-02-15 07:22:43.151  ...           False
+4 2021-02-15 08:14:39.159  ...           False
+
+[5 rows x 41 columns]
+The monthly number of solar flares has shown a significant peak in September 2024, with 1724 flares, indicating a surge in solar activity. The share of strong flares (M or X class) has decreased from 2022 to 2025, dropping from 5.16% to 3.86%, suggesting a decline in intense solar events. The yearly distribution of flares reveals a spike in 2024 (12,330 flares), followed by a drop in 2025, indicating irregular solar activity. The data shows that the share of strong flares has not increased over the years, contrary to earlier claims. The busiest month for flares was September 2024, with a total count of 1724. The decrease in strong flares over time suggests a reduction in high-intensity solar events, possibly due to solar cycle variations.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.16, 2023: 5.39, 2024: 5.16, 2025: 3.86}, 'strong_share_increasing': False}

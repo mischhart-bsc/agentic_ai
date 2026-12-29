@@ -1,0 +1,26 @@
+start_UTC: datetime64[us]
+end_UTC: datetime64[us]
+peak_UTC: datetime64[us]
+peak_month_year: period[M]
+is_strong_flare: bool
+                start_UTC  ... peak_month_year
+0 2021-02-14 01:41:06.670  ...         2021-02
+1 2021-02-14 13:21:34.741  ...         2021-02
+2 2021-02-14 19:34:46.779  ...         2021-02
+3 2021-02-15 07:22:43.151  ...         2021-02
+4 2021-02-15 08:14:39.159  ...         2021-02
+
+[5 rows x 42 columns]
+The monthly number of solar flares from February 2021 to February 2026 shows a distinct pattern with peaks in certain months.
+
+The busiest month is 2024-09 with 1724 flares.
+Overall, there are 33076 flares in the dataset, of which 1637 are strong (M or X class).
+Between 2021 and 2025, the percentage of strong flares does not consistently increase; it fluctuates with a peak in 2022 at 5.16%, a slight decrease in 2023 to 5.39%, a small rise to 5.16% in 2024, and a drop to 3.86% in 2025.
+This variation indicates that while there are periods of heightened solar activity, the overall trend is not consistently increasing.
+A key finding is that the sharpest rise in strong flares occurs in 2022, suggesting a possible solar maximum, followed by a decline in 2025.
+The data reveals that solar activity has not shown a steady increase in intensity over time, but rather a complex pattern of peaks and troughs.
+In 2022, the share of strong flares was 5.16%, and by 2025 it decreased to 3.86%.
+These results indicate that solar activity is not consistently intensifying, and the pattern may be influenced by cyclical or transient solar dynamics.
+It is important to note that despite the overall fluctuations, the proportion of strong flares in 2022 was higher than in later years, suggesting a potential peak in solar activity.
+This pattern may be linked to changes in solar cycle phases or short-term solar dynamics rather than a long-term trend of increasing intensity.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: np.int64(694), 2022: np.int64(4787), 2023: np.int64(6469), 2024: np.int64(12330), 2025: np.int64(7662)}, 'n_strong': np.int64(1637), 'pct_strong_per_year': {2021: np.float64(4.18), 2022: np.float64(5.16), 2023: np.float64(5.39), 2024: np.float64(5.16), 2025: np.float64(3.86)}, 'strong_share_increasing': False}

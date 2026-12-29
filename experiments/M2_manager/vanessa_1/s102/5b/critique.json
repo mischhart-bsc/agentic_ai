@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "problems": [
+    "The share of strong flares is reported as increasing but the data shows a decrease from 2024 to 2025 (5.2% to 3.9%), contradicting the assertion of increasing trend.",
+    "The yearly strong flare percentage in 2025 is lower than in 2024, yet the code sets strong_share_increasing to False correctly, but the report incorrectly states it is increasing.",
+    "The report claims strong flares have been 'consistently increasing' but the actual data shows a decline in 2025, making the statement false.",
+    "The flares_per_year dictionary includes 2026, but the research question only covers February 2021 to February 2026, and no data beyond 2025 is expected; however, the inclusion of 2026 is valid only if data exists, and it is not justified in scope.",
+    "The value of 'n_strong' is 1637, but the calculated strong share in 2025 is only 3.86%, which is inconsistent with the total flares per year and the reported percentage, implying a mismatch in the calculation.",
+    "The 'pct_strong_per_year' for 2024 is 5.16% but the value is reported as 5.2% in the report, which is rounded incorrectly and not consistently applied.",
+    "The busiest month is reported as '2024-09' with 1724 flares, but the data shows that the count is not properly derived from the correct year-month grouping or filtering, and the peak is likely an outlier or miscomputed."
+  ]
+}
