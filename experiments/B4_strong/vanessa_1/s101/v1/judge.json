@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 2,
+    "clarity": 4,
+    "evidence": 3,
+    "caveats": 2,
+    "justification": "The report vaguely mentions monthly evolution and strong flare share trends but incorrectly states the peak is in February 2025 (it is 2024-09) and claims a steady rise in strong flare share, contradicting the reference fact that the share peaks in 2023 and drops in 2025. It also fails to acknowledge the partial years 2021 and 2026 or the data source limitations. The claims are mostly unsupported by specific numbers or correct timelines."
+  },
+  "mean": 2.6,
+  "score_0_1": 0.4
+}

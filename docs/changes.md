@@ -467,9 +467,32 @@ handout comparison "linear hand-off against manager" is therefore M1 against M2.
 - M4_team_v2: the critic refused 6 of 22 analyses (`jan_1`) and 4 of 20 (`vanessa_1`), and none of the 10 summaries.
   Without the critic the score is the same.
 
+## Evaluation: LLM judge and human ratings (2026-12-29, interim)
+
+Overview page: `results/evaluation.html` (`python tools/evaluation_html.py summary`). Rating page: `results/rating.html`.
+
+**Setup.** The judge of `src/judge.py` (qwen3-4b, the model that also writes the reports, rubric unchanged) rated the report text of the seven
+systems B4, R3, T2, P3, M2, M4, S1 (`vanessa_1`): 30 reports, because seeds without printed text cannot be judged. It sees no plots. One
+person rated 10 of them without the system names; `n/a` was possible. Usable per criterion: at least 80 % of the ratings within 1 point
+(limit proposed before the judge scores were looked at).
+
+| Criterion | Within 1 point (all) | Within 1 point (independent) | Judge usable |
+|---|---|---|---|
+| factual_consistency | 9/9 | 6/6 | yes |
+| clarity | 9/9 | 6/6 | yes |
+| caveats | 8/9 | 5/6 | yes |
+| evidence | 7/9 | 4/6 | no |
+| answers_question | 4/10 | 4/7 | no |
+
+- "Independent" leaves out 3 of the 10 ratings: they are equal to grades the AI assistant had suggested to the rater.
+- `answers_question`: the judge is stricter. Likely it lowers the grade for a wrong answer; the rubric does not say whether that counts.
+- On the usable criteria M4 and S1 are clearly ahead (factual_consistency 5.0 and 4.8, P3 2.6, M2 1.8, B4 1.5 from 2 reports).
+- Limits: 6 to 9 comparisons per criterion, one rater, the judge rates its own model. Ratings of the others are missing.
+- Not run yet: the judge on the code (`src/judge_code.py`).
+
 ## Open points (2026-12-29)
 
-- The LLM judge (`src/judge.py`) has not run and is not validated against our own ratings (the handout requires it).
+- The judge is validated by one person only; `answers_question` and `evidence` fail. The ratings of the others are missing.
 - Limitation: the score does not check what a plot shows, only that the file is readable and has a title and axes (P3 s105 shows 6 of 61 months without any effect on the score).
 - Step 6 is not written: best configuration with reasons, one complete trace step by step, where the system still fails.
 - The score is close to its ceiling for M3 and M4 (97-99) and does not see the extra analyses: rate the reports (`tools/side_by_side.py --blind`).

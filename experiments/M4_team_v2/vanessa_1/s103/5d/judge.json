@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 4,
+    "justification": "The report clearly answers both parts of the research question with specific monthly trends and annual strong-flare shares. All numerical claims are consistent with the reference facts, including total flares, yearly averages, and strong-flare percentages. It acknowledges the partial years (2021 and 2026) as a limitation, though it does not fully explain how this affects the trend analysis."
+  },
+  "mean": 4.8,
+  "score_0_1": 0.95
+}

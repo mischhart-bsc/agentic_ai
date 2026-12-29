@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 2,
+    "clarity": 3,
+    "evidence": 2,
+    "caveats": 1,
+    "justification": "The report vaguely mentions monthly trends and a busiest month but incorrectly states February 2021 as the busiest, when the busiest month is 2024-09. It fails to address the evolution of strong flare shares or provide any concrete monthly counts or percentages. No limitations or caveats are acknowledged, and the data presented does not support the claims made."
+  },
+  "mean": 2.0,
+  "score_0_1": 0.25
+}

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 3,
+    "factual_consistency": 2,
+    "clarity": 2,
+    "evidence": 2,
+    "caveats": 1,
+    "justification": "The report acknowledges the monthly evolution and the non-consistent trend in strong flare shares, but the data on strong flare percentages is corrupted with 'nan' values, contradicting the reference facts. The flares per year trend is misrepresented as 'steady rise' when it peaks in 2024 and drops in 2025. The report fails to mention key limitations like partial years or data caveats."
+  },
+  "mean": 2.0,
+  "score_0_1": 0.25
+}

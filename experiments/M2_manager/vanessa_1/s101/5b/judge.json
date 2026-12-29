@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 1,
+    "factual_consistency": 1,
+    "clarity": 1,
+    "evidence": 1,
+    "caveats": 1,
+    "justification": "The report provides only a table of raw data fields with no analysis, interpretation, or answers to the research question. It does not mention monthly flare evolution or the share of strong flares. There is no connection to the reference facts or any conclusions drawn from the data."
+  },
+  "mean": 1.0,
+  "score_0_1": 0.0
+}

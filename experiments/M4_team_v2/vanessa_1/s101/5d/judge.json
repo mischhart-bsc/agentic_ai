@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 5,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly data. All numerical claims are consistent with the reference facts, including flare counts, strong flare shares, and data limitations. It explicitly mentions the partial years and their impact on representativeness."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

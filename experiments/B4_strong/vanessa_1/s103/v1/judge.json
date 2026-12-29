@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 1,
+    "clarity": 4,
+    "evidence": 2,
+    "caveats": 1,
+    "justification": "The report incorrectly states that the busiest month is February 2025 (it is actually 2024-09 with 1724 flares), and falsely claims the strong flare share grows gradually from 2022–2025, contradicting the reference fact that it peaks in 2023 and drops in 2025. It also fails to mention the partial years 2021 and 2026 or data limitations. The claims are not fully supported by concrete numbers or correct facts."
+  },
+  "mean": 2.0,
+  "score_0_1": 0.25
+}

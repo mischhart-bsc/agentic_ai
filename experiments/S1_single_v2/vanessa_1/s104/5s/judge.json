@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 4,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly data. All numerical claims are consistent with the reference facts, including flare counts, strong flare shares, and the peak in 2024. It acknowledges data limitations for 2021 and 2026, though it does not fully explain how these affect the trend analysis."
+  },
+  "mean": 4.8,
+  "score_0_1": 0.95
+}

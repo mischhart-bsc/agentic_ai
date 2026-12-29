@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 1,
+    "clarity": 4,
+    "evidence": 2,
+    "caveats": 2,
+    "justification": "The report incorrectly states that the peak was in 2021-01 (which is not in the period and contradicts the reference fact of 2024-09 being the busiest month). It falsely claims the share of strong flares increased from 2022 to 2025, but the reference facts show it peaks in 2023 and drops in 2025. The report lacks specific monthly data and does not acknowledge the partial years or data limitations."
+  },
+  "mean": 2.2,
+  "score_0_1": 0.3
+}

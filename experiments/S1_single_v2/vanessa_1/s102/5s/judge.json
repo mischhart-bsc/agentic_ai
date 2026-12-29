@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 4,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 4,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly data. It correctly states the monthly evolution and the non-steady trend in strong flare share, aligning with the reference facts. The only minor deviation is the average flares per month in 2026 (567) vs. the reference fact of 1134 flares for the year, which may stem from an error in averaging or calculation."
+  },
+  "mean": 4.6,
+  "score_0_1": 0.9
+}

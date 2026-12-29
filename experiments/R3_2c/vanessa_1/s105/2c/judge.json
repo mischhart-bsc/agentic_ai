@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 1,
+    "clarity": 4,
+    "evidence": 2,
+    "caveats": 1,
+    "justification": "The report incorrectly states that the busiest month was February 2021 (it was 2024-09), and claims a peak in strong flares in 2025 (it was 7.05%, not 38.5%). It also falsely claims a steady increase in strong flares, contradicting the reference fact that the share peaks in 2023 and drops in 2025. These errors fundamentally misrepresent the data."
+  },
+  "mean": 2.0,
+  "score_0_1": 0.25
+}

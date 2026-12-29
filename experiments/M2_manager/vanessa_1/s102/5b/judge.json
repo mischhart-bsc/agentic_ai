@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 4,
+    "factual_consistency": 3,
+    "clarity": 4,
+    "evidence": 4,
+    "caveats": 2,
+    "justification": "The report correctly identifies the peak in 2024-09 with 1724 flares and provides yearly strong flare shares, though it misstates the trend, claiming a consistent increase when the data shows a peak in 2023 and a drop in 2025. It does not mention the partial years of 2021 and 2026 or data limitations. The numbers are mostly accurate but the trend claim is factually incorrect."
+  },
+  "mean": 3.4,
+  "score_0_1": 0.6
+}

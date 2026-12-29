@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 3,
+    "factual_consistency": 2,
+    "clarity": 5,
+    "evidence": 4,
+    "caveats": 1,
+    "justification": "The report correctly identifies the busiest month and overall trend in flare counts but falsely claims the share of strong flares increases year by year, contradicting the reference fact that it peaks in 2023 and drops in 2025. It mentions data sources but does not address the partial years of 2021 and 2026 or the limitations of the data. The monthly evolution is described, but the change in strong-flare share is misrepresented."
+  },
+  "mean": 3.0,
+  "score_0_1": 0.5
+}

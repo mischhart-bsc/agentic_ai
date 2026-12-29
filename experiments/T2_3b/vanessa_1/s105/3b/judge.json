@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 4,
+    "evidence": 5,
+    "caveats": 3,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly data. All numerical values match the reference facts, including flare counts and strong-flare shares. It mentions the partial years 2021 and 2026 but does not explicitly discuss how this affects the analysis, limiting the depth of caveats."
+  },
+  "mean": 4.4,
+  "score_0_1": 0.85
+}

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 4,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly flare counts and strong-flare shares. All numerical claims are directly supported by the reference facts, including totals and yearly trends. It acknowledges the partial years (2021 and 2026) as a limitation, though it slightly misstates the peak strong-flare share (it peaks in 2023, not 2026) and omits the full trend decline from 2023 to 2025."
+  },
+  "mean": 4.8,
+  "score_0_1": 0.95
+}

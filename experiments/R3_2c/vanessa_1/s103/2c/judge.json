@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 4,
+    "factual_consistency": 3,
+    "clarity": 5,
+    "evidence": 4,
+    "caveats": 2,
+    "justification": "The report clearly describes the monthly evolution and strong flare share trends, using specific numbers like the busiest month and percentages. However, it incorrectly states that the strong flare share does not rise every year across 2022–2025, when the facts show it peaks in 2023 and drops in 2025, contradicting the claim of a consistent decrease. It does not mention the partial years of 2021 and 2026 or data limitations."
+  },
+  "mean": 3.6,
+  "score_0_1": 0.65
+}

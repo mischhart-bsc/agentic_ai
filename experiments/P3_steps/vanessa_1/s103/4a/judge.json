@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 4,
+    "factual_consistency": 3,
+    "clarity": 3,
+    "evidence": 4,
+    "caveats": 2,
+    "justification": "The report correctly identifies the peak month and overall trend in flare counts but misstates that the share of strong flares increased every year, contradicting the reference fact that it peaks in 2023 and drops in 2025. It provides concrete numbers for monthly flares and yearly totals but omits key caveats about partial years and data limitations. The structure is basic and lacks clear segmentation, making it somewhat hard to follow."
+  },
+  "mean": 3.2,
+  "score_0_1": 0.55
+}

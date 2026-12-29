@@ -2,9 +2,11 @@
 
 Run:  python tools/evaluation_html.py rating        10 reports without names, to rate them yourself
       python tools/evaluation_html.py judge         the LLM judge on all reports of the seven systems (needs Ollama)
+      python tools/evaluation_html.py summary       the overview: results/evaluation.html (from results/, judge.json and ratings)
 "rating" writes results/rating.html and results/rating_key.txt (which letter is which run: open it only after rating).
 The page offers the ratings as human_scores.csv, in the format `python analyze.py --agreement` reads.
 """
+import csv
 import json
 import random
 import sys
@@ -15,8 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # project fold
 
 import config  # noqa: E402
 from src.evaluate import report_quality_for_dir  # noqa: E402
-from src.judge import CRITERIA, RUBRIC, judge_report, reference_facts  # noqa: E402
-from src.report_html import CSS  # noqa: E402
+from src.judge import CRITERIA, RUBRIC, agreement, judge_report, reference_facts  # noqa: E402
+from src.report_html import CSS, _figures  # noqa: E402
 
 PERSON = "vanessa"              # all reports from one machine
 SAMPLE = {"B4_strong": 2, "R3_2c": 1, "T2_3b": 1, "P3_steps": 2, "M2_manager": 2, "M4_team_v2": 1, "S1_single_v2": 1}
@@ -129,8 +131,99 @@ def judge():
     print(f"done, {len(failed)} without a score (run again to retry)")
 
 
+# Ratings that are equal to grades Claude had suggested to the rater before: not an independent human judgement.
+SUGGESTED = {"vanessa": {"M2_manager/vanessa_1/s103/5b", "B4_strong/vanessa_1/s101/v1", "B4_strong/vanessa_1/s103/v1"}}
+LIMIT = 0.8                     # usable: at least this share of the ratings within 1 point
+
+
+def table(head, rows):
+    cell = lambda tag, row: "".join(f"<{tag}>{escape(str(v))}</{tag}>" for v in row)      # noqa: E731
+    return f"<table><tr>{cell('th', head)}</tr>" + "".join(f"<tr>{cell('td', r)}</tr>" for r in rows) + "</table>"
+
+
+def mean(values):
+    return sum(values) / len(values)
+
+
+def failed_executions(condition):
+    """'failed/all' script executions of one system, from the traces."""
+    events = [json.loads(line) for f in config.EXPERIMENTS_DIR.glob(f"{condition}/{PERSON}_1/s*/trace.jsonl")
+              for line in f.read_text(encoding="utf-8").splitlines()]
+    runs = [e for e in events if e["kind"] == "exec"]
+    return f"{sum(e['exit_code'] != 0 for e in runs)}/{len(runs)}"
+
+
+def agreement_tables():
+    """One table per rater file results/human_scores*.csv: all reports, and without the suggested ones."""
+    html = ""
+    for path in sorted((config.ROOT / "results").glob("human_scores*.csv")):
+        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        rater = path.stem.removeprefix("human_scores_")
+        own = [r for r in rows if r["run_id"] not in SUGGESTED.get(rater, set())]
+        cut = config.ROOT / "results" / ".independent.csv"
+        with cut.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, rows[0].keys())
+            writer.writeheader()
+            writer.writerows(own)
+        every, independent = agreement(path, config.EXPERIMENTS_DIR), agreement(cut, config.EXPERIMENTS_DIR)
+        cut.unlink()
+        show = lambda a: f"{round(a['within_1'] * a['n'])}/{a['n']}"      # noqa: E731
+        lines = [(c, show(every[c]), show(independent[c]), independent[c]["mae"], independent[c]["bias_judge_minus_human"],
+                  "yes" if independent[c]["within_1"] >= LIMIT else "no") for c in CRITERIA if c in independent]
+        html += (f"<h3>Rater: {escape(rater)}</h3>" + table(("Criterion", "within 1 point, all", "within 1 point, independent",
+                 "mean abs. error", "judge minus human", "usable"), lines))
+        if len(own) < len(rows):
+            html += (f'<p class="warn">{len(rows) - len(own)} of {len(rows)} ratings are equal to grades that Claude had suggested to the '
+                     f"rater. The column 'independent' and the last three columns leave them out.</p>")
+    return html or "<p><i>no ratings yet</i></p>"
+
+
+def summary():
+    runs = {r["run"]: r for r in csv.DictReader((config.ROOT / "results" / "runs.csv").open(encoding="utf-8"))}
+    number = lambda run, key: f"{float(runs[run][key]):.0f}" if runs.get(run, {}).get(key) else "-"      # noqa: E731
+    objective, judged = [], []
+    for condition in SAMPLE:
+        run = f"{condition}/{PERSON}_1"
+        objective.append((condition, number(run, "score"), number(run, "facts"), number(run, "ran"), number(run, "depth"),
+                          failed_executions(condition), number(run, "tokens"), number(run, "llm_seconds")))
+        scores = [json.loads(p.read_text(encoding="utf-8"))["scores"]
+                  for p in config.EXPERIMENTS_DIR.glob(f"{run}/s*/*/judge.json")]
+        judged.append((condition, len(scores), *(f"{mean([s[c] for s in scores]):.1f}" for c in CRITERIA if scores)))
+    machines = [(c, *(f"{number(f'{c}/{p}_1', 'score')} ({number(f'{c}/{p}_1', 'facts')} %)" for p in ("vanessa", "jan")))
+                for c in ("P3_steps", "M2_manager", "M4_team_v2", "S1_single_v2", "M4_no_typed")]
+    figure = config.ROOT / "results" / "figures" / "cost_vs_score.png"
+    body = (
+        "<h1>Evaluation (interim)</h1><p class='meta'>Seven systems, one per step of the series. Runs of vanessa, 5 seeds each, one local "
+        "model. Ratings of the other group members are still missing.</p>"
+        "<h2>Observed errors and how they are measured</h2>" + table(("Observed error", "Measure"), (
+            ("The code crashes", "finished runs, failed script executions"),
+            ("Wrong values without an error", "strict facts against the ground truth"),
+            ("False sentences in the report", "judge: factual_consistency"),
+            ("Partial years not mentioned", "judge: caveats"),
+            ("Wrong plots", "not measured; read by hand")))
+        + "<h2>2x2 matrix</h2>" + table(("", "objective", "subjective"), (
+            ("end to end", "success score, strict facts", "LLM judge on the report text"),
+            ("per step", "funnel depth, failed executions", "LLM judge on the code (built, not run yet)")))
+        + "<h2>Objective measures and cost</h2>" + table(
+            ("System", "score 0-100", "facts %", "finished %", "funnel %", "failed executions", "tokens per seed", "LLM seconds"), objective)
+        + (_figures([figure]) if figure.exists() else "")
+        + "<h2>Judge on the report text (mean, 1-5)</h2>" + table(("System", "reports", *CRITERIA), judged)
+        + "<p class='meta'>Only seeds that printed a text are judged, so systems with crashes look better here than they are.</p>"
+        + "<h2>Is the judge usable? Agreement with human ratings</h2><p>Usable: at least 80 % of the ratings within 1 point, per criterion. "
+          "10 reports, rated without system names.</p>" + agreement_tables()
+        + "<h2>Same condition on two machines: score (facts)</h2>" + table(("Condition", "vanessa", "jan"), machines)
+        + "<h2>Limits</h2><ul><li>Few comparisons per criterion; the result is preliminary.</li>"
+          "<li>The judge is the same model that writes the reports.</li><li>The judge sees the text only, no plots.</li>"
+          "<li>The answers_question rubric does not say whether a wrong answer still counts as an answer.</li>"
+          "<li>M3, M4 and S1 have far more support from code than the earlier systems; the comparison measures the whole system.</li></ul>")
+    out = config.ROOT / "results" / "evaluation.html"
+    out.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Evaluation</title><style>{CSS}'
+                   f"table{{font-size:14px}}</style></head><body>{body}</body></html>", encoding="utf-8")
+    print(out)
+
+
 if __name__ == "__main__":
-    commands = {"rating": rating, "judge": judge}
+    commands = {"rating": rating, "judge": judge, "summary": summary}
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         raise SystemExit(__doc__)
     commands[sys.argv[1]]()

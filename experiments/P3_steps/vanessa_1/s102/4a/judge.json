@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 3,
+    "clarity": 2,
+    "evidence": 3,
+    "caveats": 1,
+    "justification": "The report claims a steady increase in the share of strong flares from 2022 to 2025, but the reference facts show that the share peaks in 2023 and drops in 2025, contradicting the claim of a consistent rise. It mentions the busiest month and overall trend but fails to provide monthly evolution data or back claims with specific numbers per year. No limitations related to partial years or data caveats are acknowledged."
+  },
+  "mean": 2.2,
+  "score_0_1": 0.3
+}

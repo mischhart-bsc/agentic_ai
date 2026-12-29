@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 5,
+    "factual_consistency": 5,
+    "clarity": 5,
+    "evidence": 5,
+    "caveats": 3,
+    "justification": "The report clearly answers both parts of the research question with specific monthly and yearly data. All numerical values match the reference facts, including flare counts, strong flare percentages, and the peak in 2024. It correctly notes that the strong flare share does not rise every year, peaking in 2023 and dropping in 2025, though it only briefly mentions the partial years 2021 and 2026 without explaining their impact."
+  },
+  "mean": 4.6,
+  "score_0_1": 0.9
+}

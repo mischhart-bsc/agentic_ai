@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 2,
+    "factual_consistency": 1,
+    "clarity": 3,
+    "evidence": 2,
+    "caveats": 1,
+    "justification": "The report incorrectly states the busiest month as 2021-09, but the reference facts show it was 2024-09. It claims a steady increase in strong flares, contradicting the fact that the share peaks in 2023 and drops in 2025. The report fails to mention the partial years of 2021 and 2026 or key data limitations."
+  },
+  "mean": 1.8,
+  "score_0_1": 0.2
+}

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "answers_question": 3,
+    "factual_consistency": 2,
+    "clarity": 2,
+    "evidence": 3,
+    "caveats": 1,
+    "justification": "The report claims a steady increase in monthly flares and a rising share of strong flares, but the data shows the share peaks in 2023 and drops in 2025, contradicting the stated trend. It also fails to mention the partial years of 2021 and 2026 or the actual monthly breakdown. The report is poorly structured and lacks clear explanation of how conclusions are derived from the data."
+  },
+  "mean": 2.2,
+  "score_0_1": 0.3
+}
