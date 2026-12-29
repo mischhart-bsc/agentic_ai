@@ -1,0 +1,53 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Compute the distribution of strong flares (M/X-class) by Solar Orbiter's distance from the Sun, to see if flare occurrence or intensity varies with orbital position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+count_series (2 entries):
+  strong flares: 1637
+  other flares: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_series (2 entries):
+  strong flares: 0.7863
+  other flares: 0.6767
+  the largest is 1.16 times the smallest: a small difference
+
+Plot the correlation between 4–10 keV and 10–15 keV X-ray counts to assess how the energy spectrum of flares evolves with increasing energy.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_kev_summary (6 entries):
+  count: 33076
+  min: 3.032
+  q1: 3.237
+  median: 3.505
+  q3: 3.988
+  max: 7.435
+log_10_15_kev_summary (6 entries):
+  count: 33076
+  min: 1.69
+  q1: 2.223
+  median: 2.525
+  q3: 3.036
+  max: 5.677
+
+Compare the distribution of flare latitudes for flares visible from Earth versus those not visible, to identify if high-latitude flares are more likely to be Earth-facing.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+group_counts (2 entries):
+  visible_from_earth: 15585
+  not_visible: 15015
+  the largest is 1.04 times the smallest: hardly any difference
+group_medians (2 entries):
+  visible_from_earth: -7.667
+  not_visible: -9.111
+

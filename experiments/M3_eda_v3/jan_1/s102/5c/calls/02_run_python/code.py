@@ -1,0 +1,84 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+class Years(dict):
+    """{year: value}; results["x"][2024] and results["x"]["2024"] both work."""
+
+    def __missing__(self, key):
+        if isinstance(key, str):
+            raise KeyError(key)
+        return self[str(key)]
+
+    def get(self, key, default=None):
+        return dict.get(self, str(key), default)
+
+    def __contains__(self, key):
+        return dict.__contains__(self, str(key))
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC column to determine the range of months from Fe
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC column
+df['start_month'] = df['start_UTC'].dt.to_period('M')
+
+unique_months = df['start_month'].unique()
+
+n_months = len(unique_months)
+
+results["n_months"] = n_months
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+# ---- Classify each flare as strong (if goes_estimated_mean_class starts with 'M' or 'X') and count the to
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Classify flares as strong and count per month and year
+results["flares_per_year"] = {}
+results["n_strong"] = 0
+
+# Extract year from peak_UTC and group by year
+df['year'] = df['peak_UTC'].dt.year
+
+# Count total flares per year
+year_counts = df.groupby('year').size()
+results["flares_per_year"] = year_counts.to_dict()
+
+# Classify strong flares (goes_estimated_mean_class starts with 'M' or 'X')
+df['is_strong'] = df['goes_estimated_mean_class'].str.startswith('M') | df['goes_estimated_mean_class'].str.startswith('X')
+
+# Count total strong flares
+results["n_strong"] = df['is_strong'].sum()
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+print("@@RESULTS@@" + json.dumps(results))

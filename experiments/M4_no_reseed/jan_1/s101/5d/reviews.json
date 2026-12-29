@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Count Rate by Flare Strength",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV count rate by GOES class group (strong vs. other), and the reported median values show a massive discrepancy (86.3 times), which contradicts the expectation of consistency; the analysis fails to show whether stronger flares consistently produce higher counts, as the median for 'strong' is vastly higher than for 'other', suggesting a possible error in grouping or data interpretation, and the analysis does not validate the consistency claim as requested.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flux vs. Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Position Distribution by Visibility",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Position by Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Heliographic Position of Strong Flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

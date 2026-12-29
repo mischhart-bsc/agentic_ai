@@ -1,0 +1,78 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Plot the distribution of flare classes (B, C, M, X) against the 4-10 keV count rate to show how the energy output scales with flare strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_group (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+count_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Map the flare locations on the solar disk as seen from Solar Orbiter, using the position coordinates to identify regional hotspots or clustering of flares.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_x_stats (6 entries):
+  count: 30600
+  min: -2.046
+  q1: 2.771
+  median: 2.996
+  q3: 3.152
+  max: 3.682
+log_y_stats (6 entries):
+  count: 30600
+  min: -0.9316
+  q1: 2.375
+  median: 2.584
+  q3: 2.794
+  max: 3.677
+
+Compare the share of strong flares (M/X class) across different distances of Solar Orbiter from the Sun to assess whether distance affects flare detection or intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flares_by_group (4 entries):
+  strong_total: 1637
+  non_strong_total: 31439
+  strong_median: 0.7863
+  non_strong_median: 0.6767
+  largest: non_strong_total (31439), smallest: non_strong_median (0.6767)
+  the largest is 4.65e+04 times the smallest: a large difference
+
+Analyze how the heliographic longitude of flares differs between strong and non-strong flares, and whether flares on the Earth-facing side are more likely to be strong, to explore potential observational biases or regional activity patterns. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+hgs_lon_count_and_median, count (2 entries):
+  non-strong: 29130
+  strong: 1470
+  the largest is 19.8 times the smallest: a large difference
+hgs_lon_count_and_median, median (2 entries):
+  non-strong: 12.77
+  strong: 31.6
+  the largest is 2.47 times the smallest: a large difference
+
+Compute the median 4-10 keV emission for strong flares (M/X class) grouped by heliographic longitude, and compare it to the median for non-strong flares, to assess whether flare energy output varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_counts_by_lon, strong (30600 entries):
+  largest: -179.8 (1), smallest: -179.8 (1)
+flare_counts_by_lon, non_strong (30600 entries):
+  largest: -179.9 (1), smallest: -179.9 (1)
+median_4_10_kev_by_lon, strong (30600 entries):
+  largest: 4.742 (27216076), smallest: -169.2 (51199)
+median_4_10_kev_by_lon, non_strong (30600 entries):
+  largest: 136.4 (507903), smallest: -66.43 (1076)
+

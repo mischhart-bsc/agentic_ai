@@ -1,0 +1,7 @@
+@@DATA@@flares_per_month.png|[]
+@@DATA@@share_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+@@DATA@@flare_strength_vs_4_10_kev_median.png|[]
+@@DATA@@spatial_distribution_histogram.png|[]
+@@DATA@@scatter_distance_flux.png|[]
+@@DATA@@hgs_lon_median_by_group.png|[]
+@@DATA@@scatter_emission_vs_position.png|[]

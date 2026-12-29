@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Strength vs. X-ray Count Rate",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Visibility by Heliographic Longitude",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength at Varying Orbital Distances",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Strong Flares by Longitude",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

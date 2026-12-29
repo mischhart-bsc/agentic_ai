@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count rate across all flares in each GOES class (B, C, M, X), to see how the estimated flare strength correlates with actual X-ray intensity and whether the relationship differs by class.",
+    "question": "How does the 4-10 keV X-ray count rate vary with the STIX-estimated GOES class of flares, and is this relationship consistent across different strength classes?",
+    "title": "Flare Strength vs. X-ray Intensity by Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "error_with_imaging",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the distribution of flare positions (hpc_x_solo) for flares with and without imaging errors, stratified by flare strength (strong vs. non-strong), to determine if imaging errors are more common in strong flares or at specific locations.",
+    "question": "Are flares with imaging errors more likely to occur in strong flares or in certain regions of the Sun, and does this affect the accuracy of position measurements?",
+    "title": "Position Accuracy and Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Position Accuracy and Flare Strength",
+      "question": "Are flares with imaging errors more likely to occur in strong flares or in certain regions of the Sun, and does this affect the accuracy of position measurements?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare positions (hpc_x_solo) for flares with and without imaging errors, stratified by flare strength (strong vs. non-strong), to determine if imaging errors are more common in strong flares or at specific locations. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "error_with_imaging",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median flare position (in arcseconds from disk center) by strength class (M or X), and plot the distribution of positions for each class to see if strong flares occur more frequently in specific solar hemisphere regions.",
+    "question": "Do strong flares (M or X class) occur more often in specific regions of the solar disk, as observed from Solar Orbiter, and is there a spatial bias in their occurrence that differs from weaker flares?",
+    "title": "Spatial Distribution of Strong Flares by Class",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Class",
+      "question": "Do strong flares (M or X class) occur more often in specific regions of the solar disk, as observed from Solar Orbiter, and is there a spatial bias in their occurrence that differs from weaker flares?",
+      "kind": "comparison",
+      "goal": "Compute the median flare position (in arcseconds from disk center) by strength class (M or X), and plot the distribution of positions for each class to see if strong flares occur more frequently in specific solar hemisphere regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

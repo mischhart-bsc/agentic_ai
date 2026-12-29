@@ -1,0 +1,6 @@
+/code/code.py:248: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  box_plot = plt.boxplot([
+/code/code.py:403: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  median_distance_by_group = df.groupby(qcut_groups).agg({'solo_position_AU_distance': 'median'}).reset_index()
+/code/code.py:435: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  median_flux_by_bin = df_strong_valid.groupby(longitude_bins)['goes_estimated_mean_flux'].median()

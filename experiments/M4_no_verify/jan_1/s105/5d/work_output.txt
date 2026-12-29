@@ -1,0 +1,65 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count level, revealing whether stronger flares are consistently associated with higher X-ray fluxes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_group (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Compare the distribution of flares observed from Earth-facing versus non-Earth-facing sides of the Sun, stratified by Solar Orbiter's distance from the Sun, to assess how observation geometry affects detectability.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_and_median_4_10_keV, count (30600 entries):
+  largest: False_0.2925779393951751 (1), smallest: False_0.2925779393951751 (1)
+flare_count_and_median_4_10_keV, median_4_10_keV (30600 entries):
+  largest: True_0.2990207459117352 (27216076), smallest: True_0.3503480058864845 (1076)
+
+Examine the distribution of flare occurrences by heliographic longitude, and identify whether certain longitudes are more likely to produce strong flares (e.g., active regions), revealing regional patterns in solar activity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+
+Compute the median 4-10 keV intensity for strong flares (M/X-class) grouped by heliographic longitude, and compare it across longitudes to see if strong flares cluster in specific regions of the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_lon, median_4_10_kev (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+median_4_10_kev_by_lon, n_flares (2 entries):
+  strong: 1470
+  other: 29130
+  the largest is 19.8 times the smallest: a large difference
+

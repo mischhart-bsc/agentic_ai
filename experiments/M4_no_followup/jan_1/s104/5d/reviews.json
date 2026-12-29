@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Energy Output by Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flux vs. Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Solar Longitude and Spacecraft Distance",
+    "answers_question": false,
+    "fix": "The job asks for the distribution of flare strength across heliographic longitude stratified by distance, and specifically requires the rank correlation between heliographic longitude and flux, as well as the median flux in four quartiles of flux — but the code computes rank correlation between longitude and flux, and quartile medians, yet the plot does not stratify by distance in the visual representation (only color-codes), and the job requires a stratified distribution by distance, not just a scatter plot with color. The analysis does not properly address the dependence on both longitude and distance as a joint stratification, only shows a scatter with color. The job's requirement for 'distribution across heliographic longitudes, stratified by distance' is not met because the plot does not group by distance; it only color-codes by distance. Thus, the method does not properly fulfill the stratification requirement.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

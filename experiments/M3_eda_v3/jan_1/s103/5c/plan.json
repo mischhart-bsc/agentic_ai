@@ -1,0 +1,112 @@
+{
+  "planner": {
+    "jobs": [
+      {
+        "columns": [
+          "start_UTC"
+        ],
+        "goal": "Extract the list of unique months from the start_UTC column to determine the span of the data and count the total number of months in the period from February 2021 to February 2026",
+        "results": [
+          "n_months"
+        ],
+        "title": "Determine Date Range and Month Count"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Group flares by month and count total flares and strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each month, then identify the busiest month and its count",
+        "results": [
+          "busiest_month",
+          "busiest_month_count"
+        ],
+        "title": "Identify Monthly Flare Counts and Busiest Month"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Aggregate flares by year to compute the total number of flares per year and the number of strong flares per year",
+        "results": [
+          "flares_per_year",
+          "n_strong"
+        ],
+        "title": "Aggregate Flares by Year"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Calculate the percentage of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, and determine whether this percentage increases from year to year across 2022–2025",
+        "results": [
+          "pct_strong_per_year",
+          "strong_share_increasing"
+        ],
+        "title": "Compute Share of Strong Flares by Year"
+      },
+      {
+        "columns": [
+          "start_UTC"
+        ],
+        "goal": "Create a plot showing the total number of flares per month over the period from February 2021 to February 2026",
+        "results": [],
+        "title": "Monthly Flare Count Plot"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Create a plot showing the share of strong flares (M or X class) across years from 2022 to 2025",
+        "results": [],
+        "title": "Yearly Share of Strong Flares Plot"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Determine Date Range and Month Count",
+      "goal": "Extract the list of unique months from the start_UTC column to determine the span of the data and count the total number of months in the period from February 2021 to February 2026",
+      "results": [
+        "n_months"
+      ]
+    },
+    {
+      "title": "Identify Monthly Flare Counts and Busiest Month",
+      "goal": "Group flares by month and count total flares and strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each month, then identify the busiest month and its count",
+      "results": [
+        "busiest_month",
+        "busiest_month_count"
+      ]
+    },
+    {
+      "title": "Aggregate Flares by Year",
+      "goal": "Aggregate flares by year to compute the total number of flares per year and the number of strong flares per year",
+      "results": [
+        "flares_per_year",
+        "n_strong"
+      ]
+    },
+    {
+      "title": "Compute Share of Strong Flares by Year",
+      "goal": "Calculate the percentage of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, and determine whether this percentage increases from year to year across 2022–2025",
+      "results": [
+        "pct_strong_per_year",
+        "strong_share_increasing"
+      ]
+    },
+    {
+      "title": "Monthly Flare Count Plot",
+      "goal": "Create a plot showing the total number of flares per month over the period from February 2021 to February 2026",
+      "results": []
+    },
+    {
+      "title": "Yearly Share of Strong Flares Plot",
+      "goal": "Create a plot showing the share of strong flares (M or X class) across years from 2022 to 2025",
+      "results": []
+    }
+  ]
+}

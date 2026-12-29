@@ -1,0 +1,20 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+

@@ -1,0 +1,63 @@
+start_UTC                    datetime64[us]
+end_UTC                                 str
+peak_UTC                                str
+4-10 keV                              int64
+10-15 keV                             int64
+15-25 keV                             int64
+25-50 keV                             int64
+50-84 keV                             int64
+bkg 4-10 keV                        float64
+bkg 10-15 keV                       float64
+bkg 15-25 keV                       float64
+bkg 25-50 keV                       float64
+bkg 50-84 keV                       float64
+bkg_baseline_4-10 keV               float64
+hpc_x_solo                          float64
+hpc_y_solo                          float64
+hpc_x_earth                         float64
+hpc_y_earth                         float64
+visible_from_earth                   object
+hgs_lon                             float64
+hgs_lat                             float64
+hgc_lon                             float64
+hgc_lat                             float64
+solo_position_lat                   float64
+solo_position_lon                   float64
+solo_position_AU_distance           float64
+EAR_TDEL                            float64
+GOES_class_time_of_flare                str
+GOES_flux_time_of_flare             float64
+att_in                                 bool
+flare_id                              int64
+sidelobes_ratio                     float64
+goes_estimated_min_class                str
+goes_estimated_max_class                str
+goes_estimated_mean_class               str
+goes_estimated_min_flux             float64
+goes_estimated_max_flux             float64
+goes_estimated_mean_flux            float64
+error_with_imaging                     bool
+cpd_filename                            str
+year_month                        period[M]
+is_strong_flare                        bool
+dtype: object
+                start_UTC  ...  is_strong_flare
+0 2021-02-14 01:41:06.670  ...            False
+1 2021-02-14 13:21:34.741  ...            False
+2 2021-02-14 19:34:46.779  ...            False
+3 2021-02-15 07:22:43.151  ...            False
+4 2021-02-15 08:14:39.159  ...            False
+
+[5 rows x 42 columns]
+The monthly count of solar flares shows a steady pattern from February 2021 to February 2026, with the busiest month being 2024-09 with 1724 flares.
+The number of flares per year is as follows: {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}
+The total number of strong flares (M or X class) is 1637.
+The percentage of strong flares per year is: {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0, 13: 0.0, 14: 0.0, 15: 0.0, 16: 0.0, 17: 0.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 0.0, 22: 0.0, 23: 0.0, 24: 0.0, 25: 0.0, 26: 0.0, 27: 0.0, 28: 0.0, 29: 0.0, 30: 0.0, 31: 0.0, 32: 0.0, 33: 0.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 0.0, 39: 0.0, 40: 0.0, 41: 0.0, 42: 0.0, 43: 0.0, 44: 0.0, 45: 0.0, 46: 0.0, 47: 0.0, 48: 0.0, 49: 0.0, 50: 0.0, 51: 0.0, 52: 0.0, 53: 0.0, 54: 0.0, 55: 0.0, 56: 0.0, 57: 0.0, 58: 0.0, 59: 0.0, 60: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0, 2026: 0.0}
+The yearly share of strong flares is increasing from year to year.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0, 13: 0.0, 14: 0.0, 15: 0.0, 16: 0.0, 17: 0.0, 18: 0.0, 19: 0.0, 20: 0.0, 21: 0.0, 22: 0.0, 23: 0.0, 24: 0.0, 25: 0.0, 26: 0.0, 27: 0.0, 28: 0.0, 29: 0.0, 30: 0.0, 31: 0.0, 32: 0.0, 33: 0.0, 34: 0.0, 35: 0.0, 36: 0.0, 37: 0.0, 38: 0.0, 39: 0.0, 40: 0.0, 41: 0.0, 42: 0.0, 43: 0.0, 44: 0.0, 45: 0.0, 46: 0.0, 47: 0.0, 48: 0.0, 49: 0.0, 50: 0.0, 51: 0.0, 52: 0.0, 53: 0.0, 54: 0.0, 55: 0.0, 56: 0.0, 57: 0.0, 58: 0.0, 59: 0.0, 60: 0.0, 2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0, 2026: 0.0}, 'strong_share_increasing': False}
+From February 2021 to February 2026, the monthly count of solar flares shows a steady pattern, with the busiest month being 2024-09, featuring 1724 flares.
+The number of flares per year is as follows: {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}
+The total number of strong flares (M or X class) is 1637.
+The percentage of strong flares per year from 2022 to 2025 is: {2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0}
+The yearly share of strong flares is increasing from year to year: False
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': 1724, 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0}, 'strong_share_increasing': False}

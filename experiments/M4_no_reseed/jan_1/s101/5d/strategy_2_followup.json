@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compare the distribution of 4-10 keV counts across the GOES class groups to see if higher classes consistently show higher X-ray intensity, beyond just the median differences.",
+    "question": "Do stronger flares (defined by GOES class) consistently show higher 4-10 keV count rates, and is there a clear trend in intensity across the GOES class categories?",
+    "title": "Intensity Distribution by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo"
+    ],
+    "goal": "Examine how the flare's position on the Sun (hpc_x_solo) varies with Solar Orbiter's distance from the Sun to see if certain regions are more commonly observed at different distances, potentially due to viewing geometry or solar activity patterns.",
+    "question": "Are flares observed at specific solar longitudes more frequently when Solar Orbiter is at certain distances from the Sun?",
+    "title": "Flare Position by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Position by Solar Orbiter Distance",
+      "question": "Are flares observed at specific solar longitudes more frequently when Solar Orbiter is at certain distances from the Sun?",
+      "kind": "relationship",
+      "goal": "Examine how the flare's position on the Sun (hpc_x_solo) varies with Solar Orbiter's distance from the Sun to see if certain regions are more commonly observed at different distances, potentially due to viewing geometry or solar activity patterns.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "hgs_lat"
+    ],
+    "goal": "Compute the median heliographic latitude and longitude of strong flares (M/X class) and compare them to the median of all flares, to assess whether strong flares occur in specific latitudinal or longitudinal regions of the Sun.",
+    "question": "Do strong solar flares tend to originate in specific heliographic latitudes or longitudes, such as near active regions or the solar equator?",
+    "title": "Heliographic Position of Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Position of Strong Flares",
+      "question": "Do strong solar flares tend to originate in specific heliographic latitudes or longitudes, such as near active regions or the solar equator?",
+      "kind": "comparison",
+      "goal": "Compute the median heliographic latitude and longitude of strong flares (M/X class) and compare them to the median of all flares, to assess whether strong flares occur in specific latitudinal or longitudinal regions of the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

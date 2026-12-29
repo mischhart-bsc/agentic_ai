@@ -1,0 +1,86 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the distribution of 4-10 keV counts across strong flares (M/X-class), and compare it to weaker flares, while showing how goes_estimated_mean_flux relates to 4-10 keV counts within each class group to assess if strong flares show a consistent energy signature.",
+    "question": "Does the 4-10 keV count increase with flare strength, and is this relationship consistent across different GOES classes of strong flares (M/X)?",
+    "title": "Energy Signature of Strong Flares Across GOES Classes",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Plot the median flare position (hpc_x_solo and hpc_y_solo) by Solar Orbiter’s distance from the Sun, and check whether measurement precision deteriorates at greater distances, using the distance group as a categorical factor to assess positional accuracy.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the accuracy or precision of flare position measurements, and is there a trend in median position errors as distance increases?",
+    "title": "Positional Accuracy vs Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median 4-10 keV count and GOES estimated mean flux for each GOES class (M/X vs weaker), and plot the median 4-10 keV count against GOES estimated mean flux to see if stronger flares show a sharper increase in energy signature across class levels.",
+    "question": "Does the 4-10 keV energy count increase more steeply with GOES estimated mean flux in stronger flares (M/X) than in weaker flares (B/C)?",
+    "title": "Energy Response by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median heliographic latitude of flares by GOES class, separately for flares visible from Earth and those on the far side, to see if strong flares are more likely to occur at high latitudes and whether visibility affects their distribution.",
+    "question": "Are strong flares (M/X) more likely to occur at higher heliographic latitudes than weaker flares, and does this differ when flares are visible from Earth versus far-side flares?",
+    "title": "Latitude Bias by Flare Strength and Visibility",
+    "refused": "",
+    "job": {
+      "title": "Latitude Bias by Flare Strength and Visibility",
+      "question": "Are strong flares (M/X) more likely to occur at higher heliographic latitudes than weaker flares, and does this differ when flares are visible from Earth versus far-side flares?",
+      "kind": "comparison",
+      "goal": "Compare the median heliographic latitude of flares by GOES class, separately for flares visible from Earth and those on the far side, to see if strong flares are more likely to occur at high latitudes and whether visibility affects their distribution. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lat",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median GOES flux for strong flares (M/X-class) grouped by heliographic latitude, and compare with the median flux for weaker flares (B/C-class) in the same latitude bands to assess whether flare intensity correlates with latitudinal distribution.",
+    "question": "Do strong flares (M/X-class) occur more frequently or with higher intensity at specific heliographic latitudes, and does this pattern differ from weaker flares (B/C-class)?",
+    "title": "Latitudinal Intensity Bias in Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Latitudinal Intensity Bias in Strong Flares",
+      "question": "Do strong flares (M/X-class) occur more frequently or with higher intensity at specific heliographic latitudes, and does this pattern differ from weaker flares (B/C-class)?",
+      "kind": "comparison",
+      "goal": "Compute the median GOES flux for strong flares (M/X-class) grouped by heliographic latitude, and compare with the median flux for weaker flares (B/C-class) in the same latitude bands to assess whether flare intensity correlates with latitudinal distribution. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hgs_lat",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

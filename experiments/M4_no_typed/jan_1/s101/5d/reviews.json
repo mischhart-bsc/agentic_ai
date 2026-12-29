@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Flare Class by Solar Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job asks for the share of flares in each GOES class as a function of distance, but the code only reports total flare counts and median classes per group without breaking down the share of each class (e.g., B, C, M, X) within each distance group or showing how the distribution changes with distance.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Strong Flare Latitude Distribution",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

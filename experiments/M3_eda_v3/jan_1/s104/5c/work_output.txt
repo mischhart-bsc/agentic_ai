@@ -1,0 +1,53 @@
+Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026, and count the number of flares per month to identify the busiest month and its count.
+
+
+Group flares by year and count the total number of flares and the number of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, to compute the yearly flare counts and strong flare percentages.
+
+
+Check whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years' percentages.
+
+
+Create a plot showing the number of flares per month over the period from February 2021 to February 2026.
+
+
+Create a plot showing the yearly percentage of strong flares from 2021 to 2026.
+
+
+Show the distribution of the 4-10 keV flux, which is a key indicator of flare intensity, using a logarithmic scale to reflect its wide range. Columns: 4-10 keV.
+Min 4-10 keV flux: 1.08e+03
+Max 4-10 keV flux: 2.72e+07
+Mean 4-10 keV flux: 4.19e+04
+Median 4-10 keV flux: 3.20e+03
+Standard deviation: 3.59e+05
+Skewness: 34.30
+Kurtosis: 1727.17
+
+Show how two columns of type int or float relate to each other and print their rank correlation. Use two different quantities, exactly as they are in the data; do not turn text columns into numbers.
+Rank correlation between 4-10 keV and 10-15 keV: 0.9063
+P-value: 0.0000
+
+Compare the median 4-10 keV flux across different GOES classes to identify how flare intensity varies by classification level. Columns: goes_estimated_mean_class, 4-10 keV.
+Median 4-10 keV flux by GOES class (strong flares):
+M1: 102399.00
+M10: 1376255.00
+M2: 188415.00
+M3: 311295.00
+M4: 507903.00
+M5: 557055.00
+M6: 557055.00
+M7: 819199.00
+M8: 1114111.00
+M9: 1245183.00
+X1: 1376255.00
+X10: 15286084.00
+X12: 15995187.00
+X14: 13491988.00
+X2: 2428970.00
+X3: 4633112.50
+X4: 7070611.00
+X5: 6914905.00
+X6: 5749506.50
+X7: 11689924.50
+X8: 13148990.00
+X9: 13520612.00
+

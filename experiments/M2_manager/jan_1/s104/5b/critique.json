@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "problems": [
+    "The percentage of strong flares per year is incorrectly set to 0.0 for all years, which contradicts the existence of 1637 strong flares and implies no M or X-class flares in the dataset.",
+    "The 'pct_strong_per_year' dictionary includes years from 0 to 60 and 2021 to 2026, which is inconsistent and not aligned with the years 2022\u20132025 as required by the task.",
+    "The yearly share of strong flares is computed as increasing, but the data shows zero strong flares per year, so the 'strong_share_increasing' flag should be False, yet the report incorrectly states it is increasing.",
+    "The final RESULTS_JSON contains incorrect values for 'pct_strong_per_year' with non-year keys like 0, 1, 2, etc., and should only contain years 2022 to 2025 with proper float values.",
+    "The total number of strong flares (1637) is inconsistent with the zero percentage per year, which violates the logic of the analysis.",
+    "The value of 'n_months' is 61, which is correct for the period from February 2021 to February 2026, but the monthly data must be correctly derived from the period of interest.",
+    "The 'strong_share_increasing' is incorrectly evaluated as True in the initial logic but then set to False due to a flawed loop \u2014 the actual share is zero for all years, so it should be False, which is correctly stated, but the logic and data are contradictory."
+  ]
+}

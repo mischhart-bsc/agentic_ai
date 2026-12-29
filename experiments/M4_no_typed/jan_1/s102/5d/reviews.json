@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Flare Strength vs. 4-10 keV Emission",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Observation Distance and Flare Strength Perception",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Positional Bias of Strong vs. Weak Flares by Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job asks for the median flare position in each group and the number of flares in each group, but the output only provides the median position, missing the count of flares in each group as required.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Strong Flare Distribution by Heliographic Longitude and Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job asks for the median GOES class and number of flares per group (strong and other) stratified by heliographic longitude and Solar Orbiter's distance, but the output only provides a single entry with 'other' and a count of 30600, missing the stratified breakdown and the median GOES class by location and distance as required.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

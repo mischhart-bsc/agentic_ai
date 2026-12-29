@@ -1,0 +1,107 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV",
+      "15-25 keV",
+      "25-50 keV",
+      "50-84 keV"
+    ],
+    "goal": "Compare the relative contributions of different X-ray energy bands to total flare energy, by computing the ratio of each band's counts to the 4-10 keV band, and plot the distribution of these ratios across all flares.",
+    "question": "How does the energy distribution across different X-ray bands vary among solar flares, and what does this reveal about the physical properties of the flares (e.g., temperature, coronal structure)?",
+    "title": "Energy Band Composition of Flares",
+    "refused": "these columns describe the same thing",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Plot the share of flares in each GOES class (M/X/B/C) as a function of Solar Orbiter's distance from the Sun, to see if observational distance affects the apparent strength or detection of flares.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the observed class of flares, and are certain flare types more visible at certain distances?",
+    "title": "Flare Class by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Class by Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the observed class of flares, and are certain flare types more visible at certain distances?",
+      "kind": "comparison",
+      "goal": "Plot the share of flares in each GOES class (M/X/B/C) as a function of Solar Orbiter's distance from the Sun, to see if observational distance affects the apparent strength or detection of flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute and display the percentage of strong flares (M/X) that were visible from Earth versus those that were on the far side of the Sun, revealing whether Earth-facing flares are more likely to be strong.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun than on the far side?",
+    "title": "Strong Flares Visibility from Earth",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV",
+      "15-25 keV",
+      "25-50 keV",
+      "50-84 keV"
+    ],
+    "goal": "Compute and plot the average 4-10 keV count rate across all flares, grouped by solar orbital distance (solo_position_AU_distance), to show how flare size varies with Solar Orbiter's distance from the Sun.",
+    "question": "How does the measured X-ray intensity of flares change with Solar Orbiter's distance from the Sun, and does this pattern differ for flares of different energy bands?",
+    "title": "X-ray Intensity by Solar Orbiter Distance",
+    "refused": "these columns describe the same thing",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute and plot the distribution of strong flares (M or X class) by Solar Orbiter's distance from the Sun, to reveal whether strong flares are more or less likely to occur at specific distances from the Sun.",
+    "question": "Are strong flares more common when Solar Orbiter is closer or farther from the Sun, and does this pattern vary over time?",
+    "title": "Strong Flare Frequency by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Plot the distribution of flare classes across different Solar Orbiter distances, to identify whether flares at greater distances from the Sun are more or less likely to be strong, independent of the time period.",
+    "question": "Does the estimated strength of flares (as measured by GOES class) vary systematically with Solar Orbiter's distance from the Sun, and if so, what might explain this pattern?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Show how the heliographic latitude of flares relates to their strength, revealing whether flares from high-latitude regions are more likely to be strong or if there is a distinct pattern in flare occurrence by latitude and strength.",
+    "question": "Are strong flares more commonly observed at specific heliographic latitudes than at others, and does latitude influence the strength of flares?",
+    "title": "Strong Flare Latitude Distribution",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Latitude Distribution",
+      "question": "Are strong flares more commonly observed at specific heliographic latitudes than at others, and does latitude influence the strength of flares?",
+      "kind": "comparison",
+      "goal": "Show how the heliographic latitude of flares relates to their strength, revealing whether flares from high-latitude regions are more likely to be strong or if there is a distinct pattern in flare occurrence by latitude and strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

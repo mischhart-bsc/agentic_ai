@@ -1,0 +1,73 @@
+Extract the list of unique months from the start_UTC column to determine the span of the data and count the total number of months in the period from February 2021 to February 2026
+61
+
+Group flares by month and count total flares and strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each month, then identify the busiest month and its count
+
+
+Aggregate flares by year to compute the total number of flares per year and the number of strong flares per year
+
+
+Calculate the percentage of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, and determine whether this percentage increases from year to year across 2022–2025
+
+
+Create a plot showing the total number of flares per month over the period from February 2021 to February 2026
+
+
+Create a plot showing the share of strong flares (M or X class) across years from 2022 to 2025
+
+
+Show the distribution of the 4-10 keV energy flux across all flares, highlighting how the magnitude varies with a logarithmic scale to reveal the full range of observed values. Columns: 4-10 keV.
+4-10 keV energy flux range: 1076 to 27216076
+Mean flux: 41884
+Median flux: 3199
+Standard deviation: 358836
+Total number of flares: 33076
+Min value: 1076
+Max value: 27216076
+Mean value: 41884
+Median value: 3199
+Std dev: 358836
+
+Compare the 4-10 keV energy flux between flares categorized by their GOES mean class (e.g., B, C, M, X), to see if the energy level increases with flare strength. Columns: goes_estimated_mean_class, 4-10 keV.
+4-10 keV mean flux (in 10^7 eV/cm²/s):
+B10: 3406.950
+B3: 1188.638
+B4: 1545.733
+B5: 1915.890
+B6: 2170.564
+B7: 2302.522
+B8: 2480.733
+B9: 2966.161
+C1: 4859.625
+C10: 110048.157
+C2: 10344.161
+C3: 21621.846
+C4: 31582.965
+C5: 50546.388
+C6: 64133.558
+C7: 70683.529
+C8: 89134.582
+C9: 93440.571
+M1: 158681.074
+M10: 1754190.571
+M2: 295774.409
+M3: 495535.813
+M4: 751517.252
+M5: 783389.714
+M6: 805107.415
+M7: 1010798.318
+M8: 1299345.448
+M9: 1649074.409
+X1: 1576995.100
+X10: 15286084.000
+X12: 15995187.000
+X14: 13491988.000
+X2: 2648678.077
+X3: 7441666.750
+X4: 7508670.167
+X5: 6914905.000
+X6: 6491759.750
+X7: 11689924.500
+X8: 13148990.000
+X9: 11870686.667
+

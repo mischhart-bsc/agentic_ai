@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Flare Strength vs. 4-10 keV Energy Response",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "answers_question": false,
+    "fix": "The job asks for a histogram of the distribution of flare positions, with summary statistics including count, min, quartiles, median, and max — but the code produces a 2D histogram with a colorbar, which does not meet the requirement of a histogram (1D) of position distribution as specified in the job. The job specifically asks for a histogram (not a 2D histogram) and for summary statistics of a single column (e.g., x or y), not both dimensions.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Impact of Solar Orbiter Distance on Flare Strength Estimates",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare strength by heliographic longitude",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare strength and attenuator use by spacecraft distance",
+    "answers_question": false,
+    "fix": "The job asks for the median of the estimated strength of the flare (GOES flux) and the count of flares per group, broken down by attenuator status and Solar Orbiter's distance from the Sun, but the code only reports median flux and count aggregated by attenuator status and distance, without separating the groups by distance in the output or plot, and the plot does not show variation by distance as requested.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

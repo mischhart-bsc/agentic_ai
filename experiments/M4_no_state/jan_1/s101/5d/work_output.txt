@@ -1,0 +1,62 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count rate, to reveal whether stronger flares consistently produce higher counts in the general energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+n_strong_flares: 1637
+n_other_flares: 31439
+median_4_10_kev_strong: 253951
+median_4_10_kev_other: 2943
+
+Compare the distribution of flare locations in heliographic longitude between flares visible from Earth and those not visible, to understand if certain regions of the Sun are more likely to produce Earth-visible flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+heliographic_longitude_distribution, count (2 entries):
+  visible_from_earth: 15585
+  not_visible_from_earth: 15015
+  the largest is 1.04 times the smallest: hardly any difference
+heliographic_longitude_distribution, median (2 entries):
+  visible_from_earth: 15.83
+  not_visible_from_earth: -91.24
+
+Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to determine if proximity to the Sun influences the accuracy or intensity of the STIX measurements. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_between_distance_and_flux: 0.4384 (moderate relationship)
+median_flux_by_distance_group (4 entries):
+  0: 6.212e-07
+  1: 9.121e-07
+  2: 1.154e-06
+  3: 1.462e-06
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+
+Compare the median heliographic latitude of strong flares (M/X-class) to weak flares (B/C-class), separately for flares visible from Earth and not visible, to assess if flare location or visibility influences strength or occurrence. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_heliographic_latitude_by_group, Count (4 entries):
+  Strong, Visible: 704
+  Weak, Visible: 14881
+  Strong, Not Visible: 766
+  Weak, Not Visible: 14249
+  largest: Weak, Visible (14881), smallest: Strong, Visible (704)
+  the largest is 21.1 times the smallest: a large difference
+median_heliographic_latitude_by_group, Median_Heliographic_Latitude (4 entries):
+  Strong, Visible: -7.056
+  Weak, Visible: -7.681
+  Strong, Not Visible: -10.45
+  Weak, Not Visible: -9.043
+  largest: Strong, Visible (-7.056), smallest: Strong, Not Visible (-10.45)
+

@@ -1,0 +1,81 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of 4-10 keV counts across GOES class groups (strong vs. non-strong) to assess whether strong flares are consistently distinct in emission intensity.",
+    "question": "Does the strength of a flare (as defined by GOES class) correlate with its 4-10 keV emission intensity, and is this relationship consistent across all flare classes?",
+    "title": "Emission Intensity by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median heliographic longitude of flares visible from Earth versus those not visible, to determine if specific longitudes are more likely to be Earth-facing and thus more observable.",
+    "question": "Are flares occurring at specific heliographic longitudes more likely to be visible from Earth, and does this affect the observed distribution of flares?",
+    "title": "Heliographic Longitude and Earth Visibility",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV emission for each GOES class (e.g., B, C, M, X), and plot it to see how emission intensity varies with class strength.",
+    "question": "Does the strength of a solar flare (as defined by GOES class) correlate with its observed X-ray intensity in the 4-10 keV band, and is there a consistent pattern across all classes?",
+    "title": "X-Ray Intensity by GOES Class Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Plot the median GOES flux by Solar Orbiter's distance from the Sun, to assess whether distance affects the accuracy or magnitude of flux estimates.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the estimated strength of solar flares, and if so, does it introduce systematic bias in the measurements?",
+    "title": "Flux Estimate vs Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class (e.g., B, C, M, X), to see if stronger flares consistently show higher X-ray emissions in the 4-10 keV band.",
+    "question": "Does the estimated GOES class of a flare correlate with its observed 4-10 keV X-ray intensity, beyond just the strength classification?",
+    "title": "X-Ray Intensity by GOES Class Strength (Grouped)",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median heliographic latitude of strong flares (M/X-class) to weak flares (B/C-class), separately for flares visible from Earth and not visible, to assess if flare location or visibility influences strength or occurrence.",
+    "question": "Are strong flares more likely to occur at specific latitudes, and does visibility from Earth affect the distribution of strong flares?",
+    "title": "Latitude Distribution of Strong vs. Weak Flares by Visibility",
+    "refused": "",
+    "job": {
+      "title": "Latitude Distribution of Strong vs. Weak Flares by Visibility",
+      "question": "Are strong flares more likely to occur at specific latitudes, and does visibility from Earth affect the distribution of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the median heliographic latitude of strong flares (M/X-class) to weak flares (B/C-class), separately for flares visible from Earth and not visible, to assess if flare location or visibility influences strength or occurrence. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

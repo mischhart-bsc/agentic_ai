@@ -1,0 +1,42 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Plot the share of flares in each GOES class (M/X/B/C) as a function of Solar Orbiter's distance from the Sun, to see if observational distance affects the apparent strength or detection of flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_per_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Show how the heliographic latitude of flares relates to their strength, revealing whether flares from high-latitude regions are more likely to be strong or if there is a distinct pattern in flare occurrence by latitude and strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_heliographic_latitude_by_strength (2 entries):
+  strong: -8.967
+  other: -8.469
+flare_count_and_median_lat, count (2 entries):
+  0: 1470
+  1: 29130
+  the largest is 19.8 times the smallest: a large difference
+flare_count_and_median_lat, median_heliographic_latitude (2 entries):
+  0: -8.967
+  1: -8.469
+
+Compute the median 4-10 keV and 10-15 keV counts for each GOES class (e.g. B, C, M, X), to see whether higher energy bands show a stronger response to specific flare classes, and whether the energy response varies across classes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+

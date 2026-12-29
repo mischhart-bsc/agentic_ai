@@ -1,0 +1,62 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Compare the distribution of 4-10 keV counts across GOES class groups, and examine how 10-15 keV counts relate to 4-10 keV counts within each class to see if higher-energy emissions increase systematically with flare strength.",
+    "question": "Does the energy output in the 10-15 keV band increase with flare strength, and how does it relate to the 4-10 keV count in different GOES classes?",
+    "title": "Energy Band Response by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Analyze how the heliographic longitude of flares differs between strong and non-strong flares, and whether flares on the Earth-facing side are more likely to be strong, to explore potential observational biases or regional activity patterns.",
+    "question": "Are strong flares more likely to occur in specific heliographic longitudes, and does visibility from Earth influence the proportion of strong flares?",
+    "title": "Frequent Locations of Strong Flares by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Frequent Locations of Strong Flares by Heliographic Longitude",
+      "question": "Are strong flares more likely to occur in specific heliographic longitudes, and does visibility from Earth influence the proportion of strong flares?",
+      "kind": "comparison",
+      "goal": "Analyze how the heliographic longitude of flares differs between strong and non-strong flares, and whether flares on the Earth-facing side are more likely to be strong, to explore potential observational biases or regional activity patterns. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV emission for strong flares (M/X class) grouped by heliographic longitude, and compare it to the median for non-strong flares, to assess whether flare energy output varies systematically with solar longitude.",
+    "question": "Do strong flares exhibit a systematic variation in 4-10 keV energy output across different heliographic longitudes on the Sun, and is this pattern consistent with known solar activity features such as active longitudes or magnetic cycles?",
+    "title": "Energy Output by Solar Longitude: Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Energy Output by Solar Longitude: Strong Flares",
+      "question": "Do strong flares exhibit a systematic variation in 4-10 keV energy output across different heliographic longitudes on the Sun, and is this pattern consistent with known solar activity features such as active longitudes or magnetic cycles?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV emission for strong flares (M/X class) grouped by heliographic longitude, and compare it to the median for non-strong flares, to assess whether flare energy output varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

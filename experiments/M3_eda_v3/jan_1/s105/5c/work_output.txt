@@ -1,0 +1,50 @@
+Extract the start date of each flare and group by month to compute the number of flares per month from February 2021 to February 2026
+
+
+Classify each flare as strong (M or X in goes_estimated_mean_class) and count total flares and strong flares by year
+
+
+Compute the yearly percentage of strong flares and check whether it increases from 2022 to 2025
+
+
+Plot the number of flares per month over time to visualize the monthly evolution
+2021-02: 6
+2021-03: 18
+2021-04: 9
+2021-05: 49
+2021-06: 25
+2021-07: 59
+2021-08: 107
+2021-09: 107
+2021-10: 125
+2021-11: 32
+
+Plot the yearly share of strong flares to visualize how the share has changed over time
+
+
+Show the distribution of the 4-10 keV energy flux across all flares, highlighting the range and frequency of values using a logarithmic scale to reveal the full span of observations. Columns: 4-10 keV.
+Min 4-10 keV energy flux: 1076
+Max 4-10 keV energy flux: 27216076
+Range of 4-10 keV energy flux: 27215000
+Number of flares with 4-10 keV data: 33076
+Number of bins used: 50
+Log scale frequency range: 10^0 to 10^7
+Total number of flares in dataset: 33076
+Min observed value: 1076
+Max observed value: 27216076
+Range of values (in energy flux): 27215000
+Median value: 3199.0
+Mean value: 41884.484308864434
+Standard deviation: 358830.96500002715
+
+Show how two columns of type int or float relate to each other and print their rank correlation. Use two different quantities, exactly as they are in the data; do not turn text columns into numbers.
+Rank correlation between 4-10 keV and 10-15 keV: 0.7132
+
+Compare the distribution of 4-10 keV energy flux between strong flares (GOES class starting with M or X) and weaker flares (GOES class starting with B, C, or D), highlighting differences in energy output across flare strength categories. Columns: goes_estimated_mean_class, 4-10 keV.
+Mean 4-10 keV flux - Strong flares: 649218.6
+Mean 4-10 keV flux - Weaker flares: 10261.2
+Median 4-10 keV flux - Strong flares: 253951.0
+Median 4-10 keV flux - Weaker flares: 2943.0
+Std deviation 4-10 keV flux - Strong flares: 1484469.4
+Std deviation 4-10 keV flux - Weaker flares: 24211.4
+

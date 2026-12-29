@@ -1,0 +1,10 @@
+@@DATA@@monthly_flares.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+@@DATA@@share_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+@@DATA@@median_distance_by_group.png|[]
+@@DATA@@log_ratio_histogram.png|[[0.0005, 0.0, 0.0005, 0.0, 0.0, 0.0005, 0.0, 0.0054, 0.0124, 0.0139, 0.0064, 0.002, 0.0005, 0.0, 0.003, 0.002, 0.0069, 0.0124, 0.0525, 0.0886, 0.1777, 0.3786, 0.5468, 1.4658, 1.5435, 2.3887, 2.3239, 1.6632, 2.4788, 1.1545, 0.9026, 0.4498, 0.1994, 0.2143, 0.0876, 0.0628, 0.0525, 0.0341, 0.0074, 0.0064, 0.0153, 0.004, 0.001, 0.0, 0.0005, 0.0005, 0.0, 0.0, 0.0, 0.001]]
+@@DATA@@flare_latitude_median_by_visibility.png|[]
+/code/code.py:343: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  grouped = df.groupby(['is_strong', lat_bins])['4-10 keV']
+/code/code.py:372: UserWarning: Attempting to set identical low and high ylims makes transformation singular; automatically expanding.
+  plt.ylim(0, max(median_values) * 1.2)
+@@DATA@@median_4_10_kev_by_strength.png|[]

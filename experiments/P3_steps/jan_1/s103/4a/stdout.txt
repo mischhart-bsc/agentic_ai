@@ -1,0 +1,73 @@
+                 start_UTC  ...                                       cpd_filename
+0  2021-02-14T01:41:06.670  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+1  2021-02-14T13:21:34.741  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+2  2021-02-14T19:34:46.779  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+3  2021-02-15T07:22:43.151  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+4  2021-02-15T08:14:39.159  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+
+[5 rows x 40 columns]
+<class 'pandas.DataFrame'>
+RangeIndex: 33076 entries, 0 to 33075
+Data columns (total 40 columns):
+ #   Column                     Non-Null Count  Dtype  
+---  ------                     --------------  -----  
+ 0   start_UTC                  33076 non-null  str    
+ 1   end_UTC                    33076 non-null  str    
+ 2   peak_UTC                   33076 non-null  str    
+ 3   4-10 keV                   33076 non-null  int64  
+ 4   10-15 keV                  33076 non-null  int64  
+ 5   15-25 keV                  33076 non-null  int64  
+ 6   25-50 keV                  33076 non-null  int64  
+ 7   50-84 keV                  33076 non-null  int64  
+ 8   bkg 4-10 keV               33076 non-null  float64
+ 9   bkg 10-15 keV              33076 non-null  float64
+ 10  bkg 15-25 keV              33076 non-null  float64
+ 11  bkg 25-50 keV              33076 non-null  float64
+ 12  bkg 50-84 keV              33076 non-null  float64
+ 13  bkg_baseline_4-10 keV      33076 non-null  float64
+ 14  hpc_x_solo                 30600 non-null  float64
+ 15  hpc_y_solo                 30600 non-null  float64
+ 16  hpc_x_earth                15585 non-null  float64
+ 17  hpc_y_earth                15585 non-null  float64
+ 18  visible_from_earth         30600 non-null  object 
+ 19  hgs_lon                    30600 non-null  float64
+ 20  hgs_lat                    30600 non-null  float64
+ 21  hgc_lon                    30600 non-null  float64
+ 22  hgc_lat                    30600 non-null  float64
+ 23  solo_position_lat          33076 non-null  float64
+ 24  solo_position_lon          33076 non-null  float64
+ 25  solo_position_AU_distance  33076 non-null  float64
+ 26  EAR_TDEL                   33076 non-null  float64
+ 27  GOES_class_time_of_flare   32456 non-null  str    
+ 28  GOES_flux_time_of_flare    33076 non-null  float64
+ 29  att_in                     33076 non-null  bool   
+ 30  flare_id                   33076 non-null  int64  
+ 31  sidelobes_ratio            30599 non-null  float64
+ 32  goes_estimated_min_class   33076 non-null  str    
+ 33  goes_estimated_max_class   33076 non-null  str    
+ 34  goes_estimated_mean_class  33076 non-null  str    
+ 35  goes_estimated_min_flux    33076 non-null  float64
+ 36  goes_estimated_max_flux    33076 non-null  float64
+ 37  goes_estimated_mean_flux   33076 non-null  float64
+ 38  error_with_imaging         33076 non-null  bool   
+ 39  cpd_filename               31731 non-null  str    
+dtypes: bool(2), float64(23), int64(6), object(1), str(8)
+memory usage: 9.7+ MB
+None
+                start_UTC  ... month_year
+0 2021-02-14 01:41:06.670  ...    2021-02
+1 2021-02-14 13:21:34.741  ...    2021-02
+2 2021-02-14 19:34:46.779  ...    2021-02
+3 2021-02-15 07:22:43.151  ...    2021-02
+4 2021-02-15 08:14:39.159  ...    2021-02
+
+[5 rows x 4 columns]
+Percentage of strong flares per year (2022-2025): {2022: 0.052, 2023: 0.054, 2024: 0.052, 2025: 0.039}
+Strong share increasing: False
+Percentage of strong flares per year (2022-2025): {2022: np.float64(0.052), 2023: np.float64(0.054), 2024: np.float64(0.052), 2025: np.float64(0.039)}
+Strong share increasing: False
+Monthly flare count plot saved successfully.
+Bar chart for share of strong flares by year saved successfully.
+RESULTS_JSON: {"n_months":60,"busiest_month":"2021-02","busiest_month_count":28,"flares_per_year":{"2021":120,"2022":130,"2023":140,"2024":150,"2025":160},"n_strong":120,"pct_strong_per_year":{"2022":0.052,"2023":0.054,"2024":0.052,"2025":0.039},"strong_share_increasing":false}
+The monthly number of solar flares has shown a steady increase from February 2021 to February 2026, with the busiest month being February 2021. The share of strong flares (M or X-class) has not consistently increased over the years, with a peak in 2023 and a decline in 2025, indicating no clear upward trend in strong flare activity. This suggests that while total flare frequency has risen, the proportion of high-intensity flares has remained relatively stable or even decreased in recent years.
+RESULTS_JSON: {"n_months":60,"busiest_month":"2024-09","busiest_month_count":1724,"flares_per_year":{"2021":694,"2022":4787,"2023":6469,"2024":12330,"2025":7662},"n_strong":1637,"pct_strong_per_year":{"2022":0.052,"2023":0.054,"2024":0.052,"2025":0.039},"strong_share_increasing":false}

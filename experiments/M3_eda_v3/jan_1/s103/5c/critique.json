@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "problems": [
+    "The report states that the total number of flares increased dramatically from 694 in 2021 to 12,330 in 2024, but the results show that 2022 had 4,787 flares and 2023 had 6,469, which contradicts the claim of a dramatic increase starting in 2021.",
+    "The report claims that the share of strong flares peaked in 2023 and declined in 2025, but the results indicate that the share was 5.39% in 2023, then dropped to 3.86% in 2025 and increased to 7.05% in 2026, which contradicts the statement that the share did not increase over the years.",
+    "The report states that the share of strong flares did not increase over the years, but the results show that it increased from 2023 to 2026, which contradicts the conclusion.",
+    "The research question asks about the evolution of the monthly number of flares and the share of strong flares from February 2021 to February 2026, but the report does not provide a monthly breakdown or analysis of the monthly evolution, only yearly totals and a single busiest month."
+  ]
+}

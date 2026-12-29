@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count rate, to reveal whether stronger flares consistently produce higher counts in the general energy band.",
+    "question": "Is there a clear relationship between the estimated strength of a flare (by GOES class) and its overall X-ray emission intensity in the 4-10 keV band?",
+    "title": "Strength vs. General X-ray Emission",
+    "refused": "",
+    "job": {
+      "title": "Strength vs. General X-ray Emission",
+      "question": "Is there a clear relationship between the estimated strength of a flare (by GOES class) and its overall X-ray emission intensity in the 4-10 keV band?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count rate, to reveal whether stronger flares consistently produce higher counts in the general energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flare locations in heliographic longitude between flares visible from Earth and those not visible, to understand if certain regions of the Sun are more likely to produce Earth-visible flares.",
+    "question": "Are flares occurring at specific heliographic longitudes more likely to be visible from Earth than others?",
+    "title": "Visibility by Longitude",
+    "refused": "",
+    "job": {
+      "title": "Visibility by Longitude",
+      "question": "Are flares occurring at specific heliographic longitudes more likely to be visible from Earth than others?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare locations in heliographic longitude between flares visible from Earth and those not visible, to understand if certain regions of the Sun are more likely to produce Earth-visible flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to determine if proximity to the Sun influences the accuracy or intensity of the STIX measurements.",
+    "question": "Does the distance of Solar Orbiter from the Sun impact the strength estimates of solar flares?",
+    "title": "Flare Strength at Varying Orbital Distances",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength at Varying Orbital Distances",
+      "question": "Does the distance of Solar Orbiter from the Sun impact the strength estimates of solar flares?",
+      "kind": "relationship",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to determine if proximity to the Sun influences the accuracy or intensity of the STIX measurements. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

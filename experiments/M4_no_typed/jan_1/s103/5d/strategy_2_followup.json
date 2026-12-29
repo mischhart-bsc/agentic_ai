@@ -1,0 +1,69 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class group to see if higher-class flares are consistently stronger in X-ray emission, and whether the intensity distribution changes across class categories.",
+    "question": "Does the strength of a flare as classified by GOES (via goes_estimated_mean_class) correlate with its 4-10 keV X-ray emission intensity, and is there a clear pattern in intensity across different GOES classes?",
+    "title": "4-10 keV Intensity by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Compare the median GOES-estimated flux of flares at different distances of Solar Orbiter from the Sun to assess whether measurement accuracy or flare strength is affected by orbital distance, and whether the observed flux trend is consistent with physical expectations.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the accuracy or magnitude of the GOES-estimated flare flux, and is this effect consistent across flare strength levels?",
+    "title": "Flare Flux by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon"
+    ],
+    "goal": "Compute the median flare strength (by GOES class) and median heliographic longitude for flares in each 10-degree longitude bin, to check if strong flares are more likely to occur in specific solar longitudes.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this vary over time?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does this vary over time?",
+      "kind": "comparison",
+      "goal": "Compute the median flare strength (by GOES class) and median heliographic longitude for flares in each 10-degree longitude bin, to check if strong flares are more likely to occur in specific solar longitudes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compare the median estimated flux of strong flares to non-strong flares across different Solar Orbiter distances, to assess whether distance affects the accuracy or strength estimation of strong flares.",
+    "question": "Does the distance between Solar Orbiter and the Sun bias the estimation of strong flares' strength?",
+    "title": "Flare Strength Estimation Accuracy by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Compute the median 4-10 keV and 10-15 keV X-ray counts for strong flares (M/X-class) and for non-strong flares, and plot the difference between them to reveal whether higher energy bands show a stronger signal in strong flares.",
+    "question": "Do the higher energy X-ray bands (10-15 keV and 15-25 keV) show a significantly higher response in strong flares compared to weaker flares, and is this response consistent across different years?",
+    "title": "Energy Band Response in Strong vs. Non-Strong Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

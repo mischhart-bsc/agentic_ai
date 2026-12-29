@@ -1,0 +1,2 @@
+unverified: Compute the median GOES flux for strong flares (M/X-class) grouped by heliographic latitude, and compare with the median flux for weaker flares (B/C-class) in the same latitude bands to assess whether flare intensity correlates with latitudinal distribution. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

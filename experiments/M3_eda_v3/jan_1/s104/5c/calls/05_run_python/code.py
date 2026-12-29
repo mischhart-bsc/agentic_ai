@@ -1,0 +1,196 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+class Years(dict):
+    """{year: value}; results["x"][2024] and results["x"]["2024"] both work."""
+
+    def __missing__(self, key):
+        if isinstance(key, str):
+            raise KeyError(key)
+        return self[str(key)]
+
+    def get(self, key, default=None):
+        return dict.get(self, str(key), default)
+
+    def __contains__(self, key):
+        return dict.__contains__(self, str(key))
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026, 
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC and count flares per month
+df['start_UTC'] = pd.to_datetime(df['start_UTC'])
+months = df['start_UTC'].dt.to_period('M')
+month_counts = months.value_counts().to_dict()
+
+# Get number of months
+n_months = len(month_counts)
+
+# Find busiest month and its count
+busiest_month = None
+busiest_month_count = 0
+for month, count in month_counts.items():
+    if count > busiest_month_count:
+        busiest_month_count = count
+        busiest_month = str(month)
+
+# Store result in results
+results["n_months"] = n_months
+results["busiest_month"] = busiest_month
+results["busiest_month_count"] = busiest_month_count
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+# ---- Group flares by year and count the total number of flares and the number of strong flares (those wit
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+results["flares_per_year"] = df.groupby(df["start_UTC"].dt.year).size().to_dict()
+strong_flares = df[df["goes_estimated_mean_class"].str.startswith(("M", "X"))]
+results["n_strong"] = len(strong_flares)
+results["pct_strong_per_year"] = df.groupby(df["start_UTC"].dt.year).apply(
+    lambda x: (x[x["goes_estimated_mean_class"].str.startswith(("M", "X"))].shape[0] / x.shape[0]) * 100
+).to_dict()
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+# ---- Check whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consec
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Check whether the yearly percentage of strong flares increases from 2022 to 2025
+years = ["2022", "2023", "2024", "2025"]
+pct_strong = [results["pct_strong_per_year"][year] for year in years]
+
+# Check if each consecutive year's percentage is strictly greater than the previous
+strong_share_increasing = True
+for i in range(1, len(pct_strong)):
+    if pct_strong[i] <= pct_strong[i-1]:
+        strong_share_increasing = False
+        break
+
+results["strong_share_increasing"] = strong_share_increasing
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+# ---- Create a plot showing the number of flares per month over the period from February 2021 to February 
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Create a plot of flares per month from February 2021 to February 2026
+df['year_month'] = df['start_UTC'].dt.to_period('M')
+monthly_flares = df.groupby('year_month').size().reset_index(name='flare_count')
+
+# Convert period to string for plotting
+monthly_flares['year_month'] = monthly_flares['year_month'].astype(str)
+
+# Plot the number of flares per month
+plt.figure(figsize=(12, 6))
+plt.plot(monthly_flares['year_month'], monthly_flares['flare_count'], marker='o', linestyle='-', color='blue')
+plt.title('Monthly Number of Solar Flares (February 2021 to February 2026)')
+plt.xlabel('Month')
+plt.ylabel('Number of Flares')
+plt.xticks(rotation=45)
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+
+# Save the plot
+plt.savefig("/outputs/monthly_flare_count.png")
+
+# Print the numbers needed to understand the result
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+pass  # removed: print with typed-in numbers
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+print("@@RESULTS@@" + json.dumps(results))

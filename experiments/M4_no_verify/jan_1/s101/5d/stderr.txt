@@ -1,0 +1,4 @@
+/code/code.py:257: RuntimeWarning: invalid value encountered in log10
+  bins_log = np.logspace(np.log10(min_val), np.log10(max_val), 50)
+/code/code.py:462: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  box_plot = plt.boxplot(box_data, labels=group_labels, patch_artist=True,

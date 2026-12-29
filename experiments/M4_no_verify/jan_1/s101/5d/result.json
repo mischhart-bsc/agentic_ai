@@ -1,0 +1,216 @@
+{
+  "experiment": "M4_no_verify/jan_1",
+  "seed": 101,
+  "version": "5d",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": 0.5,
+  "n_plots": 7,
+  "cost": {
+    "llm_calls": 41,
+    "prompt_tokens": 53274,
+    "completion_tokens": 11307,
+    "llm_seconds": 615.8,
+    "exec_seconds": 481.7,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 8,
+  "report": {
+    "overall": 0.902,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.867,
+      "correctness": 0.875,
+      "method": 0.857,
+      "plots": 1.0
+    },
+    "flags": [
+      "trend not over the full years 2022-2025"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 4,
+        "length_ok": 0.5,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": true
+        },
+        "topic_coverage": 0.833,
+        "n_plots": 7,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 16,
+        "text_precision": 0.5,
+        "text_json_consistency": 0.5,
+        "claimed_busiest_month": "2024-09",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": true,
+          "strong_share_trend": true
+        },
+        "claims_score": 1.0,
+        "text_facts": {
+          "n_months": false,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "n_strong": true,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 0.8
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 1.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 7,
+        "files": [
+          {
+            "name": "fallback_month.png",
+            "bytes": 46048,
+            "std": 0.109,
+            "ok": true
+          },
+          {
+            "name": "fallback_year.png",
+            "bytes": 14822,
+            "std": 0.2922,
+            "ok": true
+          },
+          {
+            "name": "flare_position_x_distribution_log.png",
+            "bytes": 25941,
+            "std": 0.0844,
+            "ok": true
+          },
+          {
+            "name": "flare_strength_vs_counts.png",
+            "bytes": 37320,
+            "std": 0.0939,
+            "ok": true
+          },
+          {
+            "name": "flux_vs_attenuator_status_and_distance_bin.png",
+            "bytes": 66961,
+            "std": 0.1064,
+            "ok": true
+          },
+          {
+            "name": "hgs_lon_flare_strength.png",
+            "bytes": 48637,
+            "std": 0.496,
+            "ok": true
+          },
+          {
+            "name": "scatter_flux_distance.png",
+            "bytes": 217342,
+            "std": 0.1628,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 1.0
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 41,
+    "calls": 26,
+    "valid": 26,
+    "by_tool": {
+      "run_python": {
+        "calls": 26,
+        "valid": 26
+      }
+    },
+    "status": {
+      "ok": 26
+    },
+    "runs": 26,
+    "runs_failed": 14,
+    "recovered": true,
+    "turn_first_success": 1,
+    "multi_call_turns": 2,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 5,
+    "longest_error_streak": 3,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "approved",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": [
+    "left out: Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.",
+    "left out: Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years."
+  ]
+}
