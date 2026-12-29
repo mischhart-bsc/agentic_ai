@@ -5,7 +5,7 @@ run, count the errors, fix the most frequent one, run again. `PERFORMANCE_LOG.md
 numbers; the "Run log" below records, for each run, the command, what changed against the previous run
 and which errors we saw.
 
-## Summary so far (2026-12-27)
+## Summary so far (2026-12-29)
 
 | Step | What we tried | What we learned | Why we went on |
 |---|---|---|---|
@@ -13,7 +13,7 @@ and which errors we saw.
 | 2 Reflection (R1-R3) | the model reviews its code, then also sees the output, then a fact check | seeing the output (R2) brings the big gain; R3 adds little | Step 3, tools on the B4 task |
 | 3 Tool use (T1-T6) | `run_python` without and with a loop, more tools, a hint | the loop (T2) beats T1 and B4, but not R2 on `vanessa_1` (57.8 vs 67.1); adding more tools (T3-T6) gives nothing we can tell apart from noise | planning needs a loop -> build on T2 |
 | 4 Planning (P1-P3) | a plan as text, as JSON, then executed step by step | a plan in the prompt did not help (33.7, 47.1 vs T2 57.8); step by step did (75.4, `vanessa_1`), at much higher cost | P3 is the best measured system -> Step 5 builds on it |
-| 5 Multi-agent | roles: data preparer, analyst, critic; fixed order (M1), then a manager (M2) | neither beat P3 (48.7 and 61.0 vs 75.4); the critic helps the report text, not the numbers; the manager does not finish | Step 6: combine and conclude |
+| 5 Multi-agent | M1 fixed order, M2 manager; then a rebuild (`jan`): M3, M4 and the single agent S1 with much more support from code | M1 and M2 do not beat P3 (48.7 and 61.0 vs 75.4); M4 reaches 97, but S1 reaches the same score with more tokens, so the harness does most of the work | Step 6: combine and conclude |
 
 ## Group work: who ran what
 
@@ -423,10 +423,56 @@ Changed: no median line; no comparison inside a `describe()` table; "hardly any 
 Nothing else. Expected: fewer wrong statements in the extra analyses, the same score (it does not see them).
 The old runs stay as the comparison before the change. Repetitions and `--without` runs use the corrected version.
 
-## Open points (2026-12-27)
+### Step 5: results of M3, M4, S1 and repetitions (2026-12-29)
+
+Tools per role in M3 and M4: no role calls a tool itself. The analyst writes a code block and the script runs it in the sandbox; planner,
+strategist, explorer, critic and reporter only return text or JSON. Neither M3 nor M4 has a manager: the order is fixed in code. The
+handout comparison "linear hand-off against manager" is therefore M1 against M2.
+
+**Same condition on two machines** (mean of 5 seeds, same seeds)
+
+| Condition | `vanessa_1` score (strict facts) | `jan_1` score (strict facts) |
+|---|---|---|
+| P3_steps | 75.4 (71 %) | 55.1 (37 %) |
+| M2_manager | 61.0 (51 %), ran 5/5 | 54.3 (54 %), ran 3/5 |
+| M4_no_typed | 97.0 (100 %) | 92.3 (91 %) |
+| M4_team_v2 | 97.1 (100 %) | 97.0 (100 %) |
+| S1_single_v2 | 96.9 (100 %) | 96.6 (100 %) |
+
+- The same seed gives the same result only on the same machine. P3 differs by 20 points, so 75.4 must not be reported as a fixed number.
+- M4 and S1 are reproduced. S1 needs about 189,000 tokens per seed, M4 53,000 to 56,000.
+- `M3_eda_v3/jan_1` has the highest score (99.5, 39,800 tokens), but only one run.
+
+**Single parts of M4 switched off** (`jan_1` unless noted; full team: 97.0, 55,700 tokens)
+
+| Switched off | Score | Tokens per seed |
+|---|---|---|
+| critic | 97.4 | 40,900 |
+| follow-up analyses | 97.3 | 36,800 |
+| state after a crash | 97.2 | 44,300 |
+| checks in code | 97.0 | 53,900 |
+| typed loading | 92.3 (`vanessa_1`: 97.0) | 59,200 |
+| new seed per call | 91.8 | 54,600 |
+
+- No single part explains the gain over P3. Only one part was off at a time, so the others may make up for it.
+- The effects of typed loading and reseed (about 5 points, one run) are as large as the spread between the two machines: not shown.
+- The score cannot see what critic and follow-ups add (the extra analyses); this has to be rated by reading the reports.
+- Never switched off, so not measured: the column meanings from the handout, the fixed core jobs, "for every year in the data".
+
+**Where coordination fails in M3 and M4**
+
+- M3, first trial: the critic called a correct sentence wrong and the revision followed it.
+- M3_eda and M3_eda_v2: the critic refused 10 of 10 summaries, partly with nonsense, and could not change an analysis.
+- M4, third trial: the critic refused 4 of 5 analyses; one revision then invented values for the classes M and X.
+- M4_team_v2: the critic refused 6 of 22 analyses (`jan_1`) and 4 of 20 (`vanessa_1`), and none of the 10 summaries.
+  Without the critic the score is the same.
+
+## Open points (2026-12-29)
 
 - The LLM judge (`src/judge.py`) has not run and is not validated against our own ratings (the handout requires it).
 - Limitation: the score does not check what a plot shows, only that the file is readable and has a title and axes (P3 s105 shows 6 of 61 months without any effect on the score).
+- Step 6 is not written: best configuration with reasons, one complete trace step by step, where the system still fails.
+- The score is close to its ceiling for M3 and M4 (97-99) and does not see the extra analyses: rate the reports (`tools/side_by_side.py --blind`).
 - The score weights (35/15/15/10/25) are not justified anywhere beyond the general reasoning of 2026-11-25: to be discussed in the group.
 
 ## Prompts kept
