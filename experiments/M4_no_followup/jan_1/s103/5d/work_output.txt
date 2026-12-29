@@ -1,0 +1,56 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Compute the distribution of flare strength classes (M/X vs. weaker) and show how the median 4-10 keV count rate varies across these classes to reveal the intensity trend within each class over time. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_strength_class (122 entries):
+  largest: 27 (1376255), smallest: 1 (0)
+
+Plot the average GOES class by heliographic longitude bin to identify if strong flares are more likely to occur at specific solar longitudes, such as near disk center or in active regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_goest_class_by_lon_bin_count (37 entries):
+  largest: 27 (75), smallest: 36 (0)
+flare_goest_class_by_lon_bin_median (37 entries):
+  largest: 0 (2), smallest: 36 (0)
+
+Show how the estimated GOES flux varies with Solar Orbiter's distance from the Sun, to assess whether observational perspective affects the measured flare strength.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_goestix_flux_distance: 0.4384 (moderate relationship)
+median_flux_by_distance_quartile (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+

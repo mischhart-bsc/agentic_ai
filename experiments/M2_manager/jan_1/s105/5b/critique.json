@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "problems": [
+    "The share of strong flares is not increasing; the result states 'strong_share_increasing: False' but the report incorrectly claims 'showing a growing trend in energetic solar activity'.",
+    "The flares_per_year for 2026 (1134) is significantly lower than 2024 (12330) and 2025 (7662), suggesting a data inconsistency or error in aggregation, which contradicts the overall trend.",
+    "The value for 'pct_strong_per_year' in 2021 is incorrectly formatted as np.float64; the final JSON must contain plain Python types like float, not numpy types.",
+    "The busiest month is reported as '2024-09' with 1724 flares, but this count is inconsistent with the total number of months (61) and the yearly breakdown, which fails a basic sanity check for monthly distribution.",
+    "The report states that the share of strong flares increased, but the actual data shows a decline from 2025 to 2026 and a drop in 2025 overall, contradicting the conclusion.",
+    "The total number of flares across years (694 + 4787 + 6469 + 12330 + 7662 + 1134) is 33,076, which matches the dataset size, so data integrity is preserved, but the yearly trend is inconsistent with the report's interpretation."
+  ]
+}

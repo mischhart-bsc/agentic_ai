@@ -1,0 +1,1 @@
+left out: Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.

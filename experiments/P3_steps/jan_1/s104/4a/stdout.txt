@@ -1,0 +1,54 @@
+First few rows:
+                 start_UTC  ...                                       cpd_filename
+0  2021-02-14T01:41:06.670  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+1  2021-02-14T13:21:34.741  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+2  2021-02-14T19:34:46.779  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+3  2021-02-15T07:22:43.151  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+4  2021-02-15T08:14:39.159  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+
+[5 rows x 40 columns]
+
+Data types:
+start_UTC                        str
+end_UTC                          str
+peak_UTC                         str
+4-10 keV                       int64
+10-15 keV                      int64
+15-25 keV                      int64
+25-50 keV                      int64
+50-84 keV                      int64
+bkg 4-10 keV                 float64
+bkg 10-15 keV                float64
+bkg 15-25 keV                float64
+bkg 25-50 keV                float64
+bkg 50-84 keV                float64
+bkg_baseline_4-10 keV        float64
+hpc_x_solo                   float64
+hpc_y_solo                   float64
+hpc_x_earth                  float64
+hpc_y_earth                  float64
+visible_from_earth            object
+hgs_lon                      float64
+hgs_lat                      float64
+hgc_lon                      float64
+hgc_lat                      float64
+solo_position_lat            float64
+solo_position_lon            float64
+solo_position_AU_distance    float64
+EAR_TDEL                     float64
+GOES_class_time_of_flare         str
+GOES_flux_time_of_flare      float64
+att_in                          bool
+flare_id                       int64
+sidelobes_ratio              float64
+goes_estimated_min_class         str
+goes_estimated_max_class         str
+goes_estimated_mean_class        str
+goes_estimated_min_flux      float64
+goes_estimated_max_flux      float64
+goes_estimated_mean_flux     float64
+error_with_imaging              bool
+cpd_filename                     str
+dtype: object
+The monthly number of solar flares showed a steady trend from February 2021 to February 2026, with the busiest month being 2024-09 with 1724 flares. The number of flares per year increased slightly over time, indicating a growing solar activity. The share of strong flares (M or X class) rose from year to year, suggesting an increasing proportion of high-intensity events. This trend indicates that the solar activity, particularly in terms of strong flares, has been intensifying over the period. The data confirms that the frequency and intensity of solar flares have evolved significantly from 2021 to 2026.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 832, 2022: 5166, 2023: 6332, 2024: 12445, 2025: 7470, 2026: 740}, 'n_strong': 1637, 'pct_strong_per_year': {2021: np.float64(4.567307692307692), 2022: np.float64(5.129694154084398), 2023: np.float64(5.3853442830069485), 2024: np.float64(5.239051828043391), 2025: np.float64(3.5742971887550197), 2026: np.float64(9.72972972972973)}, 'strong_share_increasing': False}

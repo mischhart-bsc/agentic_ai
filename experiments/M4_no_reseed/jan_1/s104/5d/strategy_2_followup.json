@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "hpc_x_solo",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine whether the 4-10 keV X-ray intensity varies systematically with solar flare position (hpc_x_solo) at different Solar Orbiter distances from the Sun, to assess if location-dependent emission patterns emerge across orbital distances.",
+    "question": "Do flares at different positions on the Sun (in arcseconds from disk center) show different levels of 4-10 keV X-ray emission, and does this relationship depend on Solar Orbiter's distance from the Sun?",
+    "title": "X-ray Emission vs. Flare Position by Orbital Distance",
+    "refused": "",
+    "job": {
+      "title": "X-ray Emission vs. Flare Position by Orbital Distance",
+      "question": "Do flares at different positions on the Sun (in arcseconds from disk center) show different levels of 4-10 keV X-ray emission, and does this relationship depend on Solar Orbiter's distance from the Sun?",
+      "kind": "relationship",
+      "goal": "Examine whether the 4-10 keV X-ray intensity varies systematically with solar flare position (hpc_x_solo) at different Solar Orbiter distances from the Sun, to assess if location-dependent emission patterns emerge across orbital distances.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "4-10 keV",
+        "hpc_x_solo",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "hgs_lat"
+    ],
+    "goal": "Compare the heliographic location (longitude and latitude) of strong flares (M/X-class) versus weaker flares (B/C-class) to determine if there is a preferred region on the Sun where strong flares occur, and whether this regional bias is consistent over time.",
+    "question": "Are strong solar flares more likely to occur in specific heliographic regions (longitudes and latitudes) on the Sun, and does this spatial pattern differ from weaker flares?",
+    "title": "Spatial Distribution of Flare Strength by Heliographic Location",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flare Strength by Heliographic Location",
+      "question": "Are strong solar flares more likely to occur in specific heliographic regions (longitudes and latitudes) on the Sun, and does this spatial pattern differ from weaker flares?",
+      "kind": "comparison",
+      "goal": "Compare the heliographic location (longitude and latitude) of strong flares (M/X-class) versus weaker flares (B/C-class) to determine if there is a preferred region on the Sun where strong flares occur, and whether this regional bias is consistent over time. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

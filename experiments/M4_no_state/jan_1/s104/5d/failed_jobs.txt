@@ -1,0 +1,2 @@
+unverified: Compare the median 4-10 keV count rates of strong flares at different flare positions (hpc_x_solo) across Solar Orbiter's distance from the Sun, to assess if geometric position and distance introduce measurement bias. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

@@ -1,0 +1,65 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Show how the distribution of flare classes (strong vs. weak) relates to the 4-10 keV count rate, revealing whether strong flares consistently exhibit higher X-ray intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_by_group (2 entries):
+  strong: 1637
+  weak: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_keV_by_group (2 entries):
+  strong: 253951
+  weak: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Examine how the distance of Solar Orbiter from the Sun affects the observed flare position accuracy, especially in the x-direction, to assess measurement reliability at different orbital distances.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_distance_x_position: -0.03222 (no relationship)
+median_hpc_x_solo_by_distance_quartile (4 entries):
+  (0.292, 0.447]: 301.1
+  (0.447, 0.693]: 147.9
+  (0.693, 0.872]: -272.1
+  (0.872, 1.015]: -66.43
+  largest: (0.292, 0.447] (301.1), smallest: (0.693, 0.872] (-272.1)
+
+Compute the average 4-10 keV intensity of strong flares (M or X class) grouped by Solar Orbiter's distance from the Sun, to reveal whether flare strength varies with the spacecraft's orbital position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_keV_and_count_by_flare_type, median_4_10_keV (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+median_4_10_keV_and_count_by_flare_type, count (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Examine whether the 4-10 keV X-ray intensity varies systematically with solar flare position (hpc_x_solo) at different Solar Orbiter distances from the Sun, to assess if location-dependent emission patterns emerge across orbital distances.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hpc_x_4kev: -0.01735 (no relationship)
+median_4kev_by_position_quartile (4 entries):
+  (-4772.822, -988.889]: 3455
+  (-988.889, -53.46]: 3199
+  (-53.46, 976.04]: 3199
+  (976.04, 4810.852]: 3199
+  largest: (-4772.822, -988.889] (3455), smallest: (-988.889, -53.46] (3199)
+  the largest is 1.08 times the smallest: a small difference
+
+Compare the heliographic location (longitude and latitude) of strong flares (M/X-class) versus weaker flares (B/C-class) to determine if there is a preferred region on the Sun where strong flares occur, and whether this regional bias is consistent over time. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_heliographic_location, median_hgs_lon (2 entries):
+  strong: 31.6
+  weaker: 12.77
+  the largest is 2.47 times the smallest: a large difference
+median_heliographic_location, median_hgs_lat (2 entries):
+  strong: -8.967
+  weaker: -8.469
+

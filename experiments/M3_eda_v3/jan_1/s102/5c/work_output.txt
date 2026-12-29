@@ -1,0 +1,33 @@
+Extract the list of unique months from the start_UTC column to determine the range of months from February 2021 to February 2026.
+
+
+Classify each flare as strong (if goes_estimated_mean_class starts with 'M' or 'X') and count the total number of flares per month and per year.
+
+
+Compute the share of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year and calculate the yearly percentage.
+
+
+Determine whether the share of strong flares increases from year to year across 2022 to 2025 by comparing consecutive yearly percentages.
+
+
+Create a plot showing the number of flares per month from February 2021 to February 2026, grouped by month.
+
+
+Create a plot showing the share of strong flares (M/X-class) per year from 2021 to 2026.
+
+
+Compute the results listed below.
+
+
+Show the distribution of the 4-10 keV flux, which is a key energy band for solar flares, using a logarithmic scale to handle its wide range. Columns: 4-10 keV.
+Number of bins: 50
+Log scale bin count: 50
+Logarithmic frequency at low end: 1.0
+
+Show how two columns of type int or float relate to each other and print their rank correlation. Use two different quantities, exactly as they are in the data; do not turn text columns into numbers.
+Spearman rank correlation between 4-10 keV and 10-15 keV: 0.906
+Spearman rank correlation between 15-25 keV and 25-50 keV: 0.428
+
+Compare the 4-10 keV flux of flares categorized by their GOES mean class (e.g., B, C, M, X), to see if flare strength is reflected in energy output. Columns: goes_estimated_mean_class, 4-10 keV.
+
+

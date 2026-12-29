@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares consistently produce higher counts across class levels.",
+    "question": "Do stronger flares (as defined by GOES class) consistently show higher 4-10 keV count rates compared to weaker ones?",
+    "title": "Count Rate by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Count Rate by Flare Strength",
+      "question": "Do stronger flares (as defined by GOES class) consistently show higher 4-10 keV count rates compared to weaker ones?",
+      "kind": "comparison",
+      "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares consistently produce higher counts across class levels. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Plot the average GOES-equivalent flux of flares against Solar Orbiter's distance from the Sun to see if observations are systematically affected by the spacecraft's position.",
+    "question": "Does the estimated flux of solar flares decrease as Solar Orbiter moves farther from the Sun?",
+    "title": "Flux vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flux vs. Solar Orbiter Distance",
+      "question": "Does the estimated flux of solar flares decrease as Solar Orbiter moves farther from the Sun?",
+      "kind": "relationship",
+      "goal": "Plot the average GOES-equivalent flux of flares against Solar Orbiter's distance from the Sun to see if observations are systematically affected by the spacecraft's position.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "hpc_x_solo"
+    ],
+    "goal": "Compare the distribution of flare positions (in arcseconds) on the Earth-facing side versus the far side, to identify if flares on the far side are systematically located elsewhere.",
+    "question": "Are flares observed on the far side of the Sun clustered in specific regions compared to those visible from Earth?",
+    "title": "Position Distribution by Visibility",
+    "refused": "",
+    "job": {
+      "title": "Position Distribution by Visibility",
+      "question": "Are flares observed on the far side of the Sun clustered in specific regions compared to those visible from Earth?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare positions (in arcseconds) on the Earth-facing side versus the far side, to identify if flares on the far side are systematically located elsewhere.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "visible_from_earth",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,133 @@
+                               cpd_filename
+0  2021-02-14T01:41:06.670  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+1  2021-02-14T13:21:34.741  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+2  2021-02-14T19:34:46.779  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+3  2021-02-15T07:22:43.151  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+4  2021-02-15T08:14:39.159  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+
+[5 rows x 40 columns]
+
+Data types of each column:
+start_UTC                        str
+end_UTC                          str
+peak_UTC                         str
+4-10 keV                       int64
+10-15 keV                      int64
+15-25 keV                      int64
+25-50 keV                      int64
+50-84 keV                      int64
+bkg 4-10 keV                 float64
+bkg 10-15 keV                float64
+bkg 15-25 keV                float64
+bkg 25-50 keV                float64
+bkg 50-84 keV                float64
+bkg_baseline_4-10 keV        float64
+hpc_x_solo                   float64
+hpc_y_solo                   float64
+hpc_x_earth                  float64
+hpc_y_earth                  float64
+visible_from_earth            object
+hgs_lon                      float64
+hgs_lat                      float64
+hgc_lon                      float64
+hgc_lat                      float64
+solo_position_lat            float64
+solo_position_lon            float64
+solo_position_AU_distance    float64
+EAR_TDEL                     float64
+GOES_class_time_of_flare         str
+GOES_flux_time_of_flare      float64
+att_in                          bool
+flare_id                       int64
+sidelobes_ratio              float64
+goes_estimated_min_class         str
+goes_estimated_max_class         str
+goes_estimated_mean_class        str
+goes_estimated_min_flux      float64
+goes_estimated_max_flux      float64
+goes_estimated_mean_flux     float64
+error_with_imaging              bool
+cpd_filename                     str
+dtype: object
+Monthly flare counts:
+   month_year  flare_count
+0     2021-02            6
+1     2021-03           18
+2     2021-04            9
+3     2021-05           49
+4     2021-06           25
+..        ...          ...
+56    2025-10          713
+57    2025-11          587
+58    2025-12          534
+59    2026-01          394
+60    2026-02          740
+
+[61 rows x 2 columns]
+Strong flare counts by month-year:
+   month_year  strong_flare_count
+0     2021-05                   6
+1     2021-07                   3
+2     2021-08                   3
+3     2021-09                   2
+4     2021-10                   8
+5     2021-12                   7
+6     2022-01                   9
+7     2022-03                  17
+8     2022-04                  30
+9     2022-05                  37
+10    2022-06                   1
+11    2022-07                   4
+12    2022-08                  44
+13    2022-09                  65
+14    2022-10                   1
+15    2022-11                   6
+16    2022-12                  33
+17    2023-01                  27
+18    2023-02                  47
+19    2023-03                  14
+20    2023-04                   4
+21    2023-05                  43
+22    2023-06                  14
+23    2023-07                 112
+24    2023-08                  25
+25    2023-09                  19
+26    2023-10                   5
+27    2023-11                  14
+28    2023-12                  25
+29    2024-01                  19
+30    2024-02                  44
+31    2024-03                  37
+32    2024-04                  24
+33    2024-05                  84
+34    2024-06                  58
+35    2024-07                  71
+36    2024-08                  79
+37    2024-09                  59
+38    2024-10                  37
+39    2024-11                  51
+40    2024-12                  73
+41    2025-01                  37
+42    2025-02                  43
+43    2025-03                   7
+44    2025-04                  25
+45    2025-05                  11
+46    2025-06                  12
+47    2025-07                  22
+48    2025-08                  46
+49    2025-09                  13
+50    2025-10                  26
+51    2025-11                  26
+52    2025-12                  28
+53    2026-01                   8
+54    2026-02                  72
+Error processing the data: 'Period' object has no attribute 'start_year'
+Monthly flare evolution plot saved successfully.
+Error processing the data: 'Period' object has no attribute 'start_year'
+Error processing the data: 'Period' object has no attribute 'start_year'
+Error processing the data: 'Period' object has no attribute 'start_year'
+Error processing the data: 'Period' object has no attribute 'start_year'
+Error processing the data: 'Period' object has no attribute 'start_year'
+Error processing the data: 'Period' object has no attribute 'start_year'
+Monthly flare evolution plot saved successfully.
+Error plotting yearly percentage of strong flares: name 'years' is not defined

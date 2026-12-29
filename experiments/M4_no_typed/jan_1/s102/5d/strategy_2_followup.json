@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray count for each GOES class group to assess whether the energy response is consistent across strength levels, and check if the distribution of counts varies systematically by class.",
+    "question": "Is there a consistent relationship between the estimated GOES class and the 4-10 keV X-ray count, and does the energy response scale linearly with flare strength?",
+    "title": "Energy Response by Flare Strength Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compare the median flare position (hpc_x_solo) across strong and non-strong flares, and examine how this position changes with Solar Orbiter's distance from the Sun, to determine if flare location patterns differ by strength or distance.",
+    "question": "Do strong flares occur at systematically different positions on the solar disk compared to weak flares, and does Solar Orbiter's distance affect where strong flares are observed?",
+    "title": "Positional Bias of Strong vs. Weak Flares by Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Positional Bias of Strong vs. Weak Flares by Orbiter Distance",
+      "question": "Do strong flares occur at systematically different positions on the solar disk compared to weak flares, and does Solar Orbiter's distance affect where strong flares are observed?",
+      "kind": "comparison",
+      "goal": "Compare the median flare position (hpc_x_solo) across strong and non-strong flares, and examine how this position changes with Solar Orbiter's distance from the Sun, to determine if flare location patterns differ by strength or distance. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median GOES class of strong flares by heliographic longitude, stratified by Solar Orbiter's distance from the Sun, to test whether flare strength varies systematically with solar disk location and orbital distance.",
+    "question": "Do strong flares occur more frequently at specific heliographic longitudes, and does this pattern depend on Solar Orbiter's distance from the Sun?",
+    "title": "Strong Flare Distribution by Heliographic Longitude and Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Distribution by Heliographic Longitude and Orbiter Distance",
+      "question": "Do strong flares occur more frequently at specific heliographic longitudes, and does this pattern depend on Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the median GOES class of strong flares by heliographic longitude, stratified by Solar Orbiter's distance from the Sun, to test whether flare strength varies systematically with solar disk location and orbital distance. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

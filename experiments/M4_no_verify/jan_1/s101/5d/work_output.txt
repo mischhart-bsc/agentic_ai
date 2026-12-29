@@ -1,0 +1,80 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Compute the distribution of flare strength (GOES class) and its relationship to the 4-10 keV X-ray counts to reveal how flare intensity correlates with energy band responses. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_counts_by_flux_quartiles (4 entries):
+  0: 1471
+  1: 1983
+  2: 4351
+  3: 29695
+  largest: 3 (29695), smallest: 0 (1471)
+  the largest is 20.2 times the smallest: a large difference
+rank_correlation: 0.8366 (strong relationship)
+
+Plot the distribution of flare positions on the Sun's disk as seen from Solar Orbiter to identify if flares occur more frequently in certain regions of the solar disk.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+x_position_summary (8 entries):
+  count: 30600
+  mean: 2.881
+  std: 1334
+  min: -4773
+  25%: -988.9
+  50%: -53.46
+  75%: 976
+  max: 4811
+
+Analyze how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares to determine if observational distance introduces bias in strength estimation. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_distance_flux: 0.4384 (moderate relationship)
+
+Examine how the estimated strength of flares (by GOES class) varies by heliographic longitude, and whether certain longitudes are more likely to produce strong flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_by_hgs_lon, False (30600 entries):
+  largest: -179.9 (1), smallest: -179.8 (0)
+flare_count_by_hgs_lon, True (30600 entries):
+  largest: -179.8 (1), smallest: -179.9 (0)
+median_4_10_kev_by_hgs_lon, False (30600 entries):
+  largest: 136.4 (507903), smallest: -179.8 (0)
+median_4_10_kev_by_hgs_lon, True (30600 entries):
+  largest: 4.742 (27216076), smallest: -179.9 (0)
+
+Check whether flares with higher estimated X-ray flux are more likely to occur when the protective attenuator was inserted, and how this varies with Solar Orbiter's distance from the Sun.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_flux_by_attenuator_status_and_distance_bin, count (10 entries):
+  False (Bin 1): 7436
+  False (Bin 2): 4827
+  False (Bin 3): 5699
+  False (Bin 4): 6854
+  False (Bin 5): 7997
+  True (Bin 1): 71
+  True (Bin 2): 126
+  True (Bin 3): 10
+  True (Bin 4): 35
+  True (Bin 5): 21
+  largest: False (Bin 5) (7997), smallest: True (Bin 3) (10)
+median_flux_by_attenuator_status_and_distance_bin, median_flux (10 entries):
+  False (Bin 1): 6.082e-07
+  False (Bin 2): 8e-07
+  False (Bin 3): 1e-06
+  False (Bin 4): 1.189e-06
+  False (Bin 5): 1.463e-06
+  True (Bin 1): 6.091e-07
+  True (Bin 2): 9.286e-07
+  True (Bin 3): 0.0001
+  True (Bin 4): 0.0001368
+  True (Bin 5): 0.0002349
+  largest: True (Bin 5) (0.0002349), smallest: False (Bin 1) (6.082e-07)
+

@@ -1,0 +1,52 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "4-10 keV"
+        ],
+        "goal": "Show the distribution of the 4-10 keV flux, which is a key indicator of flare intensity, using a logarithmic scale to reflect its wide range.",
+        "kind": "distribution",
+        "title": "Distribution of 4-10 keV Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "4-10 keV"
+        ],
+        "goal": "Examine the relationship between the STIX-estimated GOES class and the 4-10 keV flux, and report the rank correlation between them to assess consistency in flare intensity classification.",
+        "kind": "relationship",
+        "title": "Relationship between GOES Class and 4-10 keV Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "4-10 keV"
+        ],
+        "goal": "Compare the median 4-10 keV flux across different GOES classes to identify how flare intensity varies by classification level.",
+        "kind": "comparison",
+        "title": "Median 4-10 keV Flux by GOES Class"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Distribution of 4-10 keV Flux",
+      "goal": "Show the distribution of the 4-10 keV flux, which is a key indicator of flare intensity, using a logarithmic scale to reflect its wide range. Columns: 4-10 keV.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship",
+      "goal": "Show how two columns of type int or float relate to each other and print their rank correlation. Use two different quantities, exactly as they are in the data; do not turn text columns into numbers.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Median 4-10 keV Flux by GOES Class",
+      "goal": "Compare the median 4-10 keV flux across different GOES classes to identify how flare intensity varies by classification level. Columns: goes_estimated_mean_class, 4-10 keV.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

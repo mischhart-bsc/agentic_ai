@@ -1,0 +1,6 @@
+left out: Plot the average GOES class by heliographic longitude bin to identify if strong flares are more likely to occur at specific solar longitudes, such as near disk center or in active regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+left out: Examine whether flares observed from the far side of the Sun (visible_from_earth = False) are systematically weaker or less frequent, and how their location (hpc_x_solo, hpc_y_solo) differs from Earth-facing flares to understand observational bias.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+left out: Compute the median 4-10 keV intensity for each GOES class (M/X) grouped by Solar Orbiter's distance from the Sun, to see whether flare strength varies systematically with spacecraft distance. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

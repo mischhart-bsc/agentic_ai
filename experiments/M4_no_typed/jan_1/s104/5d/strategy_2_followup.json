@@ -1,0 +1,70 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Examine whether strong flares (M/X class) show a consistent increase in 4-10 keV emission intensity compared to weaker flares, and whether this relationship is uniform across all flare types.",
+    "question": "Is there a difference in the 4-10 keV emission intensity between strong and non-strong flares, and does this difference grow with flare strength?",
+    "title": "Emission Intensity by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Investigate whether flares observed from greater distances (closer to the Sun) have systematically lower estimated flux, and whether this effect is stronger for strong flares due to signal attenuation.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the measured strength of flares, and is this effect more pronounced for strong flares?",
+    "title": "Flux Attenuation by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon"
+    ],
+    "goal": "Compute the distribution of heliographic longitude (hgs_lon) for each GOES class, to see if strong flares tend to occur in specific solar longitudes, such as near active regions or the solar equator.",
+    "question": "Do strong flares occur more frequently in specific heliographic longitudes, such as near the solar poles or equator, and does this vary by GOES class?",
+    "title": "Heliographic Longitude by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Longitude by Flare Strength",
+      "question": "Do strong flares occur more frequently in specific heliographic longitudes, such as near the solar poles or equator, and does this vary by GOES class?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of heliographic longitude (hgs_lon) for each GOES class, to see if strong flares tend to occur in specific solar longitudes, such as near active regions or the solar equator. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Examine how the 4-10 keV emission intensity varies with flare position on the solar disk as seen from Solar Orbiter, to assess whether flare strength is spatially concentrated in certain regions.",
+    "question": "Is there a spatial pattern in flare intensity—does higher 4-10 keV emission occur in specific disk regions, such as near the limb or center?",
+    "title": "Emission Intensity by Position on Solar Disk",
+    "refused": "",
+    "job": {
+      "title": "Emission Intensity by Position on Solar Disk",
+      "question": "Is there a spatial pattern in flare intensity—does higher 4-10 keV emission occur in specific disk regions, such as near the limb or center?",
+      "kind": "relationship",
+      "goal": "Examine how the 4-10 keV emission intensity varies with flare position on the solar disk as seen from Solar Orbiter, to assess whether flare strength is spatially concentrated in certain regions.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "4-10 keV",
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

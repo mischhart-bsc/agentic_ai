@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Energy Profile of Strong Flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Effect of Solar Orbiter Distance on Position Accuracy",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Strong Flares by Intensity",
+    "answers_question": false,
+    "fix": "The job asks for the distribution of flare positions grouped by GOES class, with numbers showing how many flares and the median position in each group, but the output only reports medians for strong flares (M or X) and does not include counts or medians for all flares (the 'other' group) or the full distribution across classes as required.",
+    "method_fits": true,
+    "names_clear": false
+  },
+  {
+    "title": "Latitude Bias by Flare Strength and Visibility",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Latitudinal Intensity Bias in Strong Flares",
+    "answers_question": false,
+    "fix": "The job asks for the median GOES flux grouped by heliographic latitude for strong and weaker flares, with the number of flares in each group and the median flux as a Series with group names as index, but the current code does not compute the count of flares per latitude bin nor does it present the median flux as a Series with group names (e.g., 'latitude_bin') in a clear, indexed Series as required.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

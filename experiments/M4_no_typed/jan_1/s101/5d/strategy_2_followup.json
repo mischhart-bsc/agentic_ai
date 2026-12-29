@@ -1,0 +1,72 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the distribution of flare strength (by GOES class) across different distances of Solar Orbiter from the Sun, to assess whether the observed class of flares differs systematically with spacecraft distance.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the observed strength (GOES class) of solar flares, and are certain flare types more common at specific distances?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat"
+    ],
+    "goal": "Compare the median heliographic latitude of strong flares versus non-strong flares, and examine whether strong flares cluster at specific latitudes, to determine if latitude is a factor in flare strength or occurrence.",
+    "question": "Are strong flares more commonly observed at specific heliographic latitudes than at others, and does latitude influence the strength of flares?",
+    "title": "Latitude Distribution of Strong vs. Non-Strong Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median 4-10 keV and 10-15 keV counts for each GOES class (e.g. B, C, M, X), to see whether higher energy bands show a stronger response to specific flare classes, and whether the energy response varies across classes.",
+    "question": "Do higher energy X-ray bands (10-15 keV and 15-25 keV) show a stronger response to strong flares (M/X class) than to weaker ones (B/C), and is this response consistent across all flare classes or does it vary by class type?",
+    "title": "Energy Band Response by GOES Class",
+    "refused": "",
+    "job": {
+      "title": "Energy Band Response by GOES Class",
+      "question": "Do higher energy X-ray bands (10-15 keV and 15-25 keV) show a stronger response to strong flares (M/X class) than to weaker ones (B/C), and is this response consistent across all flare classes or does it vary by class type?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV and 10-15 keV counts for each GOES class (e.g. B, C, M, X), to see whether higher energy bands show a stronger response to specific flare classes, and whether the energy response varies across classes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median flare strength (as measured by GOES class) for flares observed from Earth-facing vs. far-side positions, grouped by Solar Orbiter's distance from the Sun, to determine if distance or viewing angle distorts the observed flare strength distribution.",
+    "question": "Does the visibility of flares from Earth (i.e., being on the Earth-facing side) change with Solar Orbiter's distance from the Sun, and does this affect the observed distribution of strong flares?",
+    "title": "Observed Flare Strength by Visibility and Distance",
+    "refused": "",
+    "job": {
+      "title": "Observed Flare Strength by Visibility and Distance",
+      "question": "Does the visibility of flares from Earth (i.e., being on the Earth-facing side) change with Solar Orbiter's distance from the Sun, and does this affect the observed distribution of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the median flare strength (as measured by GOES class) for flares observed from Earth-facing vs. far-side positions, grouped by Solar Orbiter's distance from the Sun, to determine if distance or viewing angle distorts the observed flare strength distribution. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

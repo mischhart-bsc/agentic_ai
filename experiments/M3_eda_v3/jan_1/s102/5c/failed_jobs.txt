@@ -1,0 +1,1 @@
+unverified: Compare the 4-10 keV flux of flares categorized by their GOES mean class (e.g., B, C, M, X), to see if flare strength is reflected in energy output. Columns: goes_estimated_mean_class, 4-10 keV.

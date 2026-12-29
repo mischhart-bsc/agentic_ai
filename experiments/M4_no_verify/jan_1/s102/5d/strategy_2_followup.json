@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of 4-10 keV counts across all flares, and compare it between strong (M/X class) and non-strong (A/B/C class) flares to see if the count rate differs systematically by strength category.",
+    "question": "Is there a systematic difference in 4-10 keV X-ray count rate between strong (M/X) and weaker (A/B/C) flares?",
+    "title": "Strength vs. X-ray Count Rate",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the median flare positions (hpc_x_solo and hpc_y_solo) in the far-side (visible_from_earth = False) and near-side (visible_from_earth = True) of the Sun, to assess whether location bias affects position accuracy or detection.",
+    "question": "Do flares on the far side of the Sun (not visible from Earth) have systematically different positions than those on the near side, and does visibility affect the reliability of position measurements?",
+    "title": "Position Accuracy by Visibility Side",
+    "refused": "",
+    "job": {
+      "title": "Position Accuracy by Visibility Side",
+      "question": "Do flares on the far side of the Sun (not visible from Earth) have systematically different positions than those on the near side, and does visibility affect the reliability of position measurements?",
+      "kind": "comparison",
+      "goal": "Compare the median flare positions (hpc_x_solo and hpc_y_solo) in the far-side (visible_from_earth = False) and near-side (visible_from_earth = True) of the Sun, to assess whether location bias affects position accuracy or detection.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_earth",
+      "visible_from_earth"
+    ],
+    "goal": "Compute the distribution of flare positions on the Earth-facing side (visible_from_earth=True) and the far side (visible_from_earth=False) for each GOES class, to see if strong flares are more likely to occur on the Earth-facing side.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun, which can be observed from Earth, compared to far-side flares?",
+    "title": "Strong Flares and Visibility Side",
+    "refused": "",
+    "job": {
+      "title": "Strong Flares and Visibility Side",
+      "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun, which can be observed from Earth, compared to far-side flares?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare positions on the Earth-facing side (visible_from_earth=True) and the far side (visible_from_earth=False) for each GOES class, to see if strong flares are more likely to occur on the Earth-facing side. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hpc_x_earth",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,14 @@
+You are the reporter in a team that analyses a dataset. You write no code. You write the report for a reader who does not see the code.
+
+Research question:
+{QUESTION}
+
+Results of the team (computed from the data):
+{RESULTS}
+
+Printed output of the analysis:
+{OUTPUT}
+
+Write the report: 5 to 10 full sentences of plain text, no headings, no lists, no tables. Answer the research question: how the numbers developed over time, the busiest month, the counts per year, how many strong flares there were, how their share changed, and what limits the comparison.
+Use only numbers that appear above and copy them exactly. Do not calculate new numbers.
+{ERROR}

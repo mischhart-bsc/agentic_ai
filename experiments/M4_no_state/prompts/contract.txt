@@ -1,0 +1,8 @@
+- "n_months": int, number of months
+- "busiest_month": str "YYYY-MM"
+- "busiest_month_count": int, number of flares in the busiest month
+- "flares_per_year": dict {year: count}, one entry for every year in the data
+- "n_strong": int, number of strong flares
+- "pct_strong_per_year": dict {year: percent}, share of strong flares among all flares of the year, one entry for every year in the data
+- "strong_share_increasing": bool, True only if the yearly percentage of strong flares rises from each year to the next across the full calendar years 2022-2025
+- "flares_per_month": dict {"YYYY-MM": count}, one entry for every month in the data

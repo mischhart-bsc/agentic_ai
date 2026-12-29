@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the distribution of 4-10 keV counts for strong flares (M/X class) and compare it to weak flares, to assess whether strong flares consistently show a higher energy signature.",
+    "question": "Do strong flares consistently exhibit higher 4-10 keV X-ray counts than weak flares, supporting a consistent energy signature across flare classes?",
+    "title": "Energy Signature of Strong vs. Weak Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hpc_x_solo",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine whether strong flares occur more frequently at specific heliographic longitudes or positions when Solar Orbiter is at different distances from the Sun, to investigate if observations are biased by viewing angle or instrument sensitivity.",
+    "question": "Does the location of strong flares (as seen from Solar Orbiter) vary systematically with Solar Orbiter's distance from the Sun, or is there a bias in detection due to viewing geometry?",
+    "title": "Flare Location and Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Location and Solar Orbiter Distance",
+      "question": "Does the location of strong flares (as seen from Solar Orbiter) vary systematically with Solar Orbiter's distance from the Sun, or is there a bias in detection due to viewing geometry?",
+      "kind": "relationship",
+      "goal": "Examine whether strong flares occur more frequently at specific heliographic longitudes or positions when Solar Orbiter is at different distances from the Sun, to investigate if observations are biased by viewing angle or instrument sensitivity.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hpc_x_solo",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lon",
+      "hgs_lat"
+    ],
+    "goal": "Compute the median GOES-estimated flux for strong flares grouped by heliographic longitude, and plot the distribution of median flux across longitude bins to check whether strong flares cluster at specific longitudes, such as near active regions or solar poles, which could indicate a regional influence on flare strength.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does their intensity vary systematically with longitude, suggesting a geographic bias in solar activity or observational constraints?",
+    "title": "Strong Flare Intensity by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Intensity by Heliographic Longitude",
+      "question": "Are strong flares more likely to occur at specific heliographic longitudes, and does their intensity vary systematically with longitude, suggesting a geographic bias in solar activity or observational constraints?",
+      "kind": "relationship",
+      "goal": "Compute the median GOES-estimated flux for strong flares grouped by heliographic longitude, and plot the distribution of median flux across longitude bins to check whether strong flares cluster at specific longitudes, such as near active regions or solar poles, which could indicate a regional influence on flare strength.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hgs_lon",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

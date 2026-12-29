@@ -1,0 +1,73 @@
+import pandas as pd
+
+# Load the CSV file into a DataFrame
+file_path = '/data/stix_flarelist.csv'
+data = pd.read_csv(file_path)
+
+# Display the first few rows to understand the data structure
+print(data.head())
+
+# Display basic information about the DataFrame
+display_info = data.info()
+print(display_info)
+
+import pandas as pd
+
+# Load the CSV file into a DataFrame
+file_path = '/data/stix_flarelist.csv'
+data = pd.read_csv(file_path)
+
+# Parse the UTC timestamps into datetime objects
+# Convert start_UTC, peak_UTC, and end_UTC to datetime
+data['start_UTC'] = pd.to_datetime(data['start_UTC'])
+data['peak_UTC'] = pd.to_datetime(data['peak_UTC'])
+data['end_UTC'] = pd.to_datetime(data['end_UTC'])
+
+# Extract month and year from the peak time (as it's the most representative of the flare event)
+data['month_year'] = data['peak_UTC'].dt.to_period('M')
+
+# Display the first few rows to verify parsing
+print(data[['start_UTC', 'peak_UTC', 'end_UTC', 'month_year']].head())
+
+import pandas as pd
+
+# Load the CSV file into a DataFrame
+file_path = '/data/stix_flarelist.csv'
+data = pd.read_csv(file_path)
+
+# Parse the UTC timestamps into datetime objects
+# Convert start_UTC, peak_UTC, and end_UTC to datetime
+data['start_UTC'] = pd.to_datetime(data['start_UTC'])
+data['peak_UTC'] = pd.to_datetime(data['peak_UTC'])
+data['end_UTC'] = pd.to_datetime(data['end_UTC'])
+
+# Extract month and year from the peak time (as it's the most representative of the flare event)
+data['month_year'] = data['peak_UTC'].dt.to_period('M')
+
+# Identify strong flares: GOES class starts with 'M' or 'X'
+strong_flares = data[data['goes_estimated_mean_class'].str.startswith(['M', 'X'])]
+
+# Group by year to compute the percentage of strong flares per year
+yearly_strong_share = data.groupby(data['peak_UTC'].dt.year)['goes_estimated_mean_class'].apply(lambda x: (x.str.startswith(['M', 'X'])).mean()).round(3)
+
+# Convert to dictionary with years as keys
+pct_strong_per_year = yearly_strong_share.to_dict()
+
+# Ensure years are in range 2022-2025
+pct_strong_per_year = {year: pct_strong_per_year.get(year, 0) for year in range(2022, 2026)}
+
+# Check if the yearly percentage of strong flares is increasing from 2022 to 2025
+strong_share_increasing = all(
+    pct_strong_per_year[year] < pct_strong_per_year.get(next_year, 0) 
+    for year, next_year in zip(range(2022, 2025), range(2023, 2026))
+)
+
+# Total number of strong flares
+n_strong = strong_flares.shape[0]
+
+# Print the results for review
+print(f'Percentage of strong flares per year (2022-2025): {pct_strong_per_year}')
+print(f'Strong share increasing: {strong_share_increasing}')
+
+# Return the computed values
+pct_strong_per_year, strong_share_increasing, n_strong

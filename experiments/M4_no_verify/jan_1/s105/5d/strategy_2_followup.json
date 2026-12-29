@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lon"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for strong flares (M/X-class) grouped by heliographic longitude, and compare it across longitudes to see if strong flares cluster in specific regions of the Sun.",
+    "question": "Are strong flares (M/X-class) more frequently observed at specific heliographic longitudes on the Sun, and does flare intensity vary systematically with longitude?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+      "question": "Are strong flares (M/X-class) more frequently observed at specific heliographic longitudes on the Sun, and does flare intensity vary systematically with longitude?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV intensity for strong flares (M/X-class) grouped by heliographic longitude, and compare it across longitudes to see if strong flares cluster in specific regions of the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "visible_from_earth",
+      "4-10 keV"
+    ],
+    "goal": "Compare the median 4-10 keV intensity of flares observed from Earth's viewpoint versus those not visible, across different distances of Solar Orbiter from the Sun, to assess how orbital position affects measurement quality and detectability.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the measured intensity of flares that are visible from Earth?",
+    "title": "Impact of Solar Orbiter Distance on Observable Flare Intensity",
+    "refused": "",
+    "job": {
+      "title": "Impact of Solar Orbiter Distance on Observable Flare Intensity",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the measured intensity of flares that are visible from Earth?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV intensity of flares observed from Earth's viewpoint versus those not visible, across different distances of Solar Orbiter from the Sun, to assess how orbital position affects measurement quality and detectability.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "visible_from_earth",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Strength vs. X-ray Count Distribution",
+    "answers_question": false,
+    "fix": "The job asks for the median of the 4-10 keV counts in each group, but the output only shows the count of flares and not the median value, so the required median values are missing.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flare Locations",
+    "answers_question": false,
+    "fix": "The job asks for a histogram of the count, min, quartiles, median, and max of the flare position columns, but the code produces a 2D histogram image and only reports summary statistics in a table without explicitly listing the required numbers in the format specified; it does not provide the requested histogram statistics (like quartiles, median) in a clear, tabular form as required by the job.",
+    "method_fits": true,
+    "names_clear": false
+  },
+  {
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Latitudinal Distribution of Strong Flares",
+    "answers_question": false,
+    "fix": "The job asks for the number of flares in each group and the median 4-10 keV count per group, but the output only provides the range of heliographic latitudes and the range of X-ray counts without explicitly showing how many flares are in each group or the median value per group as requested.",
+    "method_fits": true,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

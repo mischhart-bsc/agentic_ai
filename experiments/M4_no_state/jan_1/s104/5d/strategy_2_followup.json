@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lon"
+    ],
+    "goal": "Compute the median 4-10 keV count rate for strong flares (M/X class) stratified by heliographic longitude (hgs_lon), to investigate whether flare intensity varies systematically with solar longitude.",
+    "question": "Do strong solar flares show a pattern in heliographic longitude, with more intense flares occurring at specific longitudes?",
+    "title": "Flare intensity by solar longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare intensity by solar longitude",
+      "question": "Do strong solar flares show a pattern in heliographic longitude, with more intense flares occurring at specific longitudes?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count rate for strong flares (M/X class) stratified by heliographic longitude (hgs_lon), to investigate whether flare intensity varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compare the median 4-10 keV count rates of strong flares at different flare positions (hpc_x_solo) across Solar Orbiter's distance from the Sun, to assess if geometric position and distance introduce measurement bias.",
+    "question": "Does the measured intensity of strong flares vary depending on the flare's position on the Sun and Solar Orbiter's distance from the Sun?",
+    "title": "Flare intensity by position and distance",
+    "refused": "",
+    "job": {
+      "title": "Flare intensity by position and distance",
+      "question": "Does the measured intensity of strong flares vary depending on the flare's position on the Sun and Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV count rates of strong flares at different flare positions (hpc_x_solo) across Solar Orbiter's distance from the Sun, to assess if geometric position and distance introduce measurement bias. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hpc_x_solo",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

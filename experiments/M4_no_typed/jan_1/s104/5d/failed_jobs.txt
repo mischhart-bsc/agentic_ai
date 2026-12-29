@@ -1,0 +1,2 @@
+unverified: Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+unverified: Count all flares and the strong flares per calendar year, for every year in the data.

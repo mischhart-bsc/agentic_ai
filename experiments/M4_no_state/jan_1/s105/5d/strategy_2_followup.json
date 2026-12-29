@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lat"
+    ],
+    "goal": "Compute the median 4-10 keV X-ray count for strong flares (M/X class) grouped by heliographic latitude, to assess whether stronger flares are more common near the solar poles or equator.",
+    "question": "Are strong solar flares more likely to occur at specific heliographic latitudes, such as near the solar equator or poles, based on observed flare strength and location?",
+    "title": "Latitudinal Distribution of Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Latitudinal Distribution of Strong Flares",
+      "question": "Are strong solar flares more likely to occur at specific heliographic latitudes, such as near the solar equator or poles, based on observed flare strength and location?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV X-ray count for strong flares (M/X class) grouped by heliographic latitude, to assess whether stronger flares are more common near the solar poles or equator. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance",
+      "att_in"
+    ],
+    "goal": "Compare the median GOES-equivalent flux of strong flares between events with and without the protective attenuator inserted, and examine how this varies with Solar Orbiter's distance from the Sun.",
+    "question": "Does the presence of the protective attenuator during a flare affect the measured GOES-equivalent flux, and does this effect differ depending on Solar Orbiter's distance from the Sun?",
+    "title": "Impact of Attenuator and Distance on Observed Flare Flux",
+    "refused": "",
+    "job": {
+      "title": "Impact of Attenuator and Distance on Observed Flare Flux",
+      "question": "Does the presence of the protective attenuator during a flare affect the measured GOES-equivalent flux, and does this effect differ depending on Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compare the median GOES-equivalent flux of strong flares between events with and without the protective attenuator inserted, and examine how this varies with Solar Orbiter's distance from the Sun.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance",
+        "att_in"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

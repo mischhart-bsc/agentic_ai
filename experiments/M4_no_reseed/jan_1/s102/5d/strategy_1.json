@@ -1,0 +1,92 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare classes (M/X vs. weaker) relates to the 4-10 keV X-ray count intensity, to reveal whether stronger flares show a consistent increase in energy across the 4-10 keV band over time.",
+    "question": "Do stronger flares (M/X class) correlate with higher 4-10 keV energy counts, and does this relationship remain stable across years?",
+    "title": "Energy Profile of Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Energy Profile of Strong Flares",
+      "question": "Do stronger flares (M/X class) correlate with higher 4-10 keV energy counts, and does this relationship remain stable across years?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare classes (M/X vs. weaker) relates to the 4-10 keV X-ray count intensity, to reveal whether stronger flares show a consistent increase in energy across the 4-10 keV band over time. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo"
+    ],
+    "goal": "Plot the average flare position (in arcseconds) at different distances of Solar Orbiter from the Sun, to explore whether the spacecraft's position affects the accuracy or detectability of flare location measurements.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the precision or reliability of flare position measurements?",
+    "title": "Effect of Solar Orbiter Distance on Position Accuracy",
+    "refused": "",
+    "job": {
+      "title": "Effect of Solar Orbiter Distance on Position Accuracy",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the precision or reliability of flare position measurements?",
+      "kind": "relationship",
+      "goal": "Plot the average flare position (in arcseconds) at different distances of Solar Orbiter from the Sun, to explore whether the spacecraft's position affects the accuracy or detectability of flare location measurements.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the distribution of flare classes between flares visible from Earth and those on the far side, to determine if Earth-facing flares are more likely to be strong or detectable.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun than on the far side?",
+    "title": "Visibility Bias in Strong Flare Occurrence",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the average 4-10 keV count rate for each GOES class (e.g., B, C, M, X) to explore how flare size in the 4-10 keV band correlates with the estimated GOES class.",
+    "question": "How does the average 4-10 keV count rate vary across different GOES class estimates (e.g., B, C, M, X) for strong flares?",
+    "title": "Average Energy Output by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Compute the distribution of flare positions (in arcseconds from disk center) for strong flares, grouped by their GOES class, to reveal whether higher-class flares tend to occur in specific solar latitudes or longitudes.",
+    "question": "Do strong flares (M or X-class) show a preferred location on the Sun's surface, and does this location vary with flare intensity?",
+    "title": "Spatial Distribution of Strong Flares by Intensity",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Intensity",
+      "question": "Do strong flares (M or X-class) show a preferred location on the Sun's surface, and does this location vary with flare intensity?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare positions (in arcseconds from disk center) for strong flares, grouped by their GOES class, to reveal whether higher-class flares tend to occur in specific solar latitudes or longitudes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

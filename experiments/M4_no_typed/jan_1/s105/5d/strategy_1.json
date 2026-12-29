@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Plot the distribution of flare classes (B, C, M, X) against the 4-10 keV count rate to show how the energy output scales with flare strength.",
+    "question": "How does the 4-10 keV energy emission vary across different GOES classes, and is there a clear pattern in energy output as flares grow stronger?",
+    "title": "Energy Output by Flare Class",
+    "refused": "",
+    "job": {
+      "title": "Energy Output by Flare Class",
+      "question": "How does the 4-10 keV energy emission vary across different GOES classes, and is there a clear pattern in energy output as flares grow stronger?",
+      "kind": "comparison",
+      "goal": "Plot the distribution of flare classes (B, C, M, X) against the 4-10 keV count rate to show how the energy output scales with flare strength. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Map the flare locations on the solar disk as seen from Solar Orbiter, using the position coordinates to identify regional hotspots or clustering of flares.",
+    "question": "Are there specific regions on the Sun's disk where flares are more frequently observed, and does this vary over time?",
+    "title": "Spatial Distribution of Flares",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flares",
+      "question": "Are there specific regions on the Sun's disk where flares are more frequently observed, and does this vary over time?",
+      "kind": "distribution",
+      "goal": "Map the flare locations on the solar disk as seen from Solar Orbiter, using the position coordinates to identify regional hotspots or clustering of flares.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the share of strong flares (M/X class) across different distances of Solar Orbiter from the Sun to assess whether distance affects flare detection or intensity.",
+    "question": "Does the distance of the Solar Orbiter from the Sun influence the proportion of strong flares (M/X class) observed?",
+    "title": "Strong Flare Frequency vs. Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Frequency vs. Orbiter Distance",
+      "question": "Does the distance of the Solar Orbiter from the Sun influence the proportion of strong flares (M/X class) observed?",
+      "kind": "comparison",
+      "goal": "Compare the share of strong flares (M/X class) across different distances of Solar Orbiter from the Sun to assess whether distance affects flare detection or intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

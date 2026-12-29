@@ -1,0 +1,12 @@
+@@DATA@@flares_per_month_lineplot.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+/code/code.py:202: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  box_plot = plt.boxplot([
+@@DATA@@flare_strength_vs_4_10_keV.png|[]
+/code/code.py:255: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  x_position_by_group = valid_rows[x_position_col].groupby(distance_quartiles).median()
+@@DATA@@flare_position_accuracy_vs_distance.png|[]
+@@DATA@@median_4_10_keV_and_count_by_flare_type.png|[[253951.0, 2943.0, 1637.0, 31439.0]]
+/code/code.py:388: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  median_by_group = df[y_column].groupby(groups).median()
+@@DATA@@hpc_x_solo_vs_4kev_intensity.png|[]
+@@DATA@@heliographic_location_medians.png|[]

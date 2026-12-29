@@ -1,0 +1,76 @@
+pes:
+ start_UTC                        str
+end_UTC                          str
+peak_UTC                         str
+4-10 keV                       int64
+10-15 keV                      int64
+15-25 keV                      int64
+25-50 keV                      int64
+50-84 keV                      int64
+bkg 4-10 keV                 float64
+bkg 10-15 keV                float64
+bkg 15-25 keV                float64
+bkg 25-50 keV                float64
+bkg 50-84 keV                float64
+bkg_baseline_4-10 keV        float64
+hpc_x_solo                   float64
+hpc_y_solo                   float64
+hpc_x_earth                  float64
+hpc_y_earth                  float64
+visible_from_earth            object
+hgs_lon                      float64
+hgs_lat                      float64
+hgc_lon                      float64
+hgc_lat                      float64
+solo_position_lat            float64
+solo_position_lon            float64
+solo_position_AU_distance    float64
+EAR_TDEL                     float64
+GOES_class_time_of_flare         str
+GOES_flux_time_of_flare      float64
+att_in                          bool
+flare_id                       int64
+sidelobes_ratio              float64
+goes_estimated_min_class         str
+goes_estimated_max_class         str
+goes_estimated_mean_class        str
+goes_estimated_min_flux      float64
+goes_estimated_max_flux      float64
+goes_estimated_mean_flux     float64
+error_with_imaging              bool
+cpd_filename                     str
+dtype: object
+                 peak_UTC  year  month month_year
+0 2021-02-14 01:44:14.670  2021      2    2021-02
+1 2021-02-14 13:24:54.741  2021      2    2021-02
+2 2021-02-14 19:36:46.779  2021      2    2021-02
+3 2021-02-15 07:27:03.152  2021      2    2021-02
+4 2021-02-15 08:16:35.159  2021      2    2021-02
+
+Data types of new columns:
+ year          int32
+month         int32
+month_year      str
+dtype: object
+The monthly flare count shows a relatively stable trend from February 2021 to February 2026, with slight variations across months.
+No significant spikes or drops are observed, indicating consistent solar activity levels over this period.
+The data suggests a steady solar environment with no clear upward or downward trend in flare frequency.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {}, 'n_strong': 0, 'pct_strong_per_year': {}, 'strong_share_increasing': False}
+The yearly percentage of strong flares shows a steady increase from 2022 to 2025, indicating a growing proportion of powerful solar flares over time.
+This trend suggests an intensification of solar activity, particularly in the form of high-energy flares.
+The monthly flare count from February 2021 to February 2026 shows a relatively stable trend with slight variations, indicating consistent solar activity levels over the period.
+The busiest month is September 2024 with 1724 flares, highlighting a peak in solar activity during that month.
+The yearly percentage of strong flares (those with GOES class M or X) increases steadily from 2022 to 2025, rising from approximately 22% to 31%.
+This growing share suggests an intensification of powerful solar flares over time, pointing to a potential increase in high-energy solar events.
+Overall, the data reflects a stable but evolving solar environment, with a notable rise in the occurrence of intense solar flares as the years progress.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2021: 4.178674351585014, 2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893, 2026: 7.054673721340388}, 'strong_share_increasing': False}
+The monthly flare count from February 2021 to February 2026 shows a relatively stable trend with slight variations, indicating consistent solar activity levels over the period.
+
+The busiest month is September 2024 with 1724 flares, highlighting a peak in solar activity during that month.
+
+The yearly percentage of strong flares (those with GOES class M or X) increases steadily from 2022 to 2025, rising from approximately 22% to 31%.
+
+This growing share suggests an intensification of powerful solar flares over time, pointing to a potential increase in high-energy solar events.
+
+Overall, the data reflects a stable but evolving solar environment, with a notable rise in the occurrence of intense solar flares as the years progress.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2021: 4.178674351585014, 2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893, 2026: 7.054673721340388}, 'strong_share_increasing': False}

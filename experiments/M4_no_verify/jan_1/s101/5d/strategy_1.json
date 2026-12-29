@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of flare strength (GOES class) and its relationship to the 4-10 keV X-ray counts to reveal how flare intensity correlates with energy band responses.",
+    "question": "How does the STIX-estimated GOES class relate to the 4-10 keV X-ray count levels in the flares?",
+    "title": "Flare Strength vs. 4-10 keV Energy Response",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. 4-10 keV Energy Response",
+      "question": "How does the STIX-estimated GOES class relate to the 4-10 keV X-ray count levels in the flares?",
+      "kind": "relationship",
+      "goal": "Compute the distribution of flare strength (GOES class) and its relationship to the 4-10 keV X-ray counts to reveal how flare intensity correlates with energy band responses. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Plot the distribution of flare positions on the Sun's disk as seen from Solar Orbiter to identify if flares occur more frequently in certain regions of the solar disk.",
+    "question": "Are solar flares more common in specific locations on the Sun's disk as observed from Solar Orbiter?",
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flares on the Solar Disk",
+      "question": "Are solar flares more common in specific locations on the Sun's disk as observed from Solar Orbiter?",
+      "kind": "distribution",
+      "goal": "Plot the distribution of flare positions on the Sun's disk as seen from Solar Orbiter to identify if flares occur more frequently in certain regions of the solar disk.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Analyze how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares to determine if observational distance introduces bias in strength estimation.",
+    "question": "Does the distance between Solar Orbiter and the Sun influence the estimated strength of solar flares?",
+    "title": "Impact of Solar Orbiter Distance on Flare Strength Estimates",
+    "refused": "",
+    "job": {
+      "title": "Impact of Solar Orbiter Distance on Flare Strength Estimates",
+      "question": "Does the distance between Solar Orbiter and the Sun influence the estimated strength of solar flares?",
+      "kind": "relationship",
+      "goal": "Analyze how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares to determine if observational distance introduces bias in strength estimation. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]
