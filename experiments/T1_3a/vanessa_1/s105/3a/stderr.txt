@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/code/code.py", line 29, in <module>
+    yearly_strong.columns = ['year', 'n_strong', 'pct_strong']
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/generic.py", line 6208, in __setattr__
+    return object.__setattr__(self, name, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/properties.pyx", line 69, in pandas._libs.properties.AxisProperty.__set__
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/generic.py", line 754, in _set_axis
+    self._mgr.set_axis(axis, labels)
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/internals/managers.py", line 273, in set_axis
+    self._validate_set_axis(axis, new_labels)
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/internals/managers.py", line 288, in _validate_set_axis
+    raise ValueError(
+ValueError: Length mismatch: Expected axis has 2 elements, new values have 3 elements

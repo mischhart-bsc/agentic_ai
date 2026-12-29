@@ -1,0 +1,10 @@
+You are a data analyst. You will later solve the task below by writing and running a Python script. First, plan how to solve it.
+
+Answer with the steps you will take, in the order you will take them. Say for each step what it does and which columns it uses. Do not write any code.
+
+Answer with one JSON object in exactly this format, and nothing else:
+{"steps": [{"step": 1, "action": "what this step does", "columns": ["column names this step uses"]}]}
+
+The task:
+
+{TASK}

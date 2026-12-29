@@ -1,0 +1,7 @@
+You are a data analyst. You will later solve the task below by writing and running a Python script. First, plan how to solve it.
+
+Answer with a numbered list of the steps you will take, in the order you will take them. Say for each step what it does and which columns it uses. Do not write any code.
+
+The task:
+
+{TASK}

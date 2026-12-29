@@ -1,0 +1,5 @@
+The monthly number of solar flares increased from February 2021 to February 2026, with the busiest month being 2024-09 with 1724 flares.
+The number of flares per year is: {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}
+The share of strong flares (M/X class) per year is: {np.int32(2021): 4.178674351585014, np.int32(2022): 5.159807812826405, np.int32(2023): 5.394960581233575, np.int32(2024): 5.158150851581508, np.int32(2025): 3.86322109109893, np.int32(2026): 7.054673721340388}
+The share of strong flares increases from year to year from 2022 to 2025: False
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': np.int64(1637), 'pct_strong_per_year': {np.int32(2021): 4.178674351585014, np.int32(2022): 5.159807812826405, np.int32(2023): 5.394960581233575, np.int32(2024): 5.158150851581508, np.int32(2025): 3.86322109109893, np.int32(2026): 7.054673721340388}, 'strong_share_increasing': False}

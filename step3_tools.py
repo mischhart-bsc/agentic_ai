@@ -128,14 +128,21 @@ def rejected_tool_call(error):
     return (m.group(1), str(error).split(": ", 1)[-1][:300]) if m else None
 
 
-def run_tools(case, prompt, level, tools, shims=False, max_iter=6, max_checks=1, repeat_hint=False):
+def run_tools(case, prompt, level, tools, shims=False, max_iter=6, max_checks=1, repeat_hint=False, prepare=None):
     """One seed: the tool loop -> evaluate the last executed script. Returns the result of this level.
     repeat_hint (T6): a note in the tool answer when run_python fails with the same error as the run before."""
     ver = case.version(level)
     box = ToolBox(ver, tools, shims=shims, max_checks=max_checks, repeat_hint=repeat_hint)
-    messages = [{"role": "user", "content": prompt}]
     turns = 1 if level == "3a" else max_iter
     ended_by, llm_error = "max_iter", None
+    if prepare is not None:        # Step 4: one or more calls before the loop (the plan) that extend the prompt
+        try:
+            prompt = prepare(ver, prompt)
+        except Exception as e:      # noqa: BLE001
+            ver.log("error", stage="plan", error_type=type(e).__name__, error=str(e))
+            turns, ended_by, llm_error = 0, "llm_error", type(e).__name__
+    messages = [{"role": "user", "content": prompt}]
+    turn = 0
     for turn in range(1, turns + 1):
         try:
             text, calls = chat_tools(ver, messages, tools, label=f"turn{turn}", seed=case.seed)
@@ -145,7 +152,7 @@ def run_tools(case, prompt, level, tools, shims=False, max_iter=6, max_checks=1,
                 name, detail = rejected
                 box.reject(name, "bad_json", f"rejected by Ollama: {detail}", turn)
                 ended_by = "invalid_tool_call"
-                if level == "3b":   # the error goes back like any tool error; there is no call id to answer
+                if level != "3a":   # the error goes back like any tool error; there is no call id to answer
                     messages = messages + [{"role": "user",
                                             "content": REJECTED_FEEDBACK.format(name=name, detail=detail)}]
                     ended_by = "max_iter"

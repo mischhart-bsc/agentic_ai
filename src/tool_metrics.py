@@ -114,7 +114,7 @@ def _turn(e):
 
 def tool_metrics(entries, version):
     mine = _mine(entries, version)
-    llm = [e for e in mine if e["kind"] == "llm"]
+    llm = [e for e in mine if e["kind"] == "llm" and e.get("label") != "plan"]   # turns of the loop, without the Step-4 plan
     tools = [e for e in mine if e["kind"] == "tool"]
     end = [e for e in mine if e["kind"] == "tool_loop_end"]
     by_tool = {}

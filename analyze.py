@@ -44,6 +44,8 @@ import argparse
 import csv
 import html
 import json
+import os
+import platform
 from collections import Counter, defaultdict
 from pathlib import Path
 from datetime import datetime
@@ -339,6 +341,25 @@ same seed; infrastructure failures are excluded. Click a cell to open its code.<
 
 # ---------------------------------------------------------------- PERFORMANCE_LOG.md
 LOG_FILE = config.ROOT / "PERFORMANCE_LOG.md"
+
+
+def print_my_runs(person, manifests, rows):
+    """Terminal table of one person's runs (every step, oldest first): ran, depth, facts, tokens, llm, errors."""
+    ids = sorted((i for i, m in manifests.items() if m.get("person") == person and m.get("status") != "legacy"),
+                 key=lambda i: manifests[i].get("started") or "")
+    print(f"\n=== runs of {person}   (errors: why the final code of a seed did not run)")
+    print(f"  {'run':<30}{'ran':>5}{'depth':>8}{'facts':>7}{'tokens':>9}{'llm':>7}  errors")
+    for i in ids:
+        s = experiment_summary(i, manifests[i], rows)
+        if not s["n"]:
+            continue
+        depth = f"{mean(s['depth']):.1f}/{len(FUNNEL)}" if s["depth"] else "-"
+        facts = f"{mean(s['facts']):.0f}%" if s["facts"] else "-"
+        errors = ", ".join(f"{k} {v}" for k, v in s["errors"].most_common()) or "-"
+        if s["infra"]:
+            errors += f"  (+{s['infra']} infra failures excluded)"
+        ran_of = f"{s['ran']}/{s['n'] - s['infra']}"
+        print(f"  {i:<30}{ran_of:>5}{depth:>8}{facts:>7}{mean(s['tokens']):>9,.0f}{mean(s['seconds']):>6.0f}s  {errors}")
 
 
 def _ms(values, fmt):
@@ -838,3 +859,6 @@ if __name__ == "__main__":
         levels, seeds, table = comparison(b, manifests, rows)
         print_comparison(b, levels, seeds, table)
         print(f"  -> {write_html(b, manifests, levels, seeds, table)}")
+    person = os.environ.get("AGAI_PERSON") or config.RUNNERS.get(platform.node())
+    if person:
+        print_my_runs(person.lower(), manifests, rows)

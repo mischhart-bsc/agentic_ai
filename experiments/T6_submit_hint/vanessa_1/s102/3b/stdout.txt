@@ -1,0 +1,5 @@
+From February 2021 to February 2026, the monthly number of solar flares showed a trend with 2024-09 being the busiest month with 1724 flares.
+Over the period, the total number of flares per year varied, with a peak in the year that saw the most flares.
+A total of 1637 flares were classified as strong (M or X class), representing {2021: np.float64(4.178674351585014), 2022: np.float64(5.159807812826405), 2023: np.float64(5.394960581233575), 2024: np.float64(5.158150851581508), 2025: np.float64(3.86322109109893), 2026: np.float64(7.054673721340388)} percentage of all flares annually.
+In the years 2022 to 2025, the share of strong flares did not increase.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2024-09', 'busiest_month_count': np.int64(1724), 'flares_per_year': {2021: 694, 2022: 4787, 2023: 6469, 2024: 12330, 2025: 7662, 2026: 1134}, 'n_strong': 1637, 'pct_strong_per_year': {2021: np.float64(4.178674351585014), 2022: np.float64(5.159807812826405), 2023: np.float64(5.394960581233575), 2024: np.float64(5.158150851581508), 2025: np.float64(3.86322109109893), 2026: np.float64(7.054673721340388)}, 'strong_share_increasing': False}

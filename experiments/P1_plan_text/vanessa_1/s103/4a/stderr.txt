@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 59, in <module>
+  File "<frozen runpy>", line 290, in run_path
+  File "<frozen runpy>", line 259, in _get_code_from_file
+  File "/code/code.py", line 82
+    TS_JSON: {{\n    "n_months": {len(monthly_flares)},\n    "busiest_month": "{busiest_month}",\n    "busiest_month_count": {busiest_month_count},\n    "flares_per_year": {flares_per_year},\n    "n_strong": {strong_flares_by_year['n_strong'].sum()},\n    "pct_strong_per_year": {pct_strong_per_year},\n    "strong_share_increasing": {strong_share_increasing}\n}}\n"
+                                                                                                                                                                                                                                                                                                                                                                              ^
+SyntaxError: invalid syntax
