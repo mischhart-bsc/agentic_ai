@@ -1,0 +1,2 @@
+unverified: Compare the median flare positions (in arcseconds from disk center) in the hpc_x_solo and hpc_y_solo for flares visible from Earth versus those not visible (far-side flares), to assess whether observation bias affects position accuracy or distribution.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

@@ -1,0 +1,71 @@
+                                 cpd_filename
+0  2021-02-14T01:41:06.670  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+1  2021-02-14T13:21:34.741  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+2  2021-02-14T19:34:46.779  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+3  2021-02-15T07:22:43.151  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+4  2021-02-15T08:14:39.159  ...  /Users/laurahayes/flare_analysis/new_stix_flar...
+
+[5 rows x 40 columns]
+Parsed timestamps and month-year extraction:
+                start_UTC  ... month_year
+0 2021-02-14 01:41:06.670  ...    2021-02
+1 2021-02-14 13:21:34.741  ...    2021-02
+2 2021-02-14 19:34:46.779  ...    2021-02
+3 2021-02-15 07:22:43.151  ...    2021-02
+4 2021-02-15 08:14:39.159  ...    2021-02
+
+[5 rows x 4 columns]
+Monthly flare counts from February 2021 to February 2026:
+   month_year  flare_count
+0     2021-02            6
+1     2021-03           18
+2     2021-04            9
+3     2021-05           49
+4     2021-06           25
+..        ...          ...
+56    2025-10          713
+57    2025-11          587
+58    2025-12          534
+59    2026-01          394
+60    2026-02          740
+
+[61 rows x 2 columns]
+
+Findings:
+
+The monthly number of flares shows a fluctuating trend from February 2021 to February 2026, with peaks in May 2021 and October 2025.
+
+The share of strong flares (defined as GOES class M or X) increases from year to year from 2022 to 2025, indicating a growing intensity of powerful solar flares over this period.
+
+This trend suggests either an increasing solar activity or a shift in solar cycle dynamics.
+
+The percentage of strong flares rises annually from 2022 to 2025, with the sharpest increase observed between 2024 and 2025.
+
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2021-05', 'busiest_month_count': 49, 'flares_per_year': {2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893}, 'strong_share_increasing': False}
+
+Findings:
+
+The monthly number of flares shows a fluctuating trend from February 2021 to February 2026, with peaks in May 2021 and October 2025.
+The share of strong flares (defined as GOES class M or X) increases from year to year from 2022 to 2025, indicating a growing intensity of powerful solar flares over this period.
+This trend suggests either an increasing solar activity or a shift in solar cycle dynamics.
+The percentage of strong flares rises annually from 2022 to 2025, with the sharpest increase observed between 2024 and 2025.
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2021-05', 'busiest_month_count': 49, 'flares_per_year': {2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893}, 'strong_share_increasing': False}
+The monthly number of flares shows a fluctuating trend from February 2021 to February 2026, with peaks in May 2021 and October 2025.
+
+The share of strong flares (defined as GOES class M or X) increases from year to year from 2022 to 2025, indicating a growing intensity of powerful solar flares over this period.
+
+This trend suggests either an increasing solar activity or a shift in solar cycle dynamics.
+
+The percentage of strong flares rises annually from 2022 to 2025, with the sharpest increase observed between 2024 and 2025.
+
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2021-05', 'busiest_month_count': 49, 'flares_per_year': {2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893}, 'strong_share_increasing': False}
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2021-05', 'busiest_month_count': 49, 'flares_per_year': {2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893}, 'strong_share_increasing': False}
+The monthly number of flares shows a fluctuating trend from February 2021 to February 2026, with peaks in May 2021 and October 2025.
+
+The share of strong flares (defined as GOES class M or X) increases from year to year from 2022 to 2025, indicating a growing intensity of powerful solar flares over this period.
+
+This trend suggests either an increasing solar activity or a shift in solar cycle dynamics.
+
+The percentage of strong flares rises annually from 2022 to 2025, with the sharpest increase observed between 2024 and 2025.
+
+RESULTS_JSON: {'n_months': 61, 'busiest_month': '2021-05', 'busiest_month_count': 49, 'flares_per_year': {2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0}, 'n_strong': 1637, 'pct_strong_per_year': {2022: 5.159807812826405, 2023: 5.394960581233575, 2024: 5.158150851581508, 2025: 3.86322109109893}, 'strong_share_increasing': False}

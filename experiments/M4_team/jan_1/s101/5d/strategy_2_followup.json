@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat"
+    ],
+    "goal": "Compute the distribution of flare classes (M/X vs. other) by heliographic latitude, to see if strong flares are more common at high latitudes where flares are less visible from Earth.",
+    "question": "Are strong flares (M/X-class) more likely to occur at high heliographic latitudes, which are typically less visible from Earth?",
+    "title": "Strong Flares by Heliographic Latitude",
+    "refused": "",
+    "job": {
+      "title": "Strong Flares by Heliographic Latitude",
+      "question": "Are strong flares (M/X-class) more likely to occur at high heliographic latitudes, which are typically less visible from Earth?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare classes (M/X vs. other) by heliographic latitude, to see if strong flares are more common at high latitudes where flares are less visible from Earth. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lat"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Plot the distribution of GOES-equivalent flux for flares at different Solar Orbiter distances from the Sun to check if flux measurements are systematically biased or attenuated at larger distances.",
+    "question": "Does the GOES-estimated flux of flares decrease as Solar Orbiter moves farther from the Sun, suggesting measurement attenuation or reduced sensitivity?",
+    "title": "Flux Variation with Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat",
+      "visible_from_earth"
+    ],
+    "goal": "Compute the distribution of flare classes (M/X vs. other) across heliographic latitudes, and compare it between flares visible from Earth and those not, to assess whether high-latitude flares are more likely to be strong and observable.",
+    "question": "Do strong flares (M/X-class) occur more frequently at high heliographic latitudes, and is this pattern different for flares visible from Earth compared to those on the far side of the Sun?",
+    "title": "Strength of Flares by Latitude and Earth Visibility",
+    "refused": "",
+    "job": {
+      "title": "Strength of Flares by Latitude and Earth Visibility",
+      "question": "Do strong flares (M/X-class) occur more frequently at high heliographic latitudes, and is this pattern different for flares visible from Earth compared to those on the far side of the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare classes (M/X vs. other) across heliographic latitudes, and compare it between flares visible from Earth and those not, to assess whether high-latitude flares are more likely to be strong and observable. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lat",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

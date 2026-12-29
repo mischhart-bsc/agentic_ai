@@ -1,0 +1,42 @@
+`df`: 33076 rows, 40 columns
+column | dtype | missing | content
+start_UTC | text | 0 | 32992 different values, e.g. 2021-02-14T01:41:06.670, 2021-02-14T13:21:34.741, 2021-02-14T19:34:46.779, 2021-02-15T07:22:43.151
+end_UTC | text | 0 | 32999 different values, e.g. 2021-02-14T01:49:14.671, 2021-02-14T13:33:02.742, 2021-02-14T19:43:18.780, 2021-02-15T07:34:43.153
+peak_UTC | text | 0 | 33076 different values, e.g. 2021-02-14T01:44:14.670, 2021-02-14T13:24:54.741, 2021-02-14T19:36:46.779, 2021-02-15T07:27:03.152
+4-10 keV | int | 0 | 1076 to 2.722e+07
+10-15 keV | int | 0 | 49 to 4.751e+05
+15-25 keV | int | 0 | 49 to 8.847e+05
+25-50 keV | int | 0 | 495 to 4.751e+05
+50-84 keV | int | 0 | 199 to 2.048e+05
+bkg 4-10 keV | float | 0 | 107 to 431
+bkg 10-15 keV | float | 0 | 29 to 123
+bkg 15-25 keV | float | 0 | 37 to 231
+bkg 25-50 keV | float | 0 | 607 to 1471
+bkg 50-84 keV | float | 0 | 303 to 2175
+bkg_baseline_4-10 keV | float | 0 | 100.6 to 2.256e+05
+hpc_x_solo | float | 2476 | -4773 to 4811
+hpc_y_solo | float | 2476 | -4624 to 4749
+hpc_x_earth | float | 17491 | -1331 to 1305
+hpc_y_earth | float | 17491 | -1463 to 1444
+visible_from_earth | object | 2476 | 2 different values, e.g. False, True
+hgs_lon | float | 2476 | -179.9 to 180
+hgs_lat | float | 2476 | -87.52 to 89.34
+hgc_lon | float | 2476 | 0.0002455 to 360
+hgc_lat | float | 2476 | -87.52 to 89.34
+solo_position_lat | float | 0 | -16.85 to 16.84
+solo_position_lon | float | 0 | -180 to 180
+solo_position_AU_distance | float | 0 | 0.2926 to 1.015
+EAR_TDEL | float | 0 | 0.1072 to 993.3
+GOES_class_time_of_flare | text | 620 | 303 different values, e.g. A, C1.3, B5.2, B3.0
+GOES_flux_time_of_flare | float | 0 | 0 to 0.0009054
+att_in | bool | 0 | 2 different values, e.g. False, True
+flare_id | int | 0 | 2.102e+09 to 2.602e+09
+sidelobes_ratio | float | 2477 | 0.6612 to 1
+goes_estimated_min_class | text | 0 | 36 different values, e.g. B4, B5, C1, B6
+goes_estimated_max_class | text | 0 | 46 different values, e.g. B8, B6, B7, C1
+goes_estimated_mean_class | text | 0 | 40 different values, e.g. B6, B5, B7, C2
+goes_estimated_min_flux | float | 0 | 2.395e-07 to 0.0006796
+goes_estimated_max_flux | float | 0 | 3.795e-07 to 0.002989
+goes_estimated_mean_flux | float | 0 | 2.971e-07 to 0.001404
+error_with_imaging | bool | 0 | 2 different values, e.g. True, False
+cpd_filename | text | 1345 | 16902 different values, e.g. /Users/laurahayes/flare_a, /Users/laurahayes/flare_a, /Users/laurahayes/flare_a, /Users/laurahayes/flare_a

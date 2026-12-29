@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median GOES-estimated class for strong flares (M/X) at each distance of Solar Orbiter from the Sun, to test whether flare strength varies with spacecraft distance.",
+    "question": "Does the strength of strong flares (M/X-class) depend on Solar Orbiter's distance from the Sun?",
+    "title": "Flare strength by Solar Orbiter distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the ratio of 10-15 keV to 4-10 keV counts across strong and non-strong flares, and examine whether this ratio is higher in flares with higher GOES class, to assess if the energy distribution changes with flare intensity.",
+    "question": "Does the energy distribution between 4-10 keV and 10-15 keV differ in strong flares compared to weaker flares?",
+    "title": "Energy band ratio by flare strength",
+    "refused": "",
+    "job": {
+      "title": "Energy band ratio by flare strength",
+      "question": "Does the energy distribution between 4-10 keV and 10-15 keV differ in strong flares compared to weaker flares?",
+      "kind": "comparison",
+      "goal": "Compare the ratio of 10-15 keV to 4-10 keV counts across strong and non-strong flares, and examine whether this ratio is higher in flares with higher GOES class, to assess if the energy distribution changes with flare intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count for flares in each heliographic latitude bin, grouped by flare strength (M/X vs. other), to test whether high-latitude flares show stronger emission in the 4-10 keV band, which may indicate a physical link between flare latitude and energy output.",
+    "question": "Do high-latitude flares (as defined by heliographic latitude) show stronger 4-10 keV emissions, especially among strong flares (M/X-class), compared to lower-latitude flares?",
+    "title": "4-10 keV Emission by Heliographic Latitude and Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Emission by Heliographic Latitude and Flare Strength",
+      "question": "Do high-latitude flares (as defined by heliographic latitude) show stronger 4-10 keV emissions, especially among strong flares (M/X-class), compared to lower-latitude flares?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count for flares in each heliographic latitude bin, grouped by flare strength (M/X vs. other), to test whether high-latitude flares show stronger emission in the 4-10 keV band, which may indicate a physical link between flare latitude and energy output. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lat",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

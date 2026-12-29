@@ -1,0 +1,81 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compare the median 4-10 keV intensity of strong flares (M/X class) across different heliographic latitudes to see if high-latitude flares are systematically more energetic.",
+    "question": "Do strong flares occur more frequently or with higher intensity at higher heliographic latitudes?",
+    "title": "Latitudinal intensity of strong flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine whether strong flares are more likely to occur when Solar Orbiter is farther from the Sun, given that distance may affect instrument sensitivity or viewing geometry.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the detection or estimated strength of strong flares?",
+    "title": "Impact of Solar Orbiter's distance on strong flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class (e.g., B, C, M, X), and plot it to see if higher classes are systematically associated with higher X-ray intensities, while also checking whether the range of intensities varies by class.",
+    "question": "Is there a systematic increase in 4-10 keV intensity with increasing GOES class (e.g., B to C to M to X), and does this pattern hold across all classes or only for strong flares?",
+    "title": "Median 4-10 keV by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compute the median heliographic longitude (hgs_lon) for strong and non-strong flares separately, and plot the distribution to see whether strong flares cluster in specific longitudes—such as near the solar equator or at high latitudes—potentially revealing a pattern related to solar activity zones.",
+    "question": "Do strong flares occur more frequently at specific heliographic longitudes, such as near the solar disk center or in active regions, and is this pattern consistent with known solar magnetic activity?",
+    "title": "Median Heliographic Longitude by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Median Heliographic Longitude by Flare Strength",
+      "question": "Do strong flares occur more frequently at specific heliographic longitudes, such as near the solar disk center or in active regions, and is this pattern consistent with known solar magnetic activity?",
+      "kind": "comparison",
+      "goal": "Compute the median heliographic longitude (hgs_lon) for strong and non-strong flares separately, and plot the distribution to see whether strong flares cluster in specific longitudes—such as near the solar equator or at high latitudes—potentially revealing a pattern related to solar activity zones. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class",
+      "hpc_x_solo"
+    ],
+    "goal": "Compute the median hpc_x_solo (flare longitude) for strong and non-strong flares, stratified by Solar Orbiter's distance from the Sun, to see whether flare location shifts with spacecraft position and whether strong flares occur more frequently at specific disk locations when Solar Orbiter is at different distances.",
+    "question": "Does the spatial distribution of strong flares change depending on Solar Orbiter's distance from the Sun, and is there a preferred location for strong flares when the spacecraft is at different distances from the Sun?",
+    "title": "Spatial Distribution of Strong Flares by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Solar Orbiter Distance",
+      "question": "Does the spatial distribution of strong flares change depending on Solar Orbiter's distance from the Sun, and is there a preferred location for strong flares when the spacecraft is at different distances from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the median hpc_x_solo (flare longitude) for strong and non-strong flares, stratified by Solar Orbiter's distance from the Sun, to see whether flare location shifts with spacecraft position and whether strong flares occur more frequently at specific disk locations when Solar Orbiter is at different distances. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

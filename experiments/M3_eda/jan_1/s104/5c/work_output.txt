@@ -1,0 +1,67 @@
+Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026
+
+
+Count the number of flares per year and classify each flare as strong (M or X) based on goes_estimated_mean_class
+
+
+Compute the percentage of strong flares (M or X) for each year from 2022 to 2025
+
+
+Create a line plot showing the monthly count of flares from February 2021 to February 2026
+2021-02: 694
+2021-03: 694
+2021-04: 694
+2021-05: 694
+2021-06: 694
+2021-07: 694
+2021-08: 694
+2021-09: 694
+2021-10: 694
+2021-11: 694
+2021-12: 694
+2022-01: 4787
+2022-02: 4787
+2022-03: 4787
+2022-04: 4787
+2022-05: 4787
+2022-06: 4787
+2022-07: 4787
+2022-08: 4787
+2022-09: 4787
+2022-10: 4787
+
+Create a line plot showing the yearly percentage of strong flares from 2022 to 2025
+2022: 5.2%
+2023: 5.4%
+2024: 5.2%
+2025: 3.9%
+
+Compute the results listed below.
+5.2
+5.4
+5.2
+3.9
+False
+
+Show how many flares are missing per column with missing values, to assess data quality and potential gaps in observations. Columns: goes_estimated_mean_class.
+0
+
+Show the distribution of the solar orbiter's position in the heliocentric coordinate system, using a logarithmic scale to reveal the spread of positions across the solar disk. Columns: hpc_x_solo, hpc_y_solo.
+Unique hpc_x_solo values: 30593
+Unique hpc_y_solo values: 30593
+Range of hpc_x_solo: [-4772.821, 4810.852]
+Range of hpc_y_solo: [-4624.381, 4749.251]
+Median hpc_x_solo: -53.460
+Median hpc_y_solo: -205.922
+Mean hpc_x_solo: 2.881
+Mean hpc_y_solo: -76.935
+Std hpc_x_solo: 1334.323
+Std hpc_y_solo: 647.146
+
+Show how the strength of flares (GOES class) relates to their estimated flux, and print the rank correlation to assess the strength of this relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.
+Rank correlation between GOES class and estimated mean flux: nan
+
+Compare the mean flux of flares that are visible from Earth versus those that are not, to understand observational bias. Columns: visible_from_earth, goes_estimated_mean_flux.
+Mean flux of flares visible from Earth: 0.000003
+Mean flux of flares not visible from Earth: 0.000004
+

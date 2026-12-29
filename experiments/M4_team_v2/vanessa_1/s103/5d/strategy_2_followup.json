@@ -1,0 +1,72 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class group to see if strong flares (M/X) consistently show higher intensities than weaker ones, and whether this relationship changes over time by month.",
+    "question": "Does the strength of a flare, as estimated by STIX (GOES class), correlate with its 4-10 keV X-ray intensity, and is this relationship stable across years?",
+    "title": "Strength vs. 4-10 keV Intensity by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo"
+    ],
+    "goal": "Plot the median hpc_x_solo (flare position in arcseconds) across different quartiles of Solar Orbiter's distance from the Sun to see if position accuracy worsens at greater distances, especially for far-side flares.",
+    "question": "Does Solar Orbiter's distance from the Sun affect the accuracy of flare position measurements in the x-direction, particularly for flares on the far side of the Sun?",
+    "title": "Flare Position Accuracy by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Compute the median GOES estimated flux for 'strong' flares (M/X class) grouped by heliographic longitude, and compare the distribution of median flux across longitude sectors to assess whether flare strength varies systematically with solar longitude.",
+    "question": "Does the strength of strong flares (as estimated by STIX) vary systematically with the heliographic longitude of the flare on the Sun's surface, and is this relationship consistent over time or only in specific solar latitudes or regions?",
+    "title": "Flare Strength by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Heliographic Longitude",
+      "question": "Does the strength of strong flares (as estimated by STIX) vary systematically with the heliographic longitude of the flare on the Sun's surface, and is this relationship consistent over time or only in specific solar latitudes or regions?",
+      "kind": "comparison",
+      "goal": "Compute the median GOES estimated flux for 'strong' flares (M/X class) grouped by heliographic longitude, and compare the distribution of median flux across longitude sectors to assess whether flare strength varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "For each solar orbital distance quartile, compute the median 4-10 keV intensity of strong flares (M/X class) and plot how this median intensity changes with distance, to determine whether higher solar distances lead to underestimation or overestimation of flare size in the 4-10 keV band.",
+    "question": "How does the observed 4-10 keV intensity of strong flares change with Solar Orbiter's distance from the Sun, and could this distance affect the reliability of X-ray intensity measurements?",
+    "title": "4-10 keV Intensity of Strong Flares by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Intensity of Strong Flares by Solar Orbiter Distance",
+      "question": "How does the observed 4-10 keV intensity of strong flares change with Solar Orbiter's distance from the Sun, and could this distance affect the reliability of X-ray intensity measurements?",
+      "kind": "comparison",
+      "goal": "For each solar orbital distance quartile, compute the median 4-10 keV intensity of strong flares (M/X class) and plot how this median intensity changes with distance, to determine whether higher solar distances lead to underestimation or overestimation of flare size in the 4-10 keV band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

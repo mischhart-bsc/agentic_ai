@@ -1,0 +1,6 @@
+/code/code.py:315: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  plt.savefig("/outputs/flare_distribution_by_observation_geometry.png")
+/code/code.py:364: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  aggregated = grouped.groupby(['is_strong', 'hgs_lon_bin']).agg({
+/code/code.py:472: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(

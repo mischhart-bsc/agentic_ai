@@ -1,0 +1,79 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine whether strong flares (M/X-class) show a distinct energy distribution between the 4-10 keV and 10-15 keV bands compared to weaker flares, to identify if higher-energy flares are more likely to exhibit a specific energy signature.",
+    "question": "Do strong flares have a significantly different energy distribution between the 4-10 keV and 10-15 keV bands compared to weaker flares?",
+    "title": "Energy Distribution in Strong vs. Weaker Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Investigate whether strong flares occur more frequently at specific heliographic longitudes (e.g., around 90° or 270°), which may indicate a spatial preference in flare activity linked to solar magnetic field structures.",
+    "question": "Are strong flares (M/X-class) more concentrated at certain heliographic longitudes than weaker flares?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine how the estimated flare flux varies with Solar Orbiter's distance from the Sun, to determine if distance introduces a bias in the observed strength of flares.",
+    "question": "Does the GOES-equivalent flux of flares increase as Solar Orbiter moves farther from the Sun, potentially due to observational sensitivity changes?",
+    "title": "Flare Flux vs. Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon"
+    ],
+    "goal": "Check whether strong flares (M/X-class) occur more frequently at specific heliographic longitudes, especially near the poles or equator, to identify spatial patterns in solar activity.",
+    "question": "Are strong flares more likely to occur at specific heliographic longitudes, such as near 90° or 270°, which may indicate a link to magnetic field structures?",
+    "title": "Strong Flares by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "4-10 keV"
+    ],
+    "goal": "Examine whether the GOES-equivalent flux is strongly correlated with the 4-10 keV X-ray count, which serves as a general flare size indicator, to assess consistency in the STIX measurements.",
+    "question": "Does the GOES-equivalent flux of flares scale linearly with the 4-10 keV X-ray count, indicating a reliable relationship between the two measurements across different flare intensities?",
+    "title": "Relationship Between GOES-Equivalent Flux and 4-10 keV X-Ray Count",
+    "refused": "",
+    "job": {
+      "title": "Relationship Between GOES-Equivalent Flux and 4-10 keV X-Ray Count",
+      "question": "Does the GOES-equivalent flux of flares scale linearly with the 4-10 keV X-ray count, indicating a reliable relationship between the two measurements across different flare intensities?",
+      "kind": "relationship",
+      "goal": "Examine whether the GOES-equivalent flux is strongly correlated with the 4-10 keV X-ray count, which serves as a general flare size indicator, to assess consistency in the STIX measurements.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "visible_from_earth"
+    ],
+    "goal": "Determine whether strong flares (M/X-class) are more likely to occur on the Earth-facing side of the Sun, which could indicate a bias in observation or solar activity patterns due to viewing angle.",
+    "question": "Are strong flares (M/X-class) significantly more common when visible from Earth, potentially due to the solar hemisphere being more active or the observation geometry?",
+    "title": "Visibility from Earth and Occurrence of Strong Flares",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  }
+]

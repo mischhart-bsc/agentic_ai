@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the distribution of strong flares (M/X-class) by Solar Orbiter's distance from the Sun, to see if flare occurrence or intensity varies with orbital position.",
+    "question": "Does the frequency or strength of strong flares (M/X-class) depend on Solar Orbiter's distance from the Sun?",
+    "title": "Strong Flare Frequency by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Strong Flare Frequency by Solar Orbiter Distance",
+      "question": "Does the frequency or strength of strong flares (M/X-class) depend on Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of strong flares (M/X-class) by Solar Orbiter's distance from the Sun, to see if flare occurrence or intensity varies with orbital position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Plot the correlation between 4–10 keV and 10–15 keV X-ray counts to assess how the energy spectrum of flares evolves with increasing energy.",
+    "question": "How does the energy distribution of flares change across different X-ray energy bands?",
+    "title": "Energy Band Correlation in Solar Flares",
+    "refused": "",
+    "job": {
+      "title": "Energy Band Correlation in Solar Flares",
+      "question": "How does the energy distribution of flares change across different X-ray energy bands?",
+      "kind": "distribution",
+      "goal": "Plot the correlation between 4–10 keV and 10–15 keV X-ray counts to assess how the energy spectrum of flares evolves with increasing energy.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flare latitudes for flares visible from Earth versus those not visible, to identify if high-latitude flares are more likely to be Earth-facing.",
+    "question": "Are high-latitude flares more likely to be visible from Earth, and does this affect their detection?",
+    "title": "Latitudinal Distribution of Earth-Visible Flares",
+    "refused": "",
+    "job": {
+      "title": "Latitudinal Distribution of Earth-Visible Flares",
+      "question": "Are high-latitude flares more likely to be visible from Earth, and does this affect their detection?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare latitudes for flares visible from Earth versus those not visible, to identify if high-latitude flares are more likely to be Earth-facing.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

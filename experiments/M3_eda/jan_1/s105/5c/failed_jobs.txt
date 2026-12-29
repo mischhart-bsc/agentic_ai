@@ -1,0 +1,3 @@
+unverified: Create a plot showing the total number of flares per month over the period from February 2021 to February 2026
+unverified: Create a plot showing the share of strong flares (M/X) per year from 2022 to 2025
+unverified: Show the distribution of the solar orbiter's position (in hpc coordinates) at the time of flares, using a logarithmic scale to account for the wide range of values. Columns: hpc_x_solo, hpc_y_solo.

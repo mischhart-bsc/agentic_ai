@@ -1,0 +1,48 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lon"
+    ],
+    "goal": "Compute the distribution of flare classes by heliographic longitude to see if strong flares (M/X) cluster in specific solar longitude regions, which could indicate preferential locations for eruptive activity.",
+    "question": "Are strong flares (M/X class) more likely to occur at specific heliographic longitudes, suggesting a pattern in solar activity localization?",
+    "title": "Spatial distribution of strong flares by heliographic longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial distribution of strong flares by heliographic longitude",
+      "question": "Are strong flares (M/X class) more likely to occur at specific heliographic longitudes, suggesting a pattern in solar activity localization?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare classes by heliographic longitude to see if strong flares (M/X) cluster in specific solar longitude regions, which could indicate preferential locations for eruptive activity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine how the 4-10 keV X-ray intensity varies with GOES class and Solar Orbiter's distance from the Sun, to assess whether distance distorts the measured flare strength or reveals a systematic bias in detection.",
+    "question": "Does the strength of flares as measured in the 4-10 keV band depend on Solar Orbiter's distance from the Sun, and does this relationship differ between strong and weaker flares?",
+    "title": "Flare intensity vs. observation distance by GOES class",
+    "refused": "",
+    "job": {
+      "title": "Flare intensity vs. observation distance by GOES class",
+      "question": "Does the strength of flares as measured in the 4-10 keV band depend on Solar Orbiter's distance from the Sun, and does this relationship differ between strong and weaker flares?",
+      "kind": "comparison",
+      "goal": "Examine how the 4-10 keV X-ray intensity varies with GOES class and Solar Orbiter's distance from the Sun, to assess whether distance distorts the measured flare strength or reveals a systematic bias in detection. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

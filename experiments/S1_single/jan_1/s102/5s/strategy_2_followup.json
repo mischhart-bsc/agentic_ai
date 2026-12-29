@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the 4-10 keV X-ray count varies with flare strength (M or X class) to understand whether strong flares are consistently much more intense in lower-energy bands, and whether this relationship holds across all flare types.",
+    "question": "Do strong flares (M or X class) show a significantly higher 4-10 keV count compared to weaker flares, and is this relationship consistent across all observed flares?",
+    "title": "4-10 keV Intensity by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hgs_lon",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Investigate whether flares from specific heliographic longitudes (e.g., near disk center or edge) are more likely to occur at certain Solar Orbiter distances, and whether this correlates with observed flux intensity, to understand observational bias or solar activity patterns.",
+    "question": "Do flares occurring at specific heliographic longitudes show a pattern in relation to Solar Orbiter's distance from the Sun and observed flux strength?",
+    "title": "Flare Location, Distance, and Flux Intensity",
+    "refused": "",
+    "job": {
+      "title": "Flare Location, Distance, and Flux Intensity",
+      "question": "Do flares occurring at specific heliographic longitudes show a pattern in relation to Solar Orbiter's distance from the Sun and observed flux strength?",
+      "kind": "relationship",
+      "goal": "Investigate whether flares from specific heliographic longitudes (e.g., near disk center or edge) are more likely to occur at certain Solar Orbiter distances, and whether this correlates with observed flux intensity, to understand observational bias or solar activity patterns.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hgs_lon",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Determine whether flares occurring at specific heliographic longitudes (e.g., near disk center or edges) show a pattern in observed flux intensity, which may reflect solar activity concentration or observational bias.",
+    "question": "Do flares at different heliographic longitudes (e.g., near disk center vs. edge) have systematically different observed X-ray flux levels, and could this indicate regional solar activity patterns or measurement biases?",
+    "title": "Flare Flux by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare Flux by Heliographic Longitude",
+      "question": "Do flares at different heliographic longitudes (e.g., near disk center vs. edge) have systematically different observed X-ray flux levels, and could this indicate regional solar activity patterns or measurement biases?",
+      "kind": "relationship",
+      "goal": "Determine whether flares occurring at specific heliographic longitudes (e.g., near disk center or edges) show a pattern in observed flux intensity, which may reflect solar activity concentration or observational bias.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

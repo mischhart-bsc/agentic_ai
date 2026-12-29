@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Correlation of X-Ray Energy Bands in Flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Effect of Solar Orbiter Distance on Flare Observations",
+    "answers_question": false,
+    "fix": "The analysis does not consider the solar distance (solo_position_AU_distance) at all, nor does it examine how flare strength or detection varies with Solar Orbiter's distance from the Sun.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "answers_question": false,
+    "fix": "The analysis does not use heliographic longitude (hgs_lon) or examine flare frequency by location on the Sun, nor does it assess spatial patterns in flare occurrence.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "X-Ray Emission Intensity by GOES Class",
+    "answers_question": false,
+    "fix": "The analysis does not examine how 4-10 keV intensity varies across GOES classes (e.g., B, C, M, X) but only compares median values between strong and non-strong flares, missing the systematic trend by GOES class.",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

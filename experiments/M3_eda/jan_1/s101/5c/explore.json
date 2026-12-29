@@ -1,0 +1,67 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show the distribution of the solar orbiter's position in the heliographic coordinate system (X and Y) to understand the spatial coverage of flares observed.",
+        "kind": "distribution",
+        "title": "Distribution of Solar Orbiter Position"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show the relationship between the estimated GOES class and flux of flares to understand how flare intensity is correlated with energy output.",
+        "kind": "relationship",
+        "title": "Flare Class vs. Mean Flux"
+      },
+      {
+        "columns": [
+          "visible_from_earth",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Compare the share of strong flares (M or X class) when observed from Earth versus when not visible, to assess observational bias.",
+        "kind": "comparison",
+        "title": "Strong Flares Visibility from Earth"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Show how many values are missing per column, focusing only on columns with missing values to assess data quality and completeness.",
+        "kind": "data quality",
+        "title": "Missing Values by Column"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Missing Values by Column",
+      "goal": "Show how many values are missing per column, focusing only on columns with missing values to assess data quality and completeness. Columns: goes_estimated_mean_class.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of Solar Orbiter Position",
+      "goal": "Show the distribution of the solar orbiter's position in the heliographic coordinate system (X and Y) to understand the spatial coverage of flares observed. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Flare Class vs. Mean Flux",
+      "goal": "Show the relationship between the estimated GOES class and flux of flares to understand how flare intensity is correlated with energy output. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Strong Flares Visibility from Earth",
+      "goal": "Compare the share of strong flares (M or X class) when observed from Earth versus when not visible, to assess observational bias. Columns: visible_from_earth, goes_estimated_mean_class.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

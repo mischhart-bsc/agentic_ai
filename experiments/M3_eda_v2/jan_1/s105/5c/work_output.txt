@@ -1,0 +1,49 @@
+Extract the list of unique months from the start_UTC column to determine the total number of months in the period from February 2021 to February 2026
+61
+
+Count the total number of flares per month and identify the busiest month by flare count
+
+
+Count the total number of strong flares (where goes_estimated_mean_class starts with 'M' or 'X') and compute the percentage of strong flares per year
+
+
+Determine whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years
+
+
+Create a plot showing the total number of flares per month over the period from February 2021 to February 2026
+
+
+Create a plot showing the share of strong flares (M/X) per year from 2022 to 2025
+
+
+Show how many values are missing per column, only for the columns that have missing values. Print column name and number.
+hpc_x_solo: 2476
+hpc_y_solo: 2476
+hpc_x_earth: 17491
+hpc_y_earth: 17491
+visible_from_earth: 2476
+hgs_lon: 2476
+hgs_lat: 2476
+hgc_lon: 2476
+hgc_lat: 2476
+GOES_class_time_of_flare: 620
+sidelobes_ratio: 2477
+cpd_filename: 1345
+
+Show the distribution of the 4-10 keV energy flux across all flares, highlighting the range and frequency of flare intensities using a logarithmic scale to reveal the skew. Columns: 4-10 keV.
+4-10 keV flux range: 1076 to 27216076
+Mean 4-10 keV flux: 4.19e+04
+Median 4-10 keV flux: 3.20e+03
+Standard deviation: 3.59e+05
+
+Show how two important numeric columns relate to each other and print their rank correlation.
+Rank correlation between 4-10 keV and 10-15 keV fluxes: 0.906
+
+Compare the distribution of strong flares (M/X class) based on whether they were visible from Earth, highlighting differences in observational visibility over time. Columns: goes_estimated_mean_class, visible_from_earth.
+2021: visible= 13 , not visible= 7
+2022: visible= 80 , not visible= 152
+2023: visible= 124 , not visible= 222
+2024: visible= 302 , not visible= 329
+2025: visible= 177 , not visible= 54
+2026: visible= 8 , not visible= 2
+

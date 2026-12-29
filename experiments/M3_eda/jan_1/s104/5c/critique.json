@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "problems": [
+    "The report states that the monthly number of flares increased dramatically in 2022 and 2023, but the results show that the number of flares in 2022 was 4,787, which is lower than in 2023 (6,469) and 2024 (12,330), and the report incorrectly implies a dramatic increase in 2022.",
+    "The report claims that the peak was reached in 2024 with 12,330 flares, which is correct according to the results, but it then states that the number dropped to 7,662 in 2025 and ended with 1,134 in 2026, which is accurate, yet the report does not mention that the number of flares in 2026 is significantly lower than in previous years, which contradicts the overall trend of a peak and subsequent decline without proper context.",
+    "The report states that the share of strong flares did not increase over the years, which is consistent with the results, but it incorrectly says 'the comparison is limited by the fact that strong flares are defined only by the GOES class starting with M or X' when the results already define strong flares clearly and the report does not indicate any limitation in the data or definition.",
+    "The research question asks about the evolution of the monthly number of flares from February 2021 to February 2026, but the report does not provide a monthly breakdown, only yearly totals, and thus fails to answer the evolution on a monthly basis as required."
+  ]
+}

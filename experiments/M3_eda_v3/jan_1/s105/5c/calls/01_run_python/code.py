@@ -1,0 +1,69 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+class Years(dict):
+    """{year: value}; results["x"][2024] and results["x"]["2024"] both work."""
+
+    def __missing__(self, key):
+        if isinstance(key, str):
+            raise KeyError(key)
+        return self[str(key)]
+
+    def get(self, key, default=None):
+        return dict.get(self, str(key), default)
+
+    def __contains__(self, key):
+        return dict.__contains__(self, str(key))
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the start date of each flare and group by month to compute the number of flares per month fr
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract start date and group by month
+df['start_month'] = df['start_UTC'].dt.to_period('M')
+
+# Group by month and count flares
+monthly_counts = df['start_month'].value_counts().sort_index()
+
+# Compute the number of months
+n_months = len(monthly_counts)
+
+# Find the busiest month
+busiest_month = monthly_counts.idxmax()
+busiest_month_count = monthly_counts.max()
+
+# Store in results
+results["n_months"] = n_months
+results["busiest_month"] = str(busiest_month)
+results["busiest_month_count"] = busiest_month_count
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=lambda d: Years(sorted(d.items())))
+results = dict(results)
+
+
+print("@@RESULTS@@" + json.dumps(results))

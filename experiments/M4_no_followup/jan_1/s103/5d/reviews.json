@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Intensity Distribution by Flare Strength Class",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Solar Longitude",
+    "answers_question": false,
+    "fix": "The job asks for the count and median of the GOES class in each group per longitude bin, but the median is computed as a numeric value (class_num) extracted from the class string, which is not the original GOES class, and the output does not clearly label which group each number belongs to in the printed series, making it ambiguous whether the median corresponds to strong or non-strong flares per bin.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "Flare Flux vs. Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

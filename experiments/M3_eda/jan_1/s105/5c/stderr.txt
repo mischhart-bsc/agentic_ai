@@ -1,0 +1,4 @@
+/code/code.py:266: UserWarning: No data for colormapping provided via 'c'. Parameters 'cmap' will be ignored
+  plt.scatter(df['hpc_x_solo'], df['hpc_y_solo'], s=1, alpha=0.6, cmap='viridis')
+/code/code.py:310: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  corr, p_value = spearmanr(class_strength, fluxes)

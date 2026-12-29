@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV count rate, revealing whether stronger flares consistently produce higher X-ray emissions.",
+    "question": "Is there a clear relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count rate? Does the distribution of classes shift with increasing count rate?",
+    "title": "Flare Class vs. 4-10 keV Emission Strength",
+    "refused": "",
+    "job": {
+      "title": "Flare Class vs. 4-10 keV Emission Strength",
+      "question": "Is there a clear relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count rate? Does the distribution of classes shift with increasing count rate?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV count rate, revealing whether stronger flares consistently produce higher X-ray emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Map the spatial distribution of flares on the solar disk as seen from Solar Orbiter, showing whether flares cluster in specific regions, such as near the poles or equator.",
+    "question": "Where on the solar disk do flares tend to occur, and is there a regional pattern in flare activity over time?",
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flares on the Solar Disk",
+      "question": "Where on the solar disk do flares tend to occur, and is there a regional pattern in flare activity over time?",
+      "kind": "distribution",
+      "goal": "Map the spatial distribution of flares on the solar disk as seen from Solar Orbiter, showing whether flares cluster in specific regions, such as near the poles or equator.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares, indicating whether distance introduces measurement bias or alters detection sensitivity.",
+    "question": "Does the increasing distance of Solar Orbiter from the Sun (from 0.29 to 1.02 AU) correlate with a shift in the observed flare strength or class?",
+    "title": "Flare Observed Strength at Varying Orbital Distances",
+    "refused": "",
+    "job": {
+      "title": "Flare Observed Strength at Varying Orbital Distances",
+      "question": "Does the increasing distance of Solar Orbiter from the Sun (from 0.29 to 1.02 AU) correlate with a shift in the observed flare strength or class?",
+      "kind": "relationship",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares, indicating whether distance introduces measurement bias or alters detection sensitivity. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

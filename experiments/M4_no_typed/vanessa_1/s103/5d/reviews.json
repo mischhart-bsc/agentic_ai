@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Flare Class vs. 4-10 keV Emission Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Observed Strength at Varying Orbital Distances",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Strong Flares by Hemisphere and Visibility",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength vs. Solar Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job asks for the median 4-10 keV count rate grouped by Solar Orbiter's distance from the Sun, but the code computes a single median across all distances, not by distance group, and does not report the median values per distance group as required.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

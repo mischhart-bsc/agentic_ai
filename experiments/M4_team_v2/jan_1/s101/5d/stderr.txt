@@ -1,0 +1,17 @@
+@@DATA@@monthly_flares.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+@@DATA@@share_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+@@DATA@@median_distance_by_group.png|[]
+@@DATA@@logarithmic_distribution_histogram.png|[[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2223.0, 4789.0, 3977.0, 2829.0, 2817.0, 2950.0, 1642.0, 2018.0, 1613.0, 862.0, 1239.0, 1173.0, 738.0, 651.0, 639.0, 408.0, 481.0, 348.0, 235.0, 310.0, 187.0, 169.0, 158.0, 132.0, 96.0, 91.0, 86.0, 76.0, 61.0, 22.0, 11.0, 14.0, 8.0, 9.0, 4.0, 2.0, 6.0, 1.0, 1.0, 33.0, 729.0, 1851.0, 2970.0, 3862.0, 2924.0, 3281.0, 2623.0, 1772.0, 2311.0, 1538.0, 1379.0, 1319.0, 1103.0, 739.0, 754.0, 758.0, 376.0, 495.0, 390.0, 210.0, 306.0, 262.0, 191.0, 145.0, 139.0, 93.0, 98.0, 82.0, 52.0, 69.0, 85.0, 80.0, 45.0, 12.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]
+/code/code.py:326: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  box_plot = plt.boxplot([
+@@DATA@@flare_latitude_by_visibility.png|[]
+/code/code.py:361: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  other_visible = df[~((df['goes_estimated_mean_class'].str.startswith('M')) | (df['goes_estimated_mean_class'].str.startswith('X')))] \
+/code/code.py:363: UserWarning: Boolean Series key will be reindexed to match DataFrame index.
+  other_not_visible = df[~((df['goes_estimated_mean_class'].str.startswith('M')) | (df['goes_estimated_mean_class'].str.startswith('X')))] \
+/code/code.py:400: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  plt.boxplot(box_data, labels=groups, patch_artist=True)
+@@DATA@@heliographic_latitude_by_group.png|[]
+/code/code.py:463: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  plt.text(i, median_values[i] + 1000, f'{int(count)}', ha='center', va='bottom', fontsize=10)
+@@DATA@@median_4_10_keV_by_strength.png|[]

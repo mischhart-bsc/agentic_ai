@@ -1,0 +1,2 @@
+unverified: Compute the percentage of strong flares (M or X) for each year from 2022 to 2025
+unverified: Show how many values are missing per column, only for the columns that have missing values. Print column name and number.

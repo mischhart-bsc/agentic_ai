@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hpc_x_earth"
+    ],
+    "goal": "Determine whether flares occurring on the Earth-facing side of the Sun are systematically stronger (higher GOES flux) than those on the far side, by comparing the distribution of GOES flux across Earth-facing and far-side flares.",
+    "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun, and do they have higher X-ray fluxes than far-side flares?",
+    "title": "Flare Strength by Visibility Side",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Visibility Side",
+      "question": "Are strong flares more likely to occur on the Earth-facing side of the Sun, and do they have higher X-ray fluxes than far-side flares?",
+      "kind": "relationship",
+      "goal": "Determine whether flares occurring on the Earth-facing side of the Sun are systematically stronger (higher GOES flux) than those on the far side, by comparing the distribution of GOES flux across Earth-facing and far-side flares.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "hpc_x_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Investigate whether flares observed from different distances of Solar Orbiter from the Sun show a consistent pattern in strength, by comparing the distribution of flare classes across orbital distances.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the strength of observed flares, or is the strength of flares independent of orbital position?",
+    "title": "Flare Strength vs. Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of GOES-estimated flux for flares visible from Earth versus those on the far side of the Sun to determine whether strong flares are systematically more likely to occur on the Earth-facing side of the Sun, and whether this introduces a bias in observational data.",
+    "question": "Are solar flares with higher X-ray flux more likely to occur on the Earth-facing side of the Sun, or are strong flares equally distributed across the solar disk despite different visibility conditions?",
+    "title": "Flare Strength by Visibility Side",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Visibility Side",
+      "question": "Are solar flares with higher X-ray flux more likely to occur on the Earth-facing side of the Sun, or are strong flares equally distributed across the solar disk despite different visibility conditions?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of GOES-estimated flux for flares visible from Earth versus those on the far side of the Sun to determine whether strong flares are systematically more likely to occur on the Earth-facing side of the Sun, and whether this introduces a bias in observational data.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

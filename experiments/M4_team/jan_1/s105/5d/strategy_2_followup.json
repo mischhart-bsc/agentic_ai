@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV count for flares in each GOES class group (e.g., A, B, C, M, X), and plot the median values to see if there is a consistent increase in X-ray emission with flare strength.",
+    "question": "Do stronger flares (as defined by GOES class) consistently show higher 4-10 keV X-ray counts, and is this relationship uniform across all classes?",
+    "title": "Median 4-10 keV by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo",
+      "error_with_imaging"
+    ],
+    "goal": "Compare the median 4-10 keV count of flares observed at different Solar Orbiter distances, grouped by whether imaging failed (error_with_imaging), to assess if positioning errors distort the spatial distribution or weaken measurements at greater distances.",
+    "question": "Could imaging errors or Solar Orbiter's distance from the Sun introduce biases in the accuracy of flare position and strength measurements?",
+    "title": "4-10 keV Counts by Distance and Imaging Error Status",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Counts by Distance and Imaging Error Status",
+      "question": "Could imaging errors or Solar Orbiter's distance from the Sun introduce biases in the accuracy of flare position and strength measurements?",
+      "kind": "comparison",
+      "goal": "Compare the median 4-10 keV count of flares observed at different Solar Orbiter distances, grouped by whether imaging failed (error_with_imaging), to assess if positioning errors distort the spatial distribution or weaken measurements at greater distances.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo",
+        "error_with_imaging"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lon"
+    ],
+    "goal": "Compute the median 4-10 keV count for each heliographic longitude bin, and compare it across strong and non-strong flares to see if flare intensity varies systematically with solar longitude, especially near the solar disk center or limb.",
+    "question": "Do strong flares occur more frequently or have higher 4-10 keV counts at specific heliographic longitudes, such as near the center or limb of the solar disk, and is this pattern consistent between strong and non-strong flares?",
+    "title": "Heliographic Longitude and Flare Intensity",
+    "refused": "",
+    "job": {
+      "title": "Heliographic Longitude and Flare Intensity",
+      "question": "Do strong flares occur more frequently or have higher 4-10 keV counts at specific heliographic longitudes, such as near the center or limb of the solar disk, and is this pattern consistent between strong and non-strong flares?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV count for each heliographic longitude bin, and compare it across strong and non-strong flares to see if flare intensity varies systematically with solar longitude, especially near the solar disk center or limb. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

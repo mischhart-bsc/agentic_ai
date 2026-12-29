@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine whether the ratio between 4-10 keV and 10-15 keV counts increases with flare strength, indicating a consistent pattern in how higher-energy flares are observed across energy bands.",
+    "question": "Do stronger flares show a larger ratio between 4-10 keV and 10-15 keV counts, suggesting a more pronounced response in higher energy bands?",
+    "title": "Energy Band Ratio by Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Investigate whether flares observed when Solar Orbiter is closest to the Sun (0.29 AU) are systematically stronger than when it is farther (1.01 AU), despite the moderate correlation found earlier.",
+    "question": "Are flares detected at the closest orbital distance significantly stronger than those at greater distances, potentially due to improved sensitivity or viewing angle?",
+    "title": "Flare Strength at Minimum vs. Maximum Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether strong flares are more likely to occur at specific heliographic longitudes, such as near the solar disk center or active regions, by analyzing the distribution of strong flares across heliographic longitude bins.",
+    "question": "Are strong flares concentrated at certain heliographic longitudes, indicating a regional preference for solar activity, or are they uniformly distributed across the Sun's surface?",
+    "title": "Heliographic Longitude Distribution of Strong Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the 4-10 keV X-ray count varies with flare strength, to assess whether higher-flare strength is consistently associated with higher 4-10 keV counts, and whether there is a threshold beyond which the signal increases sharply.",
+    "question": "Does the 4-10 keV count increase systematically with the strength of flares, and is there a clear threshold separating weak from strong flares based on this measurement?",
+    "title": "4-10 keV Count vs. Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Count vs. Flare Strength",
+      "question": "Does the 4-10 keV count increase systematically with the strength of flares, and is there a clear threshold separating weak from strong flares based on this measurement?",
+      "kind": "comparison",
+      "goal": "Examine how the 4-10 keV X-ray count varies with flare strength, to assess whether higher-flare strength is consistently associated with higher 4-10 keV counts, and whether there is a threshold beyond which the signal increases sharply. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the 4-10 keV X-ray count varies with flare strength to determine if there is a systematic increase in counts for stronger flares, and whether a clear threshold exists between weak and strong flares based on this measurement.",
+    "question": "Does the 4-10 keV count increase systematically with the strength of flares, and is there a clear threshold separating weak from strong flares based on this measurement?",
+    "title": "4-10 keV Count vs. Flare Strength",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

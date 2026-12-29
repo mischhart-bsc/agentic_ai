@@ -1,0 +1,2 @@
+left out: Compare the ratio of 10-15 keV to 4-10 keV counts across strong and non-strong flares, and examine whether this ratio is higher in flares with higher GOES class, to assess if the energy distribution changes with flare intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

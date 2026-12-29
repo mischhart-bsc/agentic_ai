@@ -1,0 +1,8 @@
+# Sandbox for Step 5c. Python 3.12: quotes may be nested inside f-strings (f"{x["a"]}"), a syntax error before 3.12.
+# Pinned: pandas 2.2 still accepts the older spellings small models write (resample("M")); same versions on every machine.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir pandas==2.2.3 numpy==1.26.4 matplotlib==3.9.2 scipy==1.13.1
+RUN useradd -m runner
+USER runner
+WORKDIR /work
+ENV MPLBACKEND=Agg

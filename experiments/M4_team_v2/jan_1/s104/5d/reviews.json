@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Energy Output by Flare Strength",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flux vs. Solar Orbiter Distance",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Flare Strength by Solar Longitude and Spacecraft Distance",
+    "answers_question": false,
+    "fix": "The job asks for the distribution of flare strength across heliographic longitude stratified by distance, and specifically requires the rank correlation between heliographic longitude and flux, as well as the median flux in four quartiles of flux — but the code computes rank correlation between longitude and flux, and quartile medians, yet the plot does not stratify by distance in the visual representation (only color-codes), and the job requires a stratified distribution by distance, not just a scatter plot with color. The analysis does not properly address the dependence on both longitude and distance as a joint stratification, only shows a scatter with color. The job's requirement for 'distribution across heliographic longitudes, stratified by distance' is not met because the plot does not group by distance; it only color-codes by distance. Thus, the method does not properly fulfill the stratification requirement.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Flare strength and solar longitude distribution",
+    "answers_question": false,
+    "fix": "The median flux values are computed correctly in theory, but the output shows both values as zero due to filtering or data issues—this indicates that either no valid heliographic longitudes are present or the data is missing for all flares, so the analyst must verify that hgs_lon is not missing and that there are actual flares with valid positions and strength classes.",
+    "method_fits": true,
+    "names_clear": false
+  },
+  {
+    "title": "Impact of attenuator and distance on measured flare intensity",
+    "answers_question": false,
+    "fix": "The job asks for a comparison stratified by both attenuator status and solar distance (Near, Medium, Far), but the output provides only two groups (attenuator in/out) without stratification by distance, and the median values are not broken down by distance group as required.",
+    "method_fits": false,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

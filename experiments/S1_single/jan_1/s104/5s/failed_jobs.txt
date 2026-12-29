@@ -1,0 +1,2 @@
+unverified: Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.

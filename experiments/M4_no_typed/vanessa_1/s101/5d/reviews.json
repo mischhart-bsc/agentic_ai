@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Flare Strength and X-ray Emission Intensity",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Flares on the Solar Disk",
+    "answers_question": false,
+    "fix": "The job asks for a histogram showing the spatial distribution of flares across the solar disk, with count, min, quartiles, median, and max of the column—however, the output provides only the log-transformed values of |position| + 1, and does not report the actual spatial distribution (e.g., x or y coordinates) or their counts, min, quartiles, median, max in the original units or in the physical disk coordinates as required. The analysis instead computes statistics on the log of the absolute values, not on the original spatial coordinates, and does not produce a histogram of the actual flare positions (x or y) across the disk, nor does it show whether flares are clustered in specific regions or spread uniformly as requested.",
+    "method_fits": false,
+    "names_clear": true
+  },
+  {
+    "title": "Distance of Solar Orbiter and Strength of Observed Flares",
+    "answers_question": true,
+    "fix": "",
+    "method_fits": true,
+    "names_clear": true
+  },
+  {
+    "title": "Spatial Distribution of Strong Flares by Solar Orbiter Distance",
+    "answers_question": false,
+    "fix": "The job requests the median hpc_x_solo and flare count for each group (strong vs non-strong) stratified by distance, but the output shows only the range of values and the number of entries (e.g., 'largest: 0.368 (1825)'), without explicitly stating the median value per group per distance as a series with group names as index, which is required by the job.",
+    "method_fits": true,
+    "names_clear": false
+  },
+  {
+    "title": "summary",
+    "limits_named": true,
+    "months_described": true,
+    "strong_answered": true,
+    "wrong_sentence": "",
+    "problems": []
+  }
+]

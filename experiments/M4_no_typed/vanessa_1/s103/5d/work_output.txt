@@ -1,0 +1,65 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare classes (B, C, M, X) relates to the 4-10 keV count rate, revealing whether stronger flares consistently produce higher X-ray emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_group (2 entries):
+  Strong Flares: 253951
+  Other Flares: 2943
+  the largest is 86.3 times the smallest: a large difference
+count_by_group (2 entries):
+  Strong Flares: 1637
+  Other Flares: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Map the spatial distribution of flares on the solar disk as seen from Solar Orbiter, showing whether flares cluster in specific regions, such as near the poles or equator.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+spatial_distribution_summary (6 entries):
+  count: 30600
+  min: -4773
+  q1: -988.9
+  median: -53.46
+  q3: 976
+  max: 4811
+
+Examine how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares, indicating whether distance introduces measurement bias or alters detection sensitivity. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_between_distance_and_flux_log: 0.4384 (moderate relationship)
+
+Compare the distribution of heliographic longitude (hgs_lon) for strong flares (M/X class) versus other flares, and check whether flares on the Earth-facing side (visible_from_earth=True) are more likely to occur at specific longitudes, suggesting regional activity patterns or observational biases. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_count_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_hgs_lon_by_group (2 entries):
+  strong: 31.6
+  other: 12.77
+  the largest is 2.47 times the smallest: a large difference
+
+Compute the median 4-10 keV count rate for strong flares, grouped by Solar Orbiter's distance from the Sun, to see if flare intensity decreases as the spacecraft moves farther from the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_flare_type, count (2 entries):
+  0: 1637
+  1: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_4_10_kev_by_flare_type, median_4_10_kev (2 entries):
+  0: 253951
+  1: 2943
+  the largest is 86.3 times the smallest: a large difference
+

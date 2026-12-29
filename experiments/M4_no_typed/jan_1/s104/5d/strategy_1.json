@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray counts, revealing whether stronger flares consistently have higher energy emissions.",
+    "question": "Is there a relationship between the estimated strength of a flare (by GOES class) and its 4-10 keV X-ray emission intensity?",
+    "title": "Flare Strength vs. 4-10 keV Emission",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. 4-10 keV Emission",
+      "question": "Is there a relationship between the estimated strength of a flare (by GOES class) and its 4-10 keV X-ray emission intensity?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray counts, revealing whether stronger flares consistently have higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "hpc_y_solo"
+    ],
+    "goal": "Visualize the spatial distribution of flares as seen from Solar Orbiter, showing whether flares occur preferentially in certain regions of the solar disk.",
+    "question": "Where on the solar disk do flares tend to occur, as observed from Solar Orbiter?",
+    "title": "Spatial Distribution of Flares from Solar Orbiter View",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Flares from Solar Orbiter View",
+      "question": "Where on the solar disk do flares tend to occur, as observed from Solar Orbiter?",
+      "kind": "distribution",
+      "goal": "Visualize the spatial distribution of flares as seen from Solar Orbiter, showing whether flares occur preferentially in certain regions of the solar disk.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "hpc_x_solo",
+        "hpc_y_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether observational distance introduces bias in detection or classification.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the observed strength of solar flares?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the observed strength of solar flares?",
+      "kind": "relationship",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether observational distance introduces bias in detection or classification. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

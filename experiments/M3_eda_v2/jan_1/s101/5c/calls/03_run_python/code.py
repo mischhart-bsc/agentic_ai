@@ -1,0 +1,123 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+class Years(dict):
+    """{year: value}; results["x"][2024] and results["x"]["2024"] both work."""
+
+    def __missing__(self, key):
+        if isinstance(key, str):
+            raise KeyError(key)
+        return self[str(key)]
+
+    def get(self, key, default=None):
+        return dict.get(self, str(key), default)
+
+    def __contains__(self, key):
+        return dict.__contains__(self, str(key))
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC column to determine the number of months and id
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC and compute the required metrics
+months = df['start_UTC'].dt.to_period('M').dropna().unique()
+n_months = len(months)
+month_counts = df.groupby(df['start_UTC'].dt.to_period('M')).size()
+busiest_month = month_counts.idxmax()
+busiest_month_count = month_counts.max()
+
+# Convert the busiest month to string format "YYYY-MM"
+busiest_month_str = busiest_month.start_time.strftime('%Y-%m') if isinstance(busiest_month, pd.Period) else str(busiest_month)
+
+# Store result in results dictionary
+results["n_months"] = n_months
+results["busiest_month"] = busiest_month_str
+results["busiest_month_count"] = busiest_month_count
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+# ---- Count the total number of flares and classify each flare as strong (M or X in goes_estimated_mean_cl
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Count total flares per year and strong flares per year
+results["flares_per_year"] = {}
+results["n_strong"] = 0
+results["pct_strong_per_year"] = {}
+
+# Extract year from start_UTC and group by year
+df['year'] = df['start_UTC'].dt.year
+
+# Count total flares per year
+yearly_counts = df.groupby('year').size()
+results["flares_per_year"] = yearly_counts.to_dict()
+
+# Classify strong flares (M or X in goes_estimated_mean_class)
+strong_flares = df[df['goes_estimated_mean_class'].str.startswith('M') | df['goes_estimated_mean_class'].str.startswith('X')]
+
+# Total strong flares
+results["n_strong"] = len(strong_flares)
+
+# Calculate share of strong flares per year
+for year in results["flares_per_year"]:
+    year_flares = df[df['year'] == year]
+    strong_in_year = strong_flares[strong_flares['year'] == year]
+    if len(year_flares) > 0:
+        share = len(strong_in_year) / len(year_flares)
+        results["pct_strong_per_year"][year] = round(share * 100, 2)
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+# ---- Determine whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing co
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Check if the yearly percentage of strong flares increases from 2022 to 2025
+strong_share_increasing = False
+pct_strong_per_year = results["pct_strong_per_year"]
+years = ["2022", "2023", "2024", "2025"]
+
+# Compare consecutive years: 2022->2023, 2023->2024, 2024->2025
+for i in range(len(years) - 1):
+    current_year = years[i]
+    next_year = years[i + 1]
+    if pct_strong_per_year[current_year] < pct_strong_per_year[next_year]:
+        strong_share_increasing = True
+    else:
+        strong_share_increasing = False
+        break
+
+results["strong_share_increasing"] = strong_share_increasing
+results = json.loads(json.dumps(results, default=_plain_result), object_hook=Years)
+results = dict(results)
+
+
+print("@@RESULTS@@" + json.dumps(results))

@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count level, revealing whether stronger flares are consistently associated with higher X-ray fluxes.",
+    "question": "Is there a relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count intensity?",
+    "title": "Flare Strength vs. X-ray Count Intensity",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. X-ray Count Intensity",
+      "question": "Is there a relationship between the estimated GOES class of a flare and its 4-10 keV X-ray count intensity?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare strength (by GOES class) relates to the 4-10 keV X-ray count level, revealing whether stronger flares are consistently associated with higher X-ray fluxes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flares observed from Earth-facing versus non-Earth-facing sides of the Sun, stratified by Solar Orbiter's distance from the Sun, to assess how observation geometry affects detectability.",
+    "question": "How does the distance of Solar Orbiter from the Sun affect the likelihood of observing flares from the Earth-facing side of the Sun?",
+    "title": "Observation Geometry and Detectability",
+    "refused": "",
+    "job": {
+      "title": "Observation Geometry and Detectability",
+      "question": "How does the distance of Solar Orbiter from the Sun affect the likelihood of observing flares from the Earth-facing side of the Sun?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flares observed from Earth-facing versus non-Earth-facing sides of the Sun, stratified by Solar Orbiter's distance from the Sun, to assess how observation geometry affects detectability.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine the distribution of flare occurrences by heliographic longitude, and identify whether certain longitudes are more likely to produce strong flares (e.g., active regions), revealing regional patterns in solar activity.",
+    "question": "Are there specific heliographic longitudes where strong flares are more frequently observed?",
+    "title": "Spatial Hotspots of Strong Flares",
+    "refused": "",
+    "job": {
+      "title": "Spatial Hotspots of Strong Flares",
+      "question": "Are there specific heliographic longitudes where strong flares are more frequently observed?",
+      "kind": "comparison",
+      "goal": "Examine the distribution of flare occurrences by heliographic longitude, and identify whether certain longitudes are more likely to produce strong flares (e.g., active regions), revealing regional patterns in solar activity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,57 @@
+def rank_correlation(x, y):
+    """Spearman rank correlation of two numeric columns; rows with a missing value are left out."""
+    both = pd.DataFrame({"x": np.asarray(x, dtype=float), "y": np.asarray(y, dtype=float)}).dropna()
+    return float(both["x"].corr(both["y"], method="spearman"))
+
+
+def report(name, value):
+    """Reports a computed value: number, Series or DataFrame. Tables also get their largest and smallest entry."""
+    def text(v):
+        if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.number)):
+            return str(v)
+        return f"{v:,.0f}".replace(",", "") if abs(v) >= 1000 or float(v).is_integer() else f"{v:.4g}"
+
+    if isinstance(value, dict):
+        value = pd.Series(value)
+    if isinstance(value, pd.DataFrame):
+        labels = [c for c in value.columns if not pd.api.types.is_numeric_dtype(value[c]) or value[c].dtype == bool]
+        if labels and isinstance(value.index, pd.RangeIndex) and value[labels[0]].is_unique:
+            value = value.set_index(labels[0])  # the group names after reset_index()
+        value = value.select_dtypes("number")
+        if value.shape[1] > 6:
+            print(f"{name}: table with {len(value)} rows and {value.shape[1]} columns, too large to report")
+            return
+        for col in value.columns:
+            report(f"{name}, {col}" if value.shape[1] > 1 else name, value[col])
+    elif isinstance(value, pd.Series):
+        if not pd.api.types.is_numeric_dtype(value) or value.dropna().empty:
+            return
+        if value.name in DATA.columns and len(value) > 1 and value.index.isin(DATA.index).all() \
+                and (DATA.loc[value.index, value.name].to_numpy() == value.to_numpy()).mean() > 0.9:
+            return                              # rows of the data as they are, nothing computed
+        shown = value if len(value) <= 15 else value.head(0)
+        print(f"{name} ({len(value)} entries):" + "".join(f"\n  {text(i)}: {text(v)}" for i, v in shown.items()))
+        if len(value) > 2 and value.dtype != bool:
+            print(f"  largest: {text(value.idxmax())} ({text(value.max())}), smallest: {text(value.idxmin())} ({text(value.min())}), "
+                  f"median: {text(value.median())}")
+        if 2 <= len(value) <= 8 and value.min() > 0:
+            ratio = value.max() / value.min()
+            print(f"  the largest is {ratio:.3g} times the smallest: "
+                  + ("hardly any difference" if ratio < 1.2 else "a moderate difference" if ratio < 2 else "a large difference"))
+    elif isinstance(value, (int, float, np.number, np.bool_)):
+        size = abs(value)
+        meaning = "" if "corr" not in name.lower() or not size <= 1 else (
+            " (no relationship)" if size < 0.1 else " (weak relationship)" if size < 0.3 else
+            " (moderate relationship)" if size < 0.6 else " (strong relationship)")
+        print(f"{name}: {text(value)}{meaning}")
+
+
+def _show_new(space, old):
+    """Nothing was reported: shows the small tables and numbers this cell has computed."""
+    new = [(k, v) for k, v in space.items() if not k.startswith("_") and k not in ("df", "results") and old.get(k) != id(v)]
+    tables = [(k, v) for k, v in new if isinstance(v, (pd.Series, pd.DataFrame)) and 1 < len(v) <= 30]
+    numbers = [(k, v) for k, v in new if isinstance(v, (int, float, np.number)) and not isinstance(v, bool)]
+    for k, v in tables[-3:] + numbers[-6:]:
+        report(k.replace("_", " "), v)
+
+

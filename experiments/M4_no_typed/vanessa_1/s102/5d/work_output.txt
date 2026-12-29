@@ -1,0 +1,84 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the strength of flares (by GOES class) correlates with the 4-10 keV X-ray flux, revealing whether stronger flares exhibit a consistent increase in emission across the energy band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_flux_by_strength, count (2 entries):
+  non-strong: 31439
+  strong: 1307
+  the largest is 24.1 times the smallest: a large difference
+median_flux_by_strength, median_flux (2 entries):
+  non-strong: 2943
+  strong: 188415
+  the largest is 64 times the smallest: a large difference
+
+Map the spatial distribution of flares across the solar disk as seen from Solar Orbiter, highlighting whether flares are more frequent in certain regions of the solar surface.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_xy_solo_stats (11 entries):
+  count: 30600
+  min_x: -4.711
+  q1_x: 6.389
+  median_x: 6.89
+  q3_x: 7.255
+  max_x: 8.479
+  min_y: -3.378
+  q1_y: 5.552
+  median_y: 5.978
+  q3_y: 6.374
+  max_y: 8.466
+  largest: count (30600), smallest: min_x (-4.711)
+
+Examine how the distance of Solar Orbiter from the Sun affects the estimated GOES class of flares, revealing whether observation geometry influences the perceived strength of flares. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_distance_flux: 0.4384 (moderate relationship)
+median_flux_by_distance_quartile (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+
+Examine how the heliographic longitude of flares varies by strength class and whether the distribution shifts at different Solar Orbiter distances, to determine if flare location is influenced by viewing angle or spacecraft position. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+n_flares_strong: 1470
+n_flares_other: 29130
+median_hgs_lon_strong: 31.6
+median_hgs_lon_other: 12.77
+
+Compute the median 4-10 keV X-ray count for each heliographic longitude bin (0 to 180 degrees), stratified by flare strength (strong vs. non-strong), to identify whether strong flares are more likely to occur at specific longitudes on the solar disk. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_lon_strength, count (6 entries):
+  0-60 - non-strong: 4515
+  0-60 - strong: 206
+  60-120 - non-strong: 6589
+  60-120 - strong: 363
+  120-180 - non-strong: 4336
+  120-180 - strong: 251
+  largest: 60-120 - non-strong (6589), smallest: 0-60 - strong (206)
+  the largest is 32 times the smallest: a large difference
+median_4_10_kev_by_lon_strength, median_4_10_kev (6 entries):
+  0-60 - non-strong: 3199
+  0-60 - strong: 266239
+  60-120 - non-strong: 3199
+  60-120 - strong: 253951
+  120-180 - non-strong: 3199
+  120-180 - strong: 253951
+  largest: 0-60 - strong (266239), smallest: 0-60 - non-strong (3199)
+  the largest is 83.2 times the smallest: a large difference
+

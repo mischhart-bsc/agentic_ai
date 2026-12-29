@@ -1,0 +1,57 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the median 4-10 keV intensity varies by GOES class (M/X vs. lower classes) to confirm whether higher-energy flares are consistently stronger and whether the intensity distribution differs across classes.",
+    "question": "Do strong flares (M/X class) have significantly higher median 4-10 keV values compared to weaker flares (A–C), and is there a clear trend in intensity across the GOES class range?",
+    "title": "Median 4-10 keV by GOES Class",
+    "refused": "",
+    "job": {
+      "title": "Median 4-10 keV by GOES Class",
+      "question": "Do strong flares (M/X class) have significantly higher median 4-10 keV values compared to weaker flares (A–C), and is there a clear trend in intensity across the GOES class range?",
+      "kind": "comparison",
+      "goal": "Examine how the median 4-10 keV intensity varies by GOES class (M/X vs. lower classes) to confirm whether higher-energy flares are consistently stronger and whether the intensity distribution differs across classes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether strong flares (M/X class) occur more frequently at specific heliographic longitudes, and whether these locations correlate with known solar active regions or flare-prone zones.",
+    "question": "Are strong flares (M/X class) more concentrated at specific heliographic longitudes, such as around 90° or 270°, and do these patterns differ from weaker flares?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class (e.g., A, B, C, M, X) to determine how flare strength increases with class designation and whether the median intensity follows a consistent pattern across classes.",
+    "question": "Does the median 4-10 keV intensity increase systematically with the GOES class (e.g., from A to B to C to M to X), and are there any anomalies in the intensity of strong flares compared to weaker ones?",
+    "title": "Median 4-10 keV by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the median 4-10 keV intensity for each GOES class (e.g., A, B, C, M, X) to determine how flare strength increases with class designation and whether the median intensity follows a consistent pattern across classes.",
+    "question": "Does the median 4-10 keV intensity increase systematically with the GOES class (e.g., from A to B to C to M to X), and are there any anomalies in the intensity of strong flares compared to weaker ones?",
+    "title": "Median 4-10 keV by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

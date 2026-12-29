@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median GOES class for strong flares (M/X) grouped by Solar Orbiter's distance from the Sun, to test whether flare strength varies with spacecraft position.",
+    "question": "Does the strength of strong flares (M/X-class) depend on Solar Orbiter's distance from the Sun?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the median heliographic latitude of strong flares for flares visible from Earth versus those not visible, to assess whether high-latitude flares are more likely to be observed and to what extent strong flares occur at high latitudes.",
+    "question": "Are high-latitude flares more likely to be visible from Earth, and does this affect the distribution of strong flares?",
+    "title": "High-Latitude Flare Visibility and Strength",
+    "refused": "",
+    "job": {
+      "title": "High-Latitude Flare Visibility and Strength",
+      "question": "Are high-latitude flares more likely to be visible from Earth, and does this affect the distribution of strong flares?",
+      "kind": "comparison",
+      "goal": "Compare the median heliographic latitude of strong flares for flares visible from Earth versus those not visible, to assess whether high-latitude flares are more likely to be observed and to what extent strong flares occur at high latitudes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "visible_from_earth",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hgs_lat",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of 4-10 keV counts for flares by heliographic latitude and GOES class, to see if high-latitude flares show a different intensity pattern in strong (M/X) versus weaker flares.",
+    "question": "Do high-latitude flares (as defined by heliographic latitude) show a higher intensity in the 4-10 keV band when they are strong (M/X-class), compared to weaker flares, and is this pattern consistent across latitudes?",
+    "title": "Intensity of High-Latitude Flares by Strength Class",
+    "refused": "",
+    "job": {
+      "title": "Intensity of High-Latitude Flares by Strength Class",
+      "question": "Do high-latitude flares (as defined by heliographic latitude) show a higher intensity in the 4-10 keV band when they are strong (M/X-class), compared to weaker flares, and is this pattern consistent across latitudes?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of 4-10 keV counts for flares by heliographic latitude and GOES class, to see if high-latitude flares show a different intensity pattern in strong (M/X) versus weaker flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "hgs_lat",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

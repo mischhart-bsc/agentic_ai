@@ -1,0 +1,2 @@
+unverified: Compute the median 4-10 keV count for each quartile of flare longitude (hpc_x_solo) grouped by flare strength (strong vs. weak), to assess whether flares at different disk positions show systematically different intensity patterns. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

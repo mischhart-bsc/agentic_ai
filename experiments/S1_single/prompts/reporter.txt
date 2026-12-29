@@ -1,0 +1,18 @@
+Step: write the summary of the report: the answer to the research question.
+
+Research question:
+{QUESTION}
+
+How the monthly number developed (computed):
+{DEVELOPMENT}
+
+Results (computed):
+{RESULTS}
+
+Write 6 to 9 full sentences of plain text, no headings, no lists, in this order:
+1. How the number of flares per month developed from the first to the last month: low and high phases, the busiest month with its count, and what came after it.
+2. How the years compare. Do not list every year.
+3. How many strong flares there were, and whether their share rose from year to year.
+4. What limits the comparison: which years have only a few months of data.
+Every year in the results is part of the data. Use only numbers from above and copy them exactly. Do not calculate new numbers.
+{ERROR}

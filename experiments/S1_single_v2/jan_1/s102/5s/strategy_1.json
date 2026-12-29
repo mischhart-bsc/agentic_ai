@@ -1,0 +1,79 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine how the 4-10 keV and 10-15 keV X-ray counts correlate to understand the relationship between lower and higher energy bands in flares.",
+    "question": "How do the X-ray counts in the 4-10 keV and 10-15 keV energy bands relate to each other across flares? Can we identify a pattern in energy band responses that reflects flare intensity or structure?",
+    "title": "Energy Band Correlation in Flares",
+    "refused": "",
+    "job": {
+      "title": "Energy Band Correlation in Flares",
+      "question": "How do the X-ray counts in the 4-10 keV and 10-15 keV energy bands relate to each other across flares? Can we identify a pattern in energy band responses that reflects flare intensity or structure?",
+      "kind": "distribution",
+      "goal": "Examine how the 4-10 keV and 10-15 keV X-ray counts correlate to understand the relationship between lower and higher energy bands in flares.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compare the distribution of flare classes across different Solar Orbiter distances from the Sun to assess whether the spacecraft's position affects the strength or frequency of observed flares.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the observed strength or frequency of solar flares?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the observed strength or frequency of solar flares?",
+      "kind": "relationship",
+      "goal": "Compare the distribution of flare classes across different Solar Orbiter distances from the Sun to assess whether the spacecraft's position affects the strength or frequency of observed flares. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine how often strong flares (M or X class) occur on the Earth-facing side of the Sun versus the far side, to understand observational biases and flare visibility.",
+    "question": "How does the Earth-facing side of the Sun affect the occurrence and detection of strong flares?",
+    "title": "Visibility of Strong Flares from Earth's Perspective",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the 4-10 keV X-ray count varies with flare strength (M or X class) to understand the relationship between observed intensity and flare classification.",
+    "question": "How does the 4-10 keV X-ray count correlate with the strength (M or X class) of solar flares, and does it show a clear trend across flare intensity levels?",
+    "title": "X-Ray Intensity vs. Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "X-Ray Intensity vs. Flare Strength",
+      "question": "How does the 4-10 keV X-ray count correlate with the strength (M or X class) of solar flares, and does it show a clear trend across flare intensity levels?",
+      "kind": "comparison",
+      "goal": "Examine how the 4-10 keV X-ray count varies with flare strength (M or X class) to understand the relationship between observed intensity and flare classification. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

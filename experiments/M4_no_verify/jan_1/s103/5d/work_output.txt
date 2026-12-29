@@ -1,0 +1,82 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the distribution of flare classes (strong vs. weak) correlates with the 4-10 keV X-ray count intensity, revealing whether stronger flares are consistently associated with higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_group (2 entries):
+  strong: 253951
+  weak: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Plot the average flare X-position (hpc_x_solo) by Solar Orbiter's distance from the Sun, to explore whether flare location varies with observation distance, suggesting observational bias or solar activity shifts.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_x_pos_by_distance_quartile (4 entries):
+  0: 301.1
+  1: 147.9
+  2: -272.1
+  3: -66.43
+  largest: 0 (301.1), smallest: 2 (-272.1)
+rank_correlation_distance_x_pos: -0.03222 (no relationship)
+
+Compute the distribution of strong flares (M- and X-class) across different Solar Orbiter distances from the Sun, to identify whether flare occurrence or intensity varies with spacecraft position relative to the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_counts_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+median_distance_by_group (2 entries):
+  strong: 0.7863
+  other: 0.6767
+  the largest is 1.16 times the smallest: a small difference
+
+Examine whether strong flares occur more frequently at specific heliographic longitudes or positions when Solar Orbiter is at different distances from the Sun, to investigate if observations are biased by viewing angle or instrument sensitivity.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hgs_lon_distance: 0.01861 (no relationship)
+median_distance_by_hgs_lon_group (4 entries):
+  (-179.906, -89.896]: 0.6624
+  (-89.896, 13.793]: 0.7195
+  (13.793, 87.244]: 0.7134
+  (87.244, 179.999]: 0.6762
+  largest: (-89.896, 13.793] (0.7195), smallest: (-179.906, -89.896] (0.6624)
+  the largest is 1.09 times the smallest: a small difference
+
+Compute the median GOES-estimated flux for strong flares grouped by heliographic longitude, and plot the distribution of median flux across longitude bins to check whether strong flares cluster at specific longitudes, such as near active regions or solar poles, which could indicate a regional influence on flare strength.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_longitude_group (4 entries):
+  (-179.769, -83.384]: 2e-05
+  (-83.384, 31.596]: 2e-05
+  (31.596, 95.596]: 2e-05
+  (95.596, 179.925]: 2.053e-05
+  largest: (95.596, 179.925] (2.053e-05), smallest: (-179.769, -83.384] (2e-05)
+  the largest is 1.03 times the smallest: hardly any difference
+

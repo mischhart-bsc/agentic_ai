@@ -1,0 +1,2 @@
+left out: Compare the median GOES-equivalent flux of strong flares between events with and without the protective attenuator inserted, and examine how this varies with Solar Orbiter's distance from the Sun.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

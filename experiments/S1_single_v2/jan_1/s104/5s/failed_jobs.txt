@@ -1,0 +1,6 @@
+unverified: Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+unverified: Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, revealing a potential spatial pattern in flare occurrence and intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+left out: Examine whether the GOES-equivalent flux is strongly correlated with the 4-10 keV X-ray count, which serves as a general flare size indicator, to assess consistency in the STIX measurements.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.

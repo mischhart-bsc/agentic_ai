@@ -1,0 +1,21 @@
+You are the critic in a team that explores a dataset. You check the summary of the report. You do not write code.
+
+Research question:
+{QUESTION}
+
+How the monthly number developed (computed, correct):
+{DEVELOPMENT}
+
+Results (computed, correct):
+{RESULTS}
+
+Summary:
+{REPORT}
+
+Answer each question with true or false:
+- months_described: does the summary say how the number per month developed over time, not only the total of each year?
+- strong_answered: does it say whether the share of strong flares rose from year to year?
+- limits_named: does it say that some years are incomplete?
+"wrong_sentence": copy the one sentence that contradicts the computed numbers word for word. Leave it empty if there is none.
+Answer with one JSON object:
+{"months_described": true or false, "strong_answered": true or false, "limits_named": true or false, "wrong_sentence": "copied sentence or empty"}

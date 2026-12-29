@@ -1,0 +1,68 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show the distribution of the solar orbiter's high precision position (X and Y) at the time of flares, using a logarithmic scale to highlight the spread of values.",
+        "kind": "distribution",
+        "title": "Distribution of Solar Orbiter Position"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show how the estimated mean GOES class correlates with the estimated mean flux, and print the rank correlation between them to assess the strength of the relationship.",
+        "kind": "relationship",
+        "title": "Relationship Between GOES Class and Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "visible_from_earth"
+        ],
+        "goal": "Compare the share of strong flares (M or X class) between flares visible from Earth and those not visible, to assess observational bias.",
+        "kind": "comparison",
+        "title": "Visibility of Flares from Earth"
+      },
+      {
+        "columns": [
+          "goes_estimated_min_class",
+          "goes_estimated_max_class"
+        ],
+        "goal": "Show how many values are missing in each of the GOES class columns, to assess data quality and completeness of class estimates.",
+        "kind": "data quality",
+        "title": "Missing Values in GOES Class Estimates"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Missing Values in GOES Class Estimates",
+      "goal": "Show how many values are missing in each of the GOES class columns, to assess data quality and completeness of class estimates. Columns: goes_estimated_min_class, goes_estimated_max_class.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of Solar Orbiter Position",
+      "goal": "Show the distribution of the solar orbiter's high precision position (X and Y) at the time of flares, using a logarithmic scale to highlight the spread of values. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship Between GOES Class and Flux",
+      "goal": "Show how the estimated mean GOES class correlates with the estimated mean flux, and print the rank correlation between them to assess the strength of the relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Visibility of Flares from Earth",
+      "goal": "Compare the share of strong flares (M or X class) between flares visible from Earth and those not visible, to assess observational bias. Columns: goes_estimated_mean_class, visible_from_earth.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

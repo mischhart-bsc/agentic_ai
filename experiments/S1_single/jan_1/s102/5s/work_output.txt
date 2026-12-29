@@ -1,0 +1,80 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Examine how the 4-10 keV and 10-15 keV X-ray counts correlate to understand the relationship between lower and higher energy bands in flares.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_counts_summary (6 entries):
+  count: 33076
+  min: 3.032
+  Q1: 3.237
+  median: 3.505
+  Q3: 3.988
+  max: 7.435
+  largest: count (33076), smallest: min (3.032), median: 3.746
+  the largest is 1.09e+04 times the smallest: a large difference
+log_10_15_counts_summary (6 entries):
+  count: 33076
+  min: 1.69
+  Q1: 2.223
+  median: 2.525
+  Q3: 3.036
+  max: 5.677
+  largest: count (33076), smallest: min (1.69), median: 2.781
+  the largest is 1.96e+04 times the smallest: a large difference
+
+Compare the distribution of flare classes across different Solar Orbiter distances from the Sun to assess whether the spacecraft's position affects the strength or frequency of observed flares. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_flux_distance: 0.4384 (moderate relationship)
+median_flux_by_distance_group (4 entries):
+  0: 6.212e-07
+  1: 9.121e-07
+  2: 1.154e-06
+  3: 1.462e-06
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07), median: 1.033e-06
+  the largest is 2.35 times the smallest: a large difference
+
+Examine how the 4-10 keV X-ray count varies with flare strength (M or X class) to understand the relationship between observed intensity and flare classification. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+4_10_kev_medians_by_group (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+4_10_kev_counts_by_group (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+
+Investigate whether flares from specific heliographic longitudes (e.g., near disk center or edge) are more likely to occur at certain Solar Orbiter distances, and whether this correlates with observed flux intensity, to understand observational bias or solar activity patterns.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hgs_lon_flux: 0.03201 (no relationship)
+median_flux_by_hgs_group (4 entries):
+  0: 1e-06
+  1: 1e-06
+  2: 1.022e-06
+  3: 1e-06
+  largest: 2 (1.022e-06), smallest: 0 (1e-06), median: 1e-06
+  the largest is 1.02 times the smallest: hardly any difference
+
+Determine whether flares occurring at specific heliographic longitudes (e.g., near disk center or edges) show a pattern in observed flux intensity, which may reflect solar activity concentration or observational bias.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hgs_lon_flux: 0.03201 (no relationship)
+median_flux_by_hgs_group (4 entries):
+  0: 1e-06
+  1: 1e-06
+  2: 1.022e-06
+  3: 1e-06
+  largest: 2 (1.022e-06), smallest: 0 (1e-06), median: 1e-06
+  the largest is 1.02 times the smallest: hardly any difference
+

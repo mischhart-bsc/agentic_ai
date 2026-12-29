@@ -1,0 +1,55 @@
+{
+  "id": "S1_single",
+  "level": "5s",
+  "base": null,
+  "change": "M4 with one agent: one identity, one shared memory, checks its own work",
+  "note": "",
+  "data_context": "schema",
+  "runner_shims": true,
+  "shim_hash": "sha256:8bda74ec8201",
+  "model": "qwen3-4b-instruct-16k",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "prompts": {
+    "agent": "sha256:99e29f34493a",
+    "strategist": "sha256:234f4c335943",
+    "analyst": "sha256:1e31bdbb519f",
+    "critic": "sha256:c7afc4fad694",
+    "section": "sha256:98e31ff3075d",
+    "reporter": "sha256:60dfa80ce02c",
+    "final": "sha256:38ea6c9f6735",
+    "question": "sha256:04b3980da7ee",
+    "contract": "sha256:1208634fa1b4",
+    "core_jobs": "sha256:a3db7ebc3c59",
+    "profile": "sha256:fd48e5ed86f5",
+    "meanings": "sha256:1818499c2387",
+    "loader": "sha256:c5c5b0f8ab7d",
+    "epilogue": "sha256:8058360d8c38",
+    "state_hook": "sha256:b0886468d0c0",
+    "plot_hook": "sha256:a164fc6f6eac",
+    "report": "sha256:f4b0a84c4fe9"
+  },
+  "tool_setup": {
+    "tools": [
+      "run_python"
+    ],
+    "distractors": 0,
+    "max_iter": 4,
+    "max_checks": 0,
+    "wiring": "single",
+    "handover": "code block",
+    "fixes": [
+      "typed",
+      "state",
+      "reseed",
+      "verify",
+      "critic",
+      "followup"
+    ],
+    "image": "agai-sandbox:py312",
+    "analyses": 3,
+    "followups": 2,
+    "memory_chars": 32000
+  },
+  "compare_with": "M4_team"
+}

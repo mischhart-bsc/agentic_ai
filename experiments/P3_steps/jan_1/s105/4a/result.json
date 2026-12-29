@@ -1,0 +1,181 @@
+{
+  "experiment": "P3_steps/jan_1",
+  "seed": 105,
+  "version": "4a",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": false,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": false,
+    "n_strong": false,
+    "pct_strong_per_year": false,
+    "strong_share_increasing": true
+  },
+  "fact_score": 0.571,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 0.0,
+    "n_strong": 0.0,
+    "pct_strong_per_year": 0.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 0.571,
+  "report_precision": 0.161,
+  "n_plots": 2,
+  "cost": {
+    "llm_calls": 23,
+    "prompt_tokens": 95881,
+    "completion_tokens": 19628,
+    "llm_seconds": 1306.5,
+    "exec_seconds": 22.0,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": false,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": false
+  },
+  "funnel_depth": 4,
+  "report": {
+    "overall": 0.666,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.643,
+      "correctness": 0.434,
+      "method": 0.857,
+      "plots": 0.75
+    },
+    "flags": [
+      "JSON-Felder fehlen/falscher Typ: flares_per_year, pct_strong_per_year",
+      "wrong JSON values: flares_per_year, n_strong, pct_strong_per_year",
+      "numbers in the report text do not match the data",
+      "report text hard-coded (not generated from results)",
+      "Prozent-Achse 0-100 (Unterschiede unsichtbar)"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": false,
+        "json_keys": 0.714,
+        "n_sentences": 21,
+        "length_ok": 0.0,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": false,
+          "strong_share": false,
+          "trend_answer": true,
+          "data_caveat": false
+        },
+        "topic_coverage": 0.5,
+        "n_plots": 2,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": false,
+          "n_strong": false,
+          "pct_strong_per_year": false,
+          "strong_share_increasing": true
+        },
+        "fact_score": 0.571,
+        "text_numbers": 31,
+        "text_precision": 0.161,
+        "text_json_consistency": 0.0,
+        "claims": {},
+        "claims_score": null,
+        "text_facts": {
+          "n_months": null,
+          "busiest_month": null,
+          "busiest_month_count": null,
+          "n_strong": null,
+          "strong_share_increasing": null
+        },
+        "text_fact_score": null
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 1.0,
+        "dynamic_report": 0.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 2,
+        "files": [
+          {
+            "name": "monthly_flare_count.png",
+            "bytes": 367884,
+            "std": 0.1578,
+            "ok": true
+          },
+          {
+            "name": "yearly_strong_flare_percentage.png",
+            "bytes": 114550,
+            "std": 0.1401,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 0.5
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 22,
+    "calls": 21,
+    "valid": 21,
+    "by_tool": {
+      "run_python": {
+        "calls": 21,
+        "valid": 21
+      }
+    },
+    "status": {
+      "ok": 21
+    },
+    "runs": 21,
+    "runs_failed": 13,
+    "recovered": true,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 5,
+    "longest_error_streak": 4,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "steps_done",
+    "code_in_text": false,
+    "tool_call_as_text": false
+  }
+}

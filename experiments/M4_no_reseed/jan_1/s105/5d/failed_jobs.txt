@@ -1,0 +1,1 @@
+left out: Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.

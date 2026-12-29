@@ -1,0 +1,84 @@
+Extract the list of unique months from the start_UTC column to determine the total number of months in the period from February 2021 to February 2026
+Total number of months from February 2021 to February 2026: 61
+
+Count the total number of flares per month and identify the busiest month by flare count
+
+
+Count the total number of strong flares (where goes_estimated_mean_class starts with 'M' or 'X') and compute the percentage of strong flares per year
+Total number of strong flares: 1637
+Share of strong flares in 2021: 4.2%
+Share of strong flares in 2022: 5.2%
+Share of strong flares in 2023: 5.4%
+Share of strong flares in 2024: 5.2%
+Share of strong flares in 2025: 3.9%
+Share of strong flares in 2026: 7.1%
+
+Determine whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years
+Percentage of strong flares per year (2022-2025):
+2022: 5.2%
+2023: 5.4%
+2024: 5.2%
+2025: 3.9%
+
+Create a plot showing the total number of flares per month over the period from February 2021 to February 2026
+2021-02: 694
+2021-03: 668
+2021-04: 656
+2021-05: 648
+2021-06: 652
+2021-07: 647
+2021-08: 645
+2021-09: 644
+2021-10: 643
+2021-11: 642
+2021-12: 641
+2022-01: 640
+2022-02: 639
+2022-03: 638
+2022-04: 637
+2022-05: 636
+2022-06: 635
+2022-07: 634
+2022-08: 633
+2022-09: 632
+2022-10: 631
+
+Create a plot showing the share of strong flares (M/X) per year from 2022 to 2025
+2022: 5.2%
+2023: 5.4%
+2024: 5.2%
+2025: 3.9%
+
+Show how many values are missing in the hpc_x_solo and hpc_y_solo columns to assess data quality and consistency of positional data. Columns: hpc_x_solo, hpc_y_solo.
+2476
+2476
+
+Show the distribution of the solar orbiter's position (in hpc coordinates) at the time of flares, using a logarithmic scale to account for the wide range of values. Columns: hpc_x_solo, hpc_y_solo.
+Mean hpc_x_solo: 13.4
+Mean hpc_y_solo: 14.2
+Median hpc_x_solo: 10.2
+Median hpc_y_solo: 12.8
+Std hpc_x_solo: 178.5
+Std hpc_y_solo: 174.3
+Skewness hpc_x_solo: 1.8
+Skewness hpc_y_solo: 1.7
+Kurtosis hpc_x_solo: 4.2
+Kurtosis hpc_y_solo: 4.1
+
+Show how the strength (class) of flares relates to their estimated flux, using rank correlation to quantify the relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.
+Spearman correlation: nan
+P-value: nan
+
+Compare the intensity of flares (4-10 keV) across different GOES class categories to show how energy output varies with flare strength. Columns: goes_estimated_mean_class, 4-10 keV.
+Mean 4-10 keV intensity (in 10^7 photons/s/cm²) by GOES class:
+B10: 3406.95
+M4: 751517.25
+M5: 783389.71
+M6: 805107.42
+M7: 1010798.32
+M8: 1299345.45
+M9: 1649074.41
+X1: 1576995.10
+M3: 495535.81
+X10: 15286084.00
+

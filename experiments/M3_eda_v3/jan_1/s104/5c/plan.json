@@ -1,0 +1,96 @@
+{
+  "planner": {
+    "jobs": [
+      {
+        "columns": [
+          "start_UTC"
+        ],
+        "goal": "Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026, and count the number of flares per month to identify the busiest month and its count.",
+        "results": [
+          "n_months",
+          "busiest_month",
+          "busiest_month_count"
+        ],
+        "title": "Monthly flare distribution"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Group flares by year and count the total number of flares and the number of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, to compute the yearly flare counts and strong flare percentages.",
+        "results": [
+          "flares_per_year",
+          "n_strong",
+          "pct_strong_per_year"
+        ],
+        "title": "Yearly flare and strong flare counts"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Check whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years' percentages.",
+        "results": [
+          "strong_share_increasing"
+        ],
+        "title": "Trend of strong flare share over years"
+      },
+      {
+        "columns": [
+          "start_UTC"
+        ],
+        "goal": "Create a plot showing the number of flares per month over the period from February 2021 to February 2026.",
+        "results": [],
+        "title": "Monthly flare count plot"
+      },
+      {
+        "columns": [
+          "start_UTC",
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Create a plot showing the yearly percentage of strong flares from 2021 to 2026.",
+        "results": [],
+        "title": "Yearly strong flare share plot"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Monthly flare distribution",
+      "goal": "Extract the list of unique months from the start_UTC of flares from February 2021 to February 2026, and count the number of flares per month to identify the busiest month and its count.",
+      "results": [
+        "n_months",
+        "busiest_month",
+        "busiest_month_count"
+      ]
+    },
+    {
+      "title": "Yearly flare and strong flare counts",
+      "goal": "Group flares by year and count the total number of flares and the number of strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each year, to compute the yearly flare counts and strong flare percentages.",
+      "results": [
+        "flares_per_year",
+        "n_strong",
+        "pct_strong_per_year"
+      ]
+    },
+    {
+      "title": "Trend of strong flare share over years",
+      "goal": "Check whether the yearly percentage of strong flares increases from 2022 to 2025 by comparing consecutive years' percentages.",
+      "results": [
+        "strong_share_increasing"
+      ]
+    },
+    {
+      "title": "Monthly flare count plot",
+      "goal": "Create a plot showing the number of flares per month over the period from February 2021 to February 2026.",
+      "results": []
+    },
+    {
+      "title": "Yearly strong flare share plot",
+      "goal": "Create a plot showing the yearly percentage of strong flares from 2021 to 2026.",
+      "results": []
+    }
+  ]
+}

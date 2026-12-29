@@ -1,0 +1,79 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares are consistently associated with higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_keV_by_group, strong (2 entries):
+  count: 1637
+  median_4_10_keV: 253951
+  the largest is 155 times the smallest: a large difference
+median_4_10_keV_by_group, other (2 entries):
+  count: 31439
+  median_4_10_keV: 2943
+  the largest is 10.7 times the smallest: a large difference
+
+Plot the average GOES-equivalent flux against Solar Orbiter's distance from the Sun to see if observations are systematically less accurate or weaker as the spacecraft moves farther away.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_quartile (4 entries):
+  0: 6.212e-07
+  1: 9.121e-07
+  2: 1.154e-06
+  3: 1.462e-06
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+rank_correlation: 0.4384 (moderate relationship)
+
+Compute the distribution of flare strength across different heliographic longitudes, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies systematically with solar longitude and spacecraft position. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_quartile (4 entries):
+  0: 5.26e-07
+  1: 8.56e-07
+  2: 1.383e-06
+  3: 4e-06
+  largest: 3 (4e-06), smallest: 0 (5.26e-07)
+  the largest is 7.61 times the smallest: a large difference
+
+Compute the median flare flux and its distribution by heliographic longitude, grouped by flare strength (M/X vs. other), to test whether strong flares occur more frequently at specific longitudes and whether flux varies systematically with solar longitude. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+n_valid_flares_with_position_and_strength: 30600
+median_flare_flux_by_strength (2 entries):
+  strong: 5.838e-05
+  other: 7.87e-06
+  the largest is 7.42 times the smallest: a large difference
+
+Compare the median 4-10 keV count rate by Solar Orbiter's distance from the Sun, stratified by whether the attenuator was inserted during the flare, to assess whether instrument attenuation or orbital distance introduces bias in measurements of strong flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_attenuator_and_distance, count (6 entries):
+  0: 191
+  1: 462
+  2: 881
+  3: 31
+  4: 32
+  5: 32
+  largest: 2 (881), smallest: 3 (31)
+  the largest is 28.4 times the smallest: a large difference
+median_4_10_kev_by_attenuator_and_distance, median_4_10_kev (6 entries):
+  0: 622591
+  1: 311295
+  2: 155647
+  3: 2191330
+  4: 2516038
+  5: 2306488
+  largest: 4 (2516038), smallest: 2 (155647)
+  the largest is 16.2 times the smallest: a large difference
+

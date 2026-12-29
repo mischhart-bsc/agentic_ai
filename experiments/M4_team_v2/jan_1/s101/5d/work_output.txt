@@ -1,0 +1,89 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+flares_per_month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+n_months: 61
+busiest_month_count: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Compute the distribution of strong flares (M/X-class) by Solar Orbiter's distance from the Sun, showing how flare occurrence might vary with observation distance. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_solo_distance_by_group (2 entries):
+  strong: 0.7863
+  other: 0.6767
+  the largest is 1.16 times the smallest: a small difference
+
+Plot the correlation between 4-10 keV and 10-15 keV counts to understand how the intensity of lower-energy X-rays relates to higher-energy emissions in strong flares.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+logarithmic_distribution_stats, count (2 entries):
+  4-10 keV: 33076
+  10-15 keV: 33076
+  the largest is 1 times the smallest: hardly any difference
+logarithmic_distribution_stats, min (2 entries):
+  4-10 keV: 3.032
+  10-15 keV: 1.69
+  the largest is 1.79 times the smallest: a moderate difference
+logarithmic_distribution_stats, q1 (2 entries):
+  4-10 keV: 3.237
+  10-15 keV: 2.223
+  the largest is 1.46 times the smallest: a small difference
+logarithmic_distribution_stats, median (2 entries):
+  4-10 keV: 3.505
+  10-15 keV: 2.525
+  the largest is 1.39 times the smallest: a small difference
+logarithmic_distribution_stats, q3 (2 entries):
+  4-10 keV: 3.988
+  10-15 keV: 3.036
+  the largest is 1.31 times the smallest: a small difference
+logarithmic_distribution_stats, max (2 entries):
+  4-10 keV: 7.435
+  10-15 keV: 5.677
+  the largest is 1.31 times the smallest: a small difference
+
+Compare the distribution of flare latitudes (hgs_lat) for flares visible from Earth versus those not visible, to assess if high-latitude flares are more likely to be Earth-facing.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_latitude_summary, count (2 entries):
+  visible_from_earth: 15585
+  not_visible_from_earth: 15015
+  the largest is 1.04 times the smallest: hardly any difference
+flare_latitude_summary, median (2 entries):
+  visible_from_earth: -7.667
+  not_visible_from_earth: -9.111
+
+Compare the median heliographic latitude of strong flares for flares visible from Earth versus those not visible, to assess whether high-latitude flares are more likely to be observed and to what extent strong flares occur at high latitudes. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_heliographic_latitude_by_group, count (4 entries):
+  Strong flares, visible from Earth: 704
+  Strong flares, not visible from Earth: 766
+  Other flares, visible from Earth: 14881
+  Other flares, not visible from Earth: 14249
+  largest: Other flares, visible from Earth (14881), smallest: Strong flares, visible from Earth (704)
+  the largest is 21.1 times the smallest: a large difference
+median_heliographic_latitude_by_group, median_heliographic_latitude (4 entries):
+  Strong flares, visible from Earth: -7.056
+  Strong flares, not visible from Earth: -10.45
+  Other flares, visible from Earth: -7.681
+  Other flares, not visible from Earth: -9.043
+  largest: Strong flares, visible from Earth (-7.056), smallest: Strong flares, not visible from Earth (-10.45)
+
+Compute the distribution of 4-10 keV counts for flares by heliographic latitude and GOES class, to see if high-latitude flares show a different intensity pattern in strong (M/X) versus weaker flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_keV_by_strength, count (2 entries):
+  Strong: 1470
+  Weaker: 29130
+  the largest is 19.8 times the smallest: a large difference
+median_4_10_keV_by_strength, median_4_10_keV (2 entries):
+  Strong: 644137
+  Weaker: 10284
+  the largest is 62.6 times the smallest: a large difference
+

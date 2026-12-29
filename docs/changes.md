@@ -87,6 +87,7 @@ automatically. Prompt, schema, shims, level and tools come from the existing con
 | Repeat one tool condition | `python step3_tools.py --exp T2_3b --repeat` (before your first one: `python tools/smoke_tools.py`) |
 | Repeat a planning condition | `python step4_planning.py --exp P1_plan_text --repeat` (P2: `--exp P2_plan_json --plan json`, P3: `--exp P3_steps --stepwise`) |
 | Repeat a multi-agent condition | `python step5_multiagent.py --exp M1_linear --repeat` (M2: `--exp M2_manager --wiring manager`) |
+| Robust multi-agent (Step 5c) | `python step5_robust.py --exp M3_robust --change "..."` (setup first: `bash tools/setup_local.sh`) |
 | Continue an interrupted run | the same command without `--repeat` |
 | Rebuild `PERFORMANCE_LOG.md` | `python analyze.py` |
 | Read one trace | `python analyze.py --trace <condition>/<run> 101` |
@@ -246,6 +247,181 @@ Things we considered and decided, so that the reasons are written down. They hav
 |---|---|---|---|---|
 | M1 | 2026-12-27 | P3 without the plan: three roles in a fixed order (`step5_multiagent.py`). Compared with: P3 | Run `vanessa_1`. 3/5 run (P3: 5/5). The analyst failed in s102 and s103 with the same kind of pandas error three times. Score 48.7 (P3: 75.4), strict facts 43 %, 19,900 tokens per seed. The critic rejected every report it saw (3 of 3): it found real false sentences in the report text (s104, s105 corrected by the revision; s101 not) but also named problems that are none; the `RESULTS_JSON` values never changed. The preparer's check output becomes part of the report | Roles alone did not help: the analyst again writes one large script. **Next: M2, a manager that splits the work into small jobs** |
 | M2 | 2026-12-27 | M1, but a manager decides who works next and words the job, at most 8 times; workers get their job, not the whole task (`--wiring manager`). Compared with: M1, P3 | Run `vanessa_1`. Score 61.0 (M1: 48.7, P3: 75.4), strict facts 51 % (M1: 43 %, P3: 71 %), 88,900 tokens and 1,028 s per seed (M1: 19,900 and 313 s). 39 of 54 script runs failed. The manager never said `finish` (5/5 ended at the limit of 8), often repeated almost the same job (s101: six analyst jobs, all failed) or sent only the critic (s102: six times). The critic never sees code that failed. `ran` 5/5 is not comparable with M1: M2 evaluates the last script that ran, so s101 counts as run although only the preparer's code did (0/7 facts) | Better than M1, about level with T2 (57.8), below P3 at more tokens than any other system (1 run, 5 seeds: a tendency). **The multi-agent system did not beat the best single-agent system (P3).** Step 5 finished. **Next: Step 6, combine and conclude** |
+
+### Step 5c: design of M3 (2026-12-28, not run with a model yet)
+
+Goal: a run no longer ends because of one syntax or date error. Starting point: all 247 failed script runs of B4, T1-T6, P1-P3, M1
+and M2 were executed again.
+
+| What was replayed | Scripts that now finish (of 247) |
+|---|---|
+| old sandbox (Python 3.11, pandas 3.1) | 0, every failure is reproduced |
+| Python 3.12, pandas 2.2.3 | 15 |
+| + `fix_indent` (one stray leading space) | 25 |
+| + timestamps loaded as datetime64 | 24 |
+
+So the environment alone does not solve it. Old scripts were written for text columns, therefore typed loading cannot rescue
+them (0 of 53 date errors); it can only help a model that sees the types in its prompt. **That has to be measured with M3.**
+
+Causes of the 81 syntax / indentation errors: 32 in a line of report prose (long f-strings), 17 one stray space, 16 nested quotes in
+an f-string (legal from Python 3.12), 10 code cut off at a quote or at the end, 6 other.
+
+| Observed | Change in M3 |
+|---|---|
+| report prose written as Python strings | reporter role writes plain text; numbers that are not in the results are rejected |
+| code cut off inside the JSON tool argument | the analyst answers with a python block, the script calls `run_python` |
+| nested quotes, `M` / `Y` frequencies | own image `agai-sandbox:py312`, pinned; the old image stays for B1-M2 |
+| dates as text, wrong columns after `groupby` | timestamps are typed from their values; after a crash the model sees the columns and types of its tables |
+| the same broken code again (same seed) | another seed per call; after the same error twice the old code is not shown again |
+| one failure ends everything | small jobs on a fresh copy of the data; a job that never works is left out |
+| results line is not JSON | printed by the script |
+| wrong values without an error | verifier in code: format, all rows counted, values fit together; no ground truth |
+
+**First trial (`M3_try/jan_1`, one seed, not a result):** finished, strict facts 5/7, partial 95 %, 34,600 tokens, 242 s. Changed after it:
+
+- `results` had year keys as int in the sandbox but as text in the prompt: two crashes, and once `.get("2022", 0)` returned 0 for
+  every year, so `strong_share_increasing` = false was right only by luck. Now the keys are text in both places.
+- The planner put 6 of 7 results into the first job. Now at most 3 per job, and a result goes to its most specific job.
+- 21 flares of 2026-02-28 were lost by a date filter. The verifier noticed it, but no try was left. Now two more tries.
+- The critic called a correct sentence wrong and the revision followed it. Now the results win over the critic; `--without critic`
+  measures the report without it.
+
+**Second trial (`M3_eda_try/jan_1`, one seed with `--eda`, not a result):** 10 of 11 script runs finished, strict facts 7/7, 36,400
+tokens, 246 s. But the report was partly wrong without any error message, and the score did not show it:
+
+- The plot of the monthly flares was all zeros (`reindex` of a monthly index with timestamps), and the summary said that most months
+  have no flares. A plot compared a column with itself. Now every saved figure is checked for constant, empty or identical data.
+- The analyst typed "Total strong flares: 1423" into a print (computed: 1637). The critic found it. Now typed-in numbers are sent back.
+- Report quality flags `busiest_month` as wrong although the text is right: `_claim_busiest` takes the first month of the first sentence
+  with "peak" ("From February 2021 ... to a peak"). Not changed, because it belongs to the scoring of all conditions.
+
+**First full run (`M3_eda/jan_1`, 5 seeds):** score 95.6 (sd seeds 4.1; P3 75.4, R3 78.5, M2 61.0), 5/5 finished, strict facts 94 %, 59,900 tokens per
+seed. 19 of 105 script runs failed, none with a syntax error. In the final scripts no scored result was typed in by hand. Limits of this number:
+
+- One run by one person, and M3 was developed on seed 101 of the same question. It needs runs by the others.
+- The harness prints the results line and names the result keys per job, so format errors cannot happen. That is part of the gain.
+- The score does not see the exploratory sections. In two of five reports the section about the flare positions held invented numbers (s103:
+  mean 1234.56, s105: mean 13.4; true mean of `hpc_x_solo`: 2.88). The verifier had found them, but after the last try the code was accepted.
+
+Changed after it (new condition needed): prints with typed-in numbers are removed from the code, so they cannot reach the report; a failed
+check is shown in the section; two plots with the same name are both kept; `results[...]` takes years as int and as text; the message about
+fractions instead of percent (s103) and missing years (s104) says what is expected; missing values are always shown for all columns; a
+relationship needs two different numeric quantities (class against flux was nan in two reports).
+
+**Second full run (`M3_eda_v2/jan_1`, 5 seeds):** score 97.8 (sd seeds 3.8; M3_eda 95.6: inside the spread, not an improvement we can claim),
+strict facts 97 %, 43,700 tokens per seed (M3_eda 59,900), 8 of 82 script runs failed. Still wrong:
+
+- The section on missing values was empty in all five reports: our own job text did not ask for a plot, but the check demanded one. This cost
+  up to 5 calls per seed. Now a table from code, no model call.
+- s102: "Min 4-10 keV intensity: 1" was typed in (true: 1076) and slipped through, because small numbers were not checked.
+- s102, s103: rank correlation 0.376 and -0.380 from flare classes turned into arbitrary numbers. Computed, but meaningless.
+- s104: percentages with the keys 1-4 instead of years, 2021 and 2026 missing.
+- s105: the plot of strong flares by visibility looks empty. pandas draws the bars at 0-5, the code sets the ticks to 2021-2026, so the axis
+  runs from 0 to 2026 and the bars are squeezed to the left edge. The numbers are right. Now the check compares data and axis range.
+- The number check removed correct sentences with numbers like 1.08e+03.
+
+All six are addressed in the code (new condition needed); not measured with the model yet.
+
+**Report (2026-12-28):** every seed writes `report.html`; texts by the reporter, layout by code (`src/report_html.py`). `--eda` adds an
+explorer agent with one job each for data quality, distribution, relationship and comparison, and one reporter call per job. The score
+does not measure these sections: it only sees the answer to the research question, so M3_eda costs more without a higher score.
+
+**To discuss in the group:** on 2026-11-10 we decided against hiding date errors in the shims. Typed loading goes in that direction,
+although it is generic (no column name in the code) and visible in `code.py`. `--without typed` measures M3 without it. M3 changes
+several things at once, against our rule "one change = one run"; `--without typed|state|reseed|verify|critic` gives the single effects.
+Scores of M3 and M1 differ partly because the harness prints the results line and separates the report from the code.
+
+### Step 5d: M4, multi-agent with feedback between the roles (design 2026-12-28, not run with a model yet)
+
+Why: M3 reports keep running, but (1) all ten summaries of M3_eda and M3_eda_v2 left out the development over the months, because our reporter prompt did
+not ask for it, (2) the critic refused 10 of 10 summaries, partly with nonsense, and could not change an analysis, (3) planner and explorer
+both decided what to analyse; in 9 of 10 seeds the explorer related the flare class to the flux it is derived from (M3_eda_v2 s105: class and counts),
+(4) M3_eda_v2 s103 has a wrong monthly plot (months sorted as text: 2021-10, 2021-11, 2021-12, 2021-2) and a score of 99.7.
+
+| Role | Decides | Gets | Change against M3 |
+|---|---|---|---|
+| Strategist | what to analyse: 3 analyses, then 2 follow-ups after seeing the findings | column meanings of the handout, findings | replaces planner and explorer |
+| Analyst | how to compute it: code, plot, numbers | one job, its columns in detail | jobs may come back from the critic |
+| Critic | whether it is good enough: fixed yes/no questions | one analysis, or the summary | after every analysis, can send it back once |
+| Reporter | what it means for the reader | computed numbers, development per month | summary must describe the months; a text for every plot |
+
+Code, not a role: split of the seven required results (fixed by the task), checks, development of the monthly series, layout. New checks: the
+monthly series adds up and fits the other results; order of a time axis; an analysis needs columns with different meanings.
+Column meanings are the handout's own words; our notes about traps are not shown to the model.
+
+Compared with **B4** (baseline) and **P3** (planning). To keep in mind: M4 also has the harness of M3 (sandbox, checks, results line), which B4
+and P3 do not have. The difference measures the whole system, not the roles alone. `--without critic`, `--without followup` measure the
+two feedback loops. The score does not see the analyses: use `tools/side_by_side.py --blind` and rate the reports ourselves.
+
+**First trial (`M4_try/jan_1`, one seed, not a result):** score 97.3, strict facts 7/7, 81,100 tokens, 51 model calls, 18 minutes. The report was
+nevertheless not usable, and the score did not show it:
+
+- The required monthly plot was sorted by size (1724 first) with the months as labels in order. `results` kept the order of `value_counts()`.
+- The model writes code and conclusions in one go, so before it knows any result: "No significant bias by location", "bias toward the eastern
+  disk", numbers in 9 of 10 exploratory attempts. Removing single numbers left the invented sentences, and the reporter copied them.
+- Most of the time went into retries for typed-in numbers. The critic agreed with one analysis that had no output at all.
+- The flare class as text has 40 values: unreadable plots, memory limit of the sandbox reached once (exit code 137, no message).
+- Useful: the strategist asked about the distance of the spacecraft and the position on the disk (M3 never did); the summary describes the months.
+
+Changed after it: results by month or year are always in order and the two required plots are compared with them; the analyst hands over values
+with `show(name, value)`, every print without a computed value is removed, and if nothing is left the small tables of the code are shown;
+hand-written data lists are refused; no section text without numbers; text columns with more than 12 values are refused as groups; the
+memory limit gets a message.
+
+**Second trial (`M4_try2/jan_1`, one seed, not a result):** score 97.1, strict facts 7/7, 51,000 tokens, 6 minutes, but one single plot: both required
+plots were missing. Our own fault: the function for handing over values was called `show()`, and the model took it for showing the plot. Also:
+five of eight ideas of the strategist were refused because of the class column with 40 values, so only 2 of 5 analyses were done; one
+section answered "yes, the distance matters" from 50 raw rows without any comparison. Good: no invented sentence reached the report.
+
+Changed after it: the function is called `report()`; every kind of analysis states which plot and which numbers it delivers (e.g. rank
+correlation and medians of four groups); the class column is replaced by its numeric twin (same meaning in the handout) or, for questions about
+strong flares, turned into two groups; raw rows are not reported; a required plot the analyst does not manage is drawn by code, marked
+in the report and counted as failed. **The last point must be named when M4 is compared:** count `fallback` in the traces.
+
+**Third trial (`M4_try3/jan_1`, one seed, not a result):** score 98.5, strict facts 7/7, 51,400 tokens, 10 minutes. Five of five analyses with plot
+and numbers, monthly plot correct, plot of the shares drawn by code (the analyst called `.index` on a dict four times). Wrong readings:
+
+- "No clear relationship" although strong flares have a median of 253,951 counts and the others 2,943.
+- "0.1046 falls within -0.1 to 0.1". Group names lost after `reset_index()` ("15585 for longitude 0").
+- The critic refused 4 of 5 analyses, once because of a column our own code had chosen; the revision then invented M = 10, X = 100.
+
+- A Pearson correlation (0.07) was reported as "spearman". The real rank correlation of distance and flux is 0.44: the report denied a relationship
+  that exists. Now `rank_correlation()` is given and its use is checked.
+
+Changed after it: `report()` rates correlations and differences between groups in words, the reporter has to agree; group names are kept; the critic
+judges whether the numbers named in the job are there; the series for the required plots are ready to use. Then the setup is frozen for `M4_team`.
+
+### Step 5s: S1, one agent in the harness of M4 (design 2026-12-28, not run with a model yet)
+
+Question: what does the split into roles contribute, apart from the harness? `step5_single.py` runs the flow of M4 unchanged (steps, order,
+3 + 2 analyses, tries, checks in code, seeds, report). The instructions are the prompt files of M4; only the sentences that name a role are
+exchanged (`WORDING`). M4 itself behaves as in `M4_team`: `step5_team.py` only got the parameter `make` and `self.prompt()`.
+
+| | M4 | S1 |
+|---|---|---|
+| Identity | strategist, analyst, critic, reporter | one agent |
+| Sees | each role only its part | all columns in every call, plus its earlier steps: answers and reported values |
+| Check | critic, without knowing how the work came about | the agent checks its own work |
+
+To keep in mind: (1) identity, memory and self-check change together, the comparison cannot separate them. (2) The memory ends at 32,000 characters
+because of the 16k context; the oldest steps are dropped first (`memory` events in the trace count them). (3) S1 still gets one step at a time:
+it is a single agent with a fixed flow, not one big prompt. That case is B4, but without the harness. (4) M4 and S1 have similar scores if the harness
+does the work, so the extra analyses must be rated too, blind and with the same scheme for both.
+
+### M4_team_v2 and S1_single_v2: corrected `report()` (2026-12-28)
+
+First runs, 5 seeds each: `M4_team/jan_1` score 97.5, 52,700 tokens per seed, 22 of 86 script runs failed; `S1_single/jan_1` score 97.4, 184,800 tokens,
+8 of 67 failed. Both answered the research question correctly in every seed. No earlier step was dropped from the memory of S1.
+
+Reading the extra analyses showed a mistake in **our** helper `report()`, not in the model, in about 7 of 45 analyses (3 of M4, 4 of S1):
+
+- Tables got a line "median: ...", the median of the entries. For `describe()` this is the median of count, mean, std, ...; the model copied it as the
+  median of the data (S1 s103, s105: 3.608 instead of 3.505; M4 s103: 3455). The ratio of largest to smallest was meaningless there too.
+- Groups that differ by less than 20 % were called "hardly any difference". For the distance (0.79 and 0.68 AU) that led to "no influence".
+
+Changed: no median line; no comparison inside a `describe()` table; "hardly any difference" below 5 %, "a small difference" below 50 %.
+Nothing else. Expected: fewer wrong statements in the extra analyses, the same score (it does not see them).
+The old runs stay as the comparison before the change. Repetitions and `--without` runs use the corrected version.
 
 ## Open points (2026-12-27)
 

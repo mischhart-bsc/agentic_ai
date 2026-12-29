@@ -1,0 +1,52 @@
+{
+  "id": "M4_no_reseed",
+  "level": "5d",
+  "base": null,
+  "change": "M4_team_v2 with the same model seed for every call of a case",
+  "note": "",
+  "data_context": "schema",
+  "runner_shims": true,
+  "shim_hash": "sha256:8bda74ec8201",
+  "model": "qwen3-4b-instruct-16k",
+  "temperature": 0.7,
+  "max_tokens": 4000,
+  "prompts": {
+    "strategist": "sha256:6b64bfadecee",
+    "analyst": "sha256:64e97a5b5a39",
+    "critic": "sha256:f777ddf2118a",
+    "section": "sha256:844335a6b101",
+    "reporter": "sha256:6caa77350960",
+    "final": "sha256:54aea23fe883",
+    "question": "sha256:04b3980da7ee",
+    "contract": "sha256:1208634fa1b4",
+    "core_jobs": "sha256:a3db7ebc3c59",
+    "profile": "sha256:fd48e5ed86f5",
+    "meanings": "sha256:1818499c2387",
+    "loader": "sha256:c5c5b0f8ab7d",
+    "epilogue": "sha256:8058360d8c38",
+    "state_hook": "sha256:b0886468d0c0",
+    "plot_hook": "sha256:a164fc6f6eac",
+    "report": "sha256:acbac3449c3e"
+  },
+  "tool_setup": {
+    "tools": [
+      "run_python"
+    ],
+    "distractors": 0,
+    "max_iter": 4,
+    "max_checks": 0,
+    "wiring": "team",
+    "handover": "code block",
+    "fixes": [
+      "typed",
+      "state",
+      "verify",
+      "critic",
+      "followup"
+    ],
+    "image": "agai-sandbox:py312",
+    "analyses": 3,
+    "followups": 2
+  },
+  "compare_with": "M4_team_v2"
+}

@@ -1,0 +1,58 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "4-10 keV"
+        ],
+        "goal": "Show the distribution of the 4-10 keV energy flux across all flares, highlighting how the magnitude varies over time.",
+        "kind": "distribution",
+        "title": "Distribution of 4-10 keV Energy Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Examine the relationship between the estimated GOES mean class and the mean flux, to understand how flare strength correlates with energy output.",
+        "kind": "relationship",
+        "title": "Relationship between GOES Mean Class and Mean Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "visible_from_earth"
+        ],
+        "goal": "Compare the frequency of strong flares (based on GOES class) when visible from Earth versus when not visible, to assess observational bias.",
+        "kind": "comparison",
+        "title": "Visibility of Flares from Earth by Strength"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Missing values",
+      "goal": "Show how many values are missing per column, only for the columns that have missing values. Print column name and number.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of 4-10 keV Energy Flux",
+      "goal": "Show the distribution of the 4-10 keV energy flux across all flares, highlighting how the magnitude varies over time. Columns: 4-10 keV.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship",
+      "goal": "Show how two important numeric columns relate to each other and print their rank correlation.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Visibility of Flares from Earth by Strength",
+      "goal": "Compare the frequency of strong flares (based on GOES class) when visible from Earth versus when not visible, to assess observational bias. Columns: goes_estimated_mean_class, visible_from_earth.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

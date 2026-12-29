@@ -1,0 +1,68 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show the distribution of the solar orbiter's position (in hpc coordinates) at the time of flares, using a logarithmic scale to account for the wide range of values.",
+        "kind": "distribution",
+        "title": "Distribution of Solar Orbiter Position"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show how the strength (class) of flares relates to their estimated flux, using rank correlation to quantify the relationship.",
+        "kind": "relationship",
+        "title": "Relationship Between Flare Strength and Flux"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "4-10 keV"
+        ],
+        "goal": "Compare the intensity of flares (4-10 keV) across different GOES class categories to show how energy output varies with flare strength.",
+        "kind": "comparison",
+        "title": "Flare Energy by GOES Class"
+      },
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show how many values are missing in the hpc_x_solo and hpc_y_solo columns to assess data quality and consistency of positional data.",
+        "kind": "data quality",
+        "title": "Missing Data in Solar Orbiter Position Coordinates"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Missing Data in Solar Orbiter Position Coordinates",
+      "goal": "Show how many values are missing in the hpc_x_solo and hpc_y_solo columns to assess data quality and consistency of positional data. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of Solar Orbiter Position",
+      "goal": "Show the distribution of the solar orbiter's position (in hpc coordinates) at the time of flares, using a logarithmic scale to account for the wide range of values. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship Between Flare Strength and Flux",
+      "goal": "Show how the strength (class) of flares relates to their estimated flux, using rank correlation to quantify the relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Flare Energy by GOES Class",
+      "goal": "Compare the intensity of flares (4-10 keV) across different GOES class categories to show how energy output varies with flare strength. Columns: goes_estimated_mean_class, 4-10 keV.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

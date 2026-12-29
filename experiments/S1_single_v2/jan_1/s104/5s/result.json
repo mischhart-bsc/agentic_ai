@@ -1,0 +1,208 @@
+{
+  "experiment": "S1_single_v2/jan_1",
+  "seed": 104,
+  "version": "5s",
+  "parent": null,
+  "llm_error": null,
+  "code_found": true,
+  "exit_code": 0,
+  "error_type": null,
+  "error_category": null,
+  "error_message": null,
+  "error_line": null,
+  "results_json_found": true,
+  "results_json_strict": true,
+  "checks": {
+    "n_months": true,
+    "busiest_month": true,
+    "busiest_month_count": true,
+    "flares_per_year": true,
+    "n_strong": true,
+    "pct_strong_per_year": true,
+    "strong_share_increasing": true
+  },
+  "fact_score": 1.0,
+  "credits": {
+    "n_months": 1.0,
+    "busiest_month": 1.0,
+    "busiest_month_count": 1.0,
+    "flares_per_year": 1.0,
+    "n_strong": 1.0,
+    "pct_strong_per_year": 1.0,
+    "strong_share_increasing": 1.0
+  },
+  "fact_score_partial": 1.0,
+  "report_precision": 0.571,
+  "n_plots": 5,
+  "cost": {
+    "llm_calls": 31,
+    "prompt_tokens": 156561,
+    "completion_tokens": 7506,
+    "llm_seconds": 751.7,
+    "exec_seconds": 41.7,
+    "truncated": false
+  },
+  "funnel": {
+    "answered": true,
+    "code_found": true,
+    "ran": true,
+    "json_found": true,
+    "json_strict": true,
+    "keys_complete": true,
+    "any_fact": true,
+    "all_facts": true
+  },
+  "funnel_depth": 8,
+  "report": {
+    "overall": 0.831,
+    "dimensions": {
+      "execution": 1.0,
+      "completeness": 0.9,
+      "correctness": 0.768,
+      "method": 0.714,
+      "plots": 0.8
+    },
+    "flags": [
+      "falsche Aussage im Text: busiest_month",
+      "trend not over the full years 2022-2025",
+      "report text hard-coded (not generated from results)",
+      "plots not fully labelled"
+    ],
+    "details": {
+      "execution": {
+        "code_found": true,
+        "progress": 1.0
+      },
+      "completeness": {
+        "json_present": true,
+        "json_strict": true,
+        "json_keys": 1.0,
+        "n_sentences": 4,
+        "length_ok": 0.5,
+        "topics": {
+          "monthly_evolution": true,
+          "busiest_month": true,
+          "yearly_counts": true,
+          "strong_share": true,
+          "trend_answer": true,
+          "data_caveat": true
+        },
+        "topic_coverage": 1.0,
+        "n_plots": 5,
+        "plots_present": 1.0
+      },
+      "correctness": {
+        "checks": {
+          "n_months": true,
+          "busiest_month": true,
+          "busiest_month_count": true,
+          "flares_per_year": true,
+          "n_strong": true,
+          "pct_strong_per_year": true,
+          "strong_share_increasing": true
+        },
+        "fact_score": 1.0,
+        "text_numbers": 7,
+        "text_precision": 0.571,
+        "text_json_consistency": 0.571,
+        "claimed_busiest_month": "2021-02",
+        "claimed_strong_increase": false,
+        "claims": {
+          "busiest_month": false,
+          "strong_share_trend": true
+        },
+        "claims_score": 0.5,
+        "text_facts": {
+          "n_months": false,
+          "busiest_month": false,
+          "busiest_month_count": true,
+          "n_strong": true,
+          "strong_share_increasing": true
+        },
+        "text_fact_score": 0.6
+      },
+      "method": {
+        "time_column": 1.0,
+        "goes_column": 1.0,
+        "class_letter": 1.0,
+        "no_misparse": 1.0,
+        "full_period": 1.0,
+        "trend_full_years": 0.0,
+        "dynamic_report": 0.0,
+        "errors_coerce": false,
+        "pct_matches_obs_column": false
+      },
+      "plots": {
+        "n_plots": 5,
+        "files": [
+          {
+            "name": "flare_flux_vs_distance.png",
+            "bytes": 251326,
+            "std": 0.1561,
+            "ok": true
+          },
+          {
+            "name": "flare_strength_group_count.png",
+            "bytes": 33092,
+            "std": 0.1629,
+            "ok": true
+          },
+          {
+            "name": "log_energy_distribution_histo.png",
+            "bytes": 33751,
+            "std": 0.1061,
+            "ok": true
+          },
+          {
+            "name": "monthly_flare_trend.png",
+            "bytes": 69990,
+            "std": 0.1008,
+            "ok": true
+          },
+          {
+            "name": "share_of_strong_flares_by_year.png",
+            "bytes": 19732,
+            "std": 0.1425,
+            "ok": true
+          }
+        ],
+        "valid_ratio": 1.0,
+        "label_ratio": 0.6
+      }
+    }
+  },
+  "tool_use": {
+    "turns": 31,
+    "calls": 20,
+    "valid": 20,
+    "by_tool": {
+      "run_python": {
+        "calls": 20,
+        "valid": 20
+      }
+    },
+    "status": {
+      "ok": 20
+    },
+    "runs": 20,
+    "runs_failed": 4,
+    "recovered": true,
+    "turn_first_success": 1,
+    "multi_call_turns": 0,
+    "distractor_calls": 0,
+    "checks_used": 0,
+    "same_error_repeats": 3,
+    "longest_error_streak": 4,
+    "hints": 0,
+    "submitted": false,
+    "grounded": null,
+    "ended_by": "approved",
+    "code_in_text": true,
+    "tool_call_as_text": false
+  },
+  "failed_jobs": [
+    "unverified: Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+    "unverified: Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, revealing a potential spatial pattern in flare occurrence and intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+    "left out: Examine whether the GOES-equivalent flux is strongly correlated with the 4-10 keV X-ray count, which serves as a general flare size indicator, to assess consistency in the STIX measurements.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column."
+  ]
+}

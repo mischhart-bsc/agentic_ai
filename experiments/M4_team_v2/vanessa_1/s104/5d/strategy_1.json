@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares are consistently associated with higher energy emissions.",
+    "question": "Are strong flares (M/X class) consistently associated with higher 4-10 keV count rates, indicating more intense X-ray emission?",
+    "title": "Energy Output by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Energy Output by Flare Strength",
+      "question": "Are strong flares (M/X class) consistently associated with higher 4-10 keV count rates, indicating more intense X-ray emission?",
+      "kind": "comparison",
+      "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares are consistently associated with higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Plot the average GOES-equivalent flux by Solar Orbiter's distance from the Sun to assess whether measurement accuracy or flare intensity varies with distance.",
+    "question": "Does the estimated flux of flares change systematically as Solar Orbiter moves closer or farther from the Sun?",
+    "title": "Flux Accuracy Across Orbital Distance",
+    "refused": "",
+    "job": {
+      "title": "Flux Accuracy Across Orbital Distance",
+      "question": "Does the estimated flux of flares change systematically as Solar Orbiter moves closer or farther from the Sun?",
+      "kind": "relationship",
+      "goal": "Plot the average GOES-equivalent flux by Solar Orbiter's distance from the Sun to assess whether measurement accuracy or flare intensity varies with distance.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lat",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flare latitudes on the Sun when visible from Earth versus when not, to identify if flares occur more frequently at certain latitudes on the Earth-facing side.",
+    "question": "Do flares tend to occur more often at specific latitudes when they are visible from Earth?",
+    "title": "Latitudinal Bias in Earth-Facing Flares",
+    "refused": "",
+    "job": {
+      "title": "Latitudinal Bias in Earth-Facing Flares",
+      "question": "Do flares tend to occur more often at specific latitudes when they are visible from Earth?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare latitudes on the Sun when visible from Earth versus when not, to identify if flares occur more frequently at certain latitudes on the Earth-facing side.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lat",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

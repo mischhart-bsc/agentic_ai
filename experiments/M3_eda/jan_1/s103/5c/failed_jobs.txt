@@ -1,0 +1,3 @@
+unverified: Group the flares by month and count total flares and strong flares (those with goes_estimated_mean_class starting with 'M' or 'X') for each month to compute annual and monthly flare counts.
+left out: Create a bar plot showing the percentage of strong flares per year from 2022 to 2025.
+unverified: Show the distribution of the solar orbiter's high-resolution position (hpc_x_solo and hpc_y_solo) in solar longitude and latitude, and their spatial coherence over time. Columns: hpc_x_solo, hpc_y_solo.

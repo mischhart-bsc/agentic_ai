@@ -1,0 +1,15 @@
+@@DATA@@flares_per_month.png|[[6.0, 18.0, 9.0, 49.0, 25.0, 59.0, 107.0, 107.0, 125.0, 32.0, 157.0, 151.0, 111.0, 461.0, 697.0, 451.0, 111.0, 159.0, 490.0, 1135.0, 252.0, 326.0, 443.0, 533.0, 624.0, 433.0, 540.0, 679.0, 345.0, 912.0, 469.0, 605.0, 464.0, 463.0, 402.0, 404.0, 747.0, 1098.0, 921.0, 1400.0, 710.0, 934.0, 1182.0, 1724.0, 1484.0, 920.0, 806.0, 547.0, 693.0, 630.0, 1150.0, 297.0, 237.0, 337.0, 952.0, 985.0, 713.0, 587.0, 534.0, 394.0, 740.0]]
+@@DATA@@share_strong_flares_by_year.png|[[4.1787, 5.1598, 5.395, 5.1582, 3.8632, 7.0547]]
+/code/code.py:240: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  plt.boxplot([strong_flares_4_10, other_flares_4_10], labels=['Strong Flares', 'Other Flares'])
+@@DATA@@median_4_10_kev_by_group.png|[[126975.0, 126975.0, 622591.0, 622591.0, 126975.0]]
+/code/code.py:281: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  df_filtered['quintile'] = pd.qcut(df_filtered[x_col], q=4, labels=False, duplicates='drop')
+@@DATA@@solo_distance_vs_hpc_x_log.png|[]
+@@DATA@@strength_distribution_per_group.png|[]
+@@DATA@@median_hpc_x_solo_by_group.png|[]
+@@DATA@@median_4_10_kev_and_hpc_x_solo_by_class.png|[[2175.0, 1215.0, 1471.0, 1727.0, 1727.0, 1599.0, 1599.0, 1855.0, 3199.0, 77823.0, 6399.0, 12799.0, 19455.0, 29695.0, 38911.0, 47103.0, 55295.0, 63487.0, 102399.0, 1376255.0, 188415.0, 311295.0, 507903.0, 557055.0, 557055.0, 819199.0, 1114111.0, 1245183.0, 1376255.0, 15286084.0, 15995187.0, 13491988.0, 2428970.0, 4633112.5, 7070611.0, 6914905.0, 5749506.5, 11689924.5, 13148990.0, 13520612.0, -72.3058, 622.8388, 425.1292, 243.3166, 109.7319, 11.0483, -80.869, -85.3414, -113.6689, -54.5677, -168.2003, -35.9635, -119.8918, -51.4295, 47.1092, -204.1857, -155.9001, 116.8643, -66.2677, -196.6506, -271.8588, -281.5151, 289.6483, -100.4962, -529.419, 110.0667, -389.7989, -459.1625, -378.0459, 15.6936, 12.608, 135.363, -713.9607, -490.7786, 921.1791, -915.4272, -769.284, 597.2601, -1186.9949, -1025.471]]

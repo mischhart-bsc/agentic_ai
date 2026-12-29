@@ -1,0 +1,72 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Plot the distribution of flare classes by Solar Orbiter's distance from the Sun to identify if flares at different orbital positions show a trend in strength or frequency. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_distance_quartile (4 entries):
+  (0.292, 0.461]: 6.212e-07
+  (0.461, 0.683]: 9.121e-07
+  (0.683, 0.866]: 1.154e-06
+  (0.866, 1.015]: 1.462e-06
+  largest: (0.866, 1.015] (1.462e-06), smallest: (0.292, 0.461] (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+rank_correlation_distance_flux: 0.4384 (moderate relationship)
+
+Compare how the 4-10 keV and 10-15 keV X-ray counts relate across flares to assess whether higher-energy emissions are consistently stronger in certain flares.
+Plot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.
+log_4_10_stats (6 entries):
+  count: 33076
+  min: 3.032
+  q1: 3.237
+  median: 3.505
+  q3: 3.988
+  max: 7.435
+log_10_15_stats (6 entries):
+  count: 33076
+  min: 1.69
+  q1: 2.223
+  median: 2.525
+  q3: 3.036
+  max: 5.677
+
+Compute the number of flares observed from Earth in each heliographic longitude bin to see if solar flares occur more frequently on specific solar longitudes.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_counts_by_hgs_lon_bin (39 entries):
+  largest: 3 (2110), smallest: 19 (0)
+median_hgs_lon_by_bin (39 entries):
+  largest: 38 (171), smallest: 20 (-170.4)
+
+Examine how the ratio of 4-10 keV to 10-15 keV counts varies with flare strength, to assess whether higher bands are more sensitive to strong flares and whether this ratio shifts with the strength of the flare. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_strength_ratio_summary, n_flares (2 entries):
+  strong: 1637
+  others: 31439
+  the largest is 19.2 times the smallest: a large difference
+flare_strength_ratio_summary, median_ratio (2 entries):
+  strong: 8.001
+  others: 9.899
+  the largest is 1.24 times the smallest: a small difference
+
+Compute the distribution of flare classes across heliographic longitudes, and show how the visibility from Earth (visible_from_earth) modifies this distribution by class, to determine if strong flares are more likely to occur at specific longitudes and only when Earth-facing. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_class_distribution_by_longitude, count (2 entries):
+  strong: 1470
+  other: 29130
+  the largest is 19.8 times the smallest: a large difference
+flare_class_distribution_by_longitude, median (2 entries):
+  strong: 31.6
+  other: 12.77
+  the largest is 2.47 times the smallest: a large difference
+

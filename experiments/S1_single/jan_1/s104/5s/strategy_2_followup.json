@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Examine how the flux of strong flares varies with Solar Orbiter's distance from the Sun, to determine if distance systematically affects the observed intensity or introduces bias.",
+    "question": "Are strong flares more intense when Solar Orbiter is farther from the Sun, or does the observed flux decrease with distance?",
+    "title": "Flare Flux Variation with Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Investigate whether strong flares are clustered at specific heliographic longitudes, and whether this pattern is consistent across years or suggests a physical preference for flare occurrence.",
+    "question": "Do strong flares occur more frequently at certain heliographic longitudes, and is this distribution stable over time?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "hgs_lat"
+    ],
+    "goal": "Examine whether the latitude of flare occurrence influences the strength of flares, as solar activity may exhibit latitudinal patterns, and check if strong flares are more common at specific latitudes.",
+    "question": "Do strong flares (M/X-class) occur more frequently at higher heliographic latitudes, suggesting a latitudinal preference in solar activity?",
+    "title": "Latitude Distribution of Strong Flares",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Assess how the 4-10 keV count varies with flare strength, to determine if higher-energy flares show a consistent relationship with the total X-ray emission in the general band.",
+    "question": "Is there a consistent increase in 4-10 keV counts as flares grow stronger (from B to M/X-class), indicating a clear energy correlation?",
+    "title": "4-10 keV Count by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "4-10 keV Count by Flare Strength",
+      "question": "Is there a consistent increase in 4-10 keV counts as flares grow stronger (from B to M/X-class), indicating a clear energy correlation?",
+      "kind": "comparison",
+      "goal": "Assess how the 4-10 keV count varies with flare strength, to determine if higher-energy flares show a consistent relationship with the total X-ray emission in the general band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "4-10 keV",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Determine whether the observed strength of strong flares increases with Solar Orbiter's distance from the Sun, and whether this trend reflects a physical phenomenon or an observational bias.",
+    "question": "Do strong flares appear stronger when Solar Orbiter is farther from the Sun, or is the measured flux systematically biased by distance?",
+    "title": "Flare Strength Variation with Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.",
+    "question": "How does the energy distribution between the 4-10 keV and 10-15 keV bands vary across flares, and is there a correlation between them?",
+    "title": "Energy Distribution Across X-Ray Bands",
+    "refused": "",
+    "job": {
+      "title": "Energy Distribution Across X-Ray Bands",
+      "question": "How does the energy distribution between the 4-10 keV and 10-15 keV bands vary across flares, and is there a correlation between them?",
+      "kind": "distribution",
+      "goal": "Examine the relationship between the 4-10 keV and 10-15 keV X-ray bands to assess how energy distribution changes across flare bands over time.\nPlot: a histogram; if the values span several powers of ten, of the logarithm. Numbers: count, minimum, quartiles, median and maximum of the column.",
+      "columns": [
+        "4-10 keV",
+        "10-15 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether the distance of Solar Orbiter from the Sun correlates with the strength of flares observed, indicating potential observational biases.",
+    "question": "Does the solar distance at which Solar Orbiter operates influence the observed strength of flares?",
+    "title": "Effect of Solar Orbiter's Distance on Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Effect of Solar Orbiter's Distance on Flare Strength",
+      "question": "Does the solar distance at which Solar Orbiter operates influence the observed strength of flares?",
+      "kind": "relationship",
+      "goal": "Determine whether the distance of Solar Orbiter from the Sun correlates with the strength of flares observed, indicating potential observational biases. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the frequency of strong flares (M/X-class) that were visible from Earth versus those that were not, to evaluate observational visibility impacts.",
+    "question": "How does visibility from Earth affect the proportion of strong flares observed?",
+    "title": "Visibility from Earth and Strong Flare Frequency",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "4-10 keV",
+      "10-15 keV"
+    ],
+    "goal": "Compute and visualize the correlation between the 4-10 keV and 10-15 keV X-ray bands to reveal how flare energy distribution evolves across different flare intensities.",
+    "question": "How does the energy distribution between the 4-10 keV and 10-15 keV bands relate to flare strength, and does this relationship change over time?",
+    "title": "Energy Distribution Across X-Ray Bands",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, revealing a potential spatial pattern in flare occurrence and intensity.",
+    "question": "Are strong flares (M/X-class) more common at certain heliographic longitudes compared to others?",
+    "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Heliographic Longitude",
+      "question": "Are strong flares (M/X-class) more common at certain heliographic longitudes compared to others?",
+      "kind": "comparison",
+      "goal": "Determine whether flares occurring at specific heliographic longitudes are more likely to be strong, revealing a potential spatial pattern in flare occurrence and intensity. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

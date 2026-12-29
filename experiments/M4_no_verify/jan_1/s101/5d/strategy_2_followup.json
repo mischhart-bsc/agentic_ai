@@ -1,0 +1,50 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lon"
+    ],
+    "goal": "Examine how the estimated strength of flares (by GOES class) varies by heliographic longitude, and whether certain longitudes are more likely to produce strong flares.",
+    "question": "Are strong flares (M- or X-class) more common at specific heliographic longitudes on the Sun's disk, and does flare strength differ between longitudes?",
+    "title": "Flare strength by heliographic longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare strength by heliographic longitude",
+      "question": "Are strong flares (M- or X-class) more common at specific heliographic longitudes on the Sun's disk, and does flare strength differ between longitudes?",
+      "kind": "comparison",
+      "goal": "Examine how the estimated strength of flares (by GOES class) varies by heliographic longitude, and whether certain longitudes are more likely to produce strong flares. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_flux",
+      "solo_position_AU_distance",
+      "att_in"
+    ],
+    "goal": "Check whether flares with higher estimated X-ray flux are more likely to occur when the protective attenuator was inserted, and how this varies with Solar Orbiter's distance from the Sun.",
+    "question": "Does the presence of the protective attenuator during a flare correlate with the estimated strength of the flare, and does this relationship change with Solar Orbiter's distance from the Sun?",
+    "title": "Flare strength and attenuator use by spacecraft distance",
+    "refused": "",
+    "job": {
+      "title": "Flare strength and attenuator use by spacecraft distance",
+      "question": "Does the presence of the protective attenuator during a flare correlate with the estimated strength of the flare, and does this relationship change with Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Check whether flares with higher estimated X-ray flux are more likely to occur when the protective attenuator was inserted, and how this varies with Solar Orbiter's distance from the Sun.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance",
+        "att_in"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

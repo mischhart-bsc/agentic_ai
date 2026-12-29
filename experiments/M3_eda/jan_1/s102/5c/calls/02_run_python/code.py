@@ -1,0 +1,78 @@
+import json
+import re
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def load_data(path, typed=True):
+    """Load a CSV; text columns whose values are all ISO timestamps become datetime64."""
+    data = pd.read_csv(path, low_memory=False)
+    if typed:
+        for col in data.columns:
+            text = data[col].dropna()
+            if len(text) and text.map(lambda v: isinstance(v, str)).all() \
+                    and text.str.match(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}").all():
+                data[col] = pd.to_datetime(data[col], format="ISO8601")
+    return data
+
+
+def _plain_result(o):
+    return o.to_dict() if isinstance(o, (pd.Series, pd.DataFrame)) else o.tolist() if hasattr(o, "tolist") else str(o)
+
+
+DATA = load_data("/data/stix_flarelist.csv", typed=True)
+results = {}
+
+
+# ---- Extract the list of unique months from the start_UTC column to determine the total number of months 
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract unique months from start_UTC and count them
+unique_months = df['start_UTC'].dt.to_period('M').unique()
+n_months = len(unique_months)
+
+results["n_months"] = n_months
+
+print(n_months)
+results = json.loads(json.dumps(results, default=_plain_result))
+
+
+# ---- Count the total number of flares per month and identify the busiest month with its flare count
+print('@@CELL@@')
+df = DATA.copy()
+plt.close('all')
+# Extract the month from the peak_UTC column and count flares per month
+df['month'] = df['peak_UTC'].dt.to_period('M')
+
+# Count flares per month
+monthly_counts = df['month'].value_counts().sort_index()
+
+# Find the busiest month
+busiest_month = monthly_counts.idxmax()
+busiest_month_count = monthly_counts.max()
+
+# Store results
+results["busiest_month"] = str(busiest_month)
+results["busiest_month_count"] = busiest_month_count
+
+# Save plot
+plt.figure(figsize=(10, 6))
+plt.bar(monthly_counts.index.astype(str), monthly_counts.values)
+plt.title("Monthly Number of Solar Flares (2021-2026)")
+plt.xlabel("Month (YYYY-MM)")
+plt.ylabel("Number of Flares")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("/outputs/monthly_flare_counts.png")
+plt.close()
+
+# Print the result
+print(f"Busiest month: {busiest_month}")
+print(f"Number of flares in the busiest month: {busiest_month_count}")
+results = json.loads(json.dumps(results, default=_plain_result))
+
+
+print("@@RESULTS@@" + json.dumps(results))

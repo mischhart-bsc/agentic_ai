@@ -1,0 +1,2 @@
+unverified: Create a plot showing the number of flares per month over time
+unverified: Show the distribution of the solar orbiter's high precision position (X and Y) at the time of flares, using a logarithmic scale to highlight the spread of values. Columns: hpc_x_solo, hpc_y_solo.

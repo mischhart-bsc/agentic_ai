@@ -1,0 +1,67 @@
+{
+  "explorer": {
+    "analyses": [
+      {
+        "columns": [
+          "hpc_x_solo",
+          "hpc_y_solo"
+        ],
+        "goal": "Show the distribution of the solar orbiter's position in the heliocentric coordinate system, using a logarithmic scale to reveal the spread of positions across the solar disk.",
+        "kind": "distribution",
+        "title": "Distribution of Solar Orbiter Heliocentric Position"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Show how the strength of flares (GOES class) relates to their estimated flux, and print the rank correlation to assess the strength of this relationship.",
+        "kind": "relationship",
+        "title": "Relationship between Flare Strength and Flux"
+      },
+      {
+        "columns": [
+          "visible_from_earth",
+          "goes_estimated_mean_flux"
+        ],
+        "goal": "Compare the mean flux of flares that are visible from Earth versus those that are not, to understand observational bias.",
+        "kind": "comparison",
+        "title": "Flux of Flares Visible from Earth"
+      },
+      {
+        "columns": [
+          "goes_estimated_mean_class"
+        ],
+        "goal": "Show how many flares are missing per column with missing values, to assess data quality and potential gaps in observations.",
+        "kind": "data quality",
+        "title": "Data Quality: Missing Values by Column"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "title": "Data Quality: Missing Values by Column",
+      "goal": "Show how many flares are missing per column with missing values, to assess data quality and potential gaps in observations. Columns: goes_estimated_mean_class.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Distribution of Solar Orbiter Heliocentric Position",
+      "goal": "Show the distribution of the solar orbiter's position in the heliocentric coordinate system, using a logarithmic scale to reveal the spread of positions across the solar disk. Columns: hpc_x_solo, hpc_y_solo.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Relationship between Flare Strength and Flux",
+      "goal": "Show how the strength of flares (GOES class) relates to their estimated flux, and print the rank correlation to assess the strength of this relationship. Columns: goes_estimated_mean_class, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    },
+    {
+      "title": "Flux of Flares Visible from Earth",
+      "goal": "Compare the mean flux of flares that are visible from Earth versus those that are not, to understand observational bias. Columns: visible_from_earth, goes_estimated_mean_flux.",
+      "results": [],
+      "eda": true
+    }
+  ]
+}

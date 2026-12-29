@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show the distribution of flare strength (by GOES class) and its relationship to the 4-10 keV X-ray count intensity, to reveal how flare magnitude correlates with the observed X-ray signal in the general energy band.",
+    "question": "How does the intensity of flares in the 4-10 keV band relate to their estimated GOES class?",
+    "title": "Flare Strength vs. 4-10 keV Intensity",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. 4-10 keV Intensity",
+      "question": "How does the intensity of flares in the 4-10 keV band relate to their estimated GOES class?",
+      "kind": "relationship",
+      "goal": "Show the distribution of flare strength (by GOES class) and its relationship to the 4-10 keV X-ray count intensity, to reveal how flare magnitude correlates with the observed X-ray signal in the general energy band. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flare positions in the solar disk (as seen from Solar Orbiter) between flares visible from Earth and those not visible, to identify if certain solar regions are more prone to flares that can be observed from Earth.",
+    "question": "Are flares occurring more frequently on Earth-facing or far-side solar regions?",
+    "title": "Position Distribution by Visibility",
+    "refused": "",
+    "job": {
+      "title": "Position Distribution by Visibility",
+      "question": "Are flares occurring more frequently on Earth-facing or far-side solar regions?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare positions in the solar disk (as seen from Solar Orbiter) between flares visible from Earth and those not visible, to identify if certain solar regions are more prone to flares that can be observed from Earth.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether orbital position influences the accuracy or magnitude of GOES-equivalent class estimates.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the strength of detected flares?",
+    "title": "Flare Strength by Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the strength of detected flares?",
+      "kind": "relationship",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether orbital position influences the accuracy or magnitude of GOES-equivalent class estimates. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,94 @@
+
+import sys as _sys2
+
+
+def _plot_problems(fig, data):
+    import re
+    import numpy as np
+
+    def values(v):
+        v = np.asarray(v, dtype=float).ravel()
+        return v[np.isfinite(v)]
+
+    found = []
+    for ax in fig.axes:
+        labels = []
+        if ax.get_label() == "<colorbar>" or ax.images or ax.tables:
+            continue
+        series, same = [], []
+        for line in ax.lines:
+            x = [str(v) for v in np.asarray(line.get_xdata(orig=True)).ravel()]
+            labels.append(x)
+        labels.append([t.get_text() for t in ax.get_xticklabels()] if ax.patches else [])
+        drawn = [line.get_ydata() for line in ax.lines] + ([[p.get_height() for p in ax.patches if hasattr(p, "get_height")]]
+                                                           if ax.patches else [])
+        for y in drawn[:3]:
+            try:
+                if 3 <= len(y) <= 100:
+                    data.append([round(float(v), 4) for v in y])
+            except (TypeError, ValueError):
+                pass
+        for x in labels:
+            when = [tuple(int(p) for p in re.split(r"[-T ]", v)[:3] if p.isdigit()) for v in x if re.match(r"\d{4}-\d{1,2}", v)]
+            if len(when) >= 3 and any(b < a for a, b in zip(when, when[1:])):
+                found.append("the time axis is not in the right order, for example " + ", ".join(x[:4]) + ": sort by date")
+                break
+        for line in ax.lines:
+            if len(line.get_ydata()) >= 3:
+                series.append([values(line.get_ydata())])
+        bars = [p for p in ax.patches if hasattr(p, "get_height")]
+        if len(bars) >= 3:                      # upright or lying bars: one of the two sides carries the data
+            series.append([values([p.get_height() for p in bars]), values([p.get_width() for p in bars])])
+        for c in ax.collections:
+            xy = np.asarray(c.get_offsets(), dtype=float)
+            if len(xy) >= 3:
+                series.append([values(xy[:, 1]), values(xy[:, 0])])
+                same.append(bool(np.allclose(xy[:, 0], xy[:, 1], equal_nan=True)))
+        if not (ax.lines or ax.patches or ax.collections):
+            found.append("a part of the figure shows no data")
+        elif series and all(all(len(v) == 0 for v in s) for s in series):
+            found.append("it shows no valid values")
+        elif series and all(all(len(v) == 0 or v.min() == v.max() for v in s) for s in series):
+            found.append(f"all plotted values are the same ({series[0][0][0] if len(series[0][0]) else 'none'}), "
+                         "the data was probably lost before plotting")
+        elif same and all(same) and not ax.lines:
+            found.append("x and y are the same values")
+        else:                                   # where the data lies on the x axis (0 = left edge, 1 = right edge)
+            xs = [np.asarray(line.get_xydata(), dtype=float) for line in ax.lines if len(line.get_xydata()) >= 3]
+            xs += [np.asarray(c.get_offsets(), dtype=float) for c in ax.collections if len(c.get_offsets()) >= 3]
+            if len(bars) >= 3:
+                xs.append(np.array([[p.get_x() + side * p.get_width(), p.get_y()] for p in bars for side in (0, 1)]))
+            if xs:
+                ax.get_xlim(), ax.get_ylim()    # matplotlib computes the limits only when they are asked for
+                on_axis = (ax.transData + ax.transAxes.inverted()).transform(np.vstack(xs))[:, 0]
+                on_axis = np.clip(on_axis[np.isfinite(on_axis)], 0, 1)
+                share = on_axis.max() - on_axis.min() if len(on_axis) else 1
+                if share < 0.1:
+                    found.append(f"the data fills only {share:.1%} of the x axis, so the plot looks empty: the tick positions or axis "
+                                 "limits do not fit the data (bars drawn by pandas are at the positions 0, 1, 2, ...)")
+    return found
+
+
+def _install():
+    from matplotlib.figure import Figure
+    save, used = Figure.savefig, {}
+
+    def savefig(self, fname, *args, **kwargs):
+        stem, dot, end = str(fname).rpartition(".")
+        n = used[str(fname)] = used.get(str(fname), 0) + 1
+        if dot and n > 1:                       # a later job used the same name: keep both plots
+            fname = f"{stem}_{n}.{end}"
+        try:
+            data = []
+            found = _plot_problems(self, data)
+            print(f"@@DATA@@{str(fname).split('/')[-1]}|{data}", file=_sys2.stderr)
+            for problem in found:
+                print(f"@@PLOT@@{str(fname).split('/')[-1]}|{problem}", file=_sys2.stderr)
+        except Exception:
+            pass                                # the check must never break a plot
+        return save(self, fname, *args, **kwargs)
+
+    Figure.savefig = savefig
+
+
+_install()

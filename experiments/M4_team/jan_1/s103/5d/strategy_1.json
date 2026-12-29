@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of flare strength classes (M/X vs. weaker) and show how the median 4-10 keV count rate varies across these classes to reveal the intensity trend within each class over time.",
+    "question": "What is the typical intensity of strong flares (M/X-class) compared to weaker flares, and does intensity differ between classes within the strong category?",
+    "title": "Intensity Distribution by Flare Strength Class",
+    "refused": "",
+    "job": {
+      "title": "Intensity Distribution by Flare Strength Class",
+      "question": "What is the typical intensity of strong flares (M/X-class) compared to weaker flares, and does intensity differ between classes within the strong category?",
+      "kind": "comparison",
+      "goal": "Compute the distribution of flare strength classes (M/X vs. weaker) and show how the median 4-10 keV count rate varies across these classes to reveal the intensity trend within each class over time. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Plot the average GOES class by heliographic longitude bin to identify if strong flares are more likely to occur at specific solar longitudes, such as near disk center or in active regions.",
+    "question": "Are strong flares more common at certain solar longitudes, such as near the solar disk center or in active regions?",
+    "title": "Flare Strength by Solar Longitude",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Longitude",
+      "question": "Are strong flares more common at certain solar longitudes, such as near the solar disk center or in active regions?",
+      "kind": "comparison",
+      "goal": "Plot the average GOES class by heliographic longitude bin to identify if strong flares are more likely to occur at specific solar longitudes, such as near disk center or in active regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Show how the estimated GOES flux varies with Solar Orbiter's distance from the Sun, to assess whether observational perspective affects the measured flare strength.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the measured strength of flares, and if so, how?",
+    "title": "Flare Flux vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Flux vs. Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the measured strength of flares, and if so, how?",
+      "kind": "relationship",
+      "goal": "Show how the estimated GOES flux varies with Solar Orbiter's distance from the Sun, to assess whether observational perspective affects the measured flare strength.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,59 @@
+
+import sys as _sys2
+
+
+def _plot_problems(fig):
+    import numpy as np
+
+    def values(v):
+        v = np.asarray(v, dtype=float).ravel()
+        return v[np.isfinite(v)]
+
+    found = []
+    for ax in fig.axes:
+        if ax.get_label() == "<colorbar>" or ax.images or ax.tables:
+            continue
+        series, same = [], []
+        for line in ax.lines:
+            if len(line.get_ydata()) >= 3:
+                series.append([values(line.get_ydata())])
+        bars = [p for p in ax.patches if hasattr(p, "get_height")]
+        if len(bars) >= 3:                      # upright or lying bars: one of the two sides carries the data
+            series.append([values([p.get_height() for p in bars]), values([p.get_width() for p in bars])])
+        for c in ax.collections:
+            xy = np.asarray(c.get_offsets(), dtype=float)
+            if len(xy) >= 3:
+                series.append([values(xy[:, 1]), values(xy[:, 0])])
+                same.append(bool(np.allclose(xy[:, 0], xy[:, 1], equal_nan=True)))
+        if not (ax.lines or ax.patches or ax.collections):
+            found.append("a part of the figure shows no data")
+        elif series and all(all(len(v) == 0 for v in s) for s in series):
+            found.append("it shows no valid values")
+        elif series and all(all(len(v) == 0 or v.min() == v.max() for v in s) for s in series):
+            found.append(f"all plotted values are the same ({series[0][0][0] if len(series[0][0]) else 'none'}), "
+                         "the data was probably lost before plotting")
+        elif same and all(same) and not ax.lines:
+            found.append("x and y are the same values")
+    return found
+
+
+def _install():
+    from matplotlib.figure import Figure
+    save, used = Figure.savefig, {}
+
+    def savefig(self, fname, *args, **kwargs):
+        stem, dot, end = str(fname).rpartition(".")
+        n = used[str(fname)] = used.get(str(fname), 0) + 1
+        if dot and n > 1:                       # a later job used the same name: keep both plots
+            fname = f"{stem}_{n}.{end}"
+        try:
+            for problem in _plot_problems(self):
+                print(f"@@PLOT@@{str(fname).split('/')[-1]}|{problem}", file=_sys2.stderr)
+        except Exception:
+            pass                                # the check must never break a plot
+        return save(self, fname, *args, **kwargs)
+
+    Figure.savefig = savefig
+
+
+_install()

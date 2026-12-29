@@ -1,0 +1,81 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares are consistently associated with higher energy emissions.",
+    "question": "Are strong flares (M/X class) consistently associated with higher 4-10 keV count rates, indicating more intense X-ray emission?",
+    "title": "Energy Output by Flare Strength",
+    "refused": "",
+    "job": {
+      "title": "Energy Output by Flare Strength",
+      "question": "Are strong flares (M/X class) consistently associated with higher 4-10 keV count rates, indicating more intense X-ray emission?",
+      "kind": "comparison",
+      "goal": "Show how the median 4-10 keV count rate varies by the estimated GOES class of the flare, to reveal whether stronger flares are consistently associated with higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_flux"
+    ],
+    "goal": "Plot the average GOES-equivalent flux against Solar Orbiter's distance from the Sun to see if observations are systematically less accurate or weaker as the spacecraft moves farther away.",
+    "question": "Does the distance of Solar Orbiter from the Sun affect the measured flux of flares, potentially introducing systematic measurement bias?",
+    "title": "Flux vs. Solar Orbiter Distance",
+    "refused": "",
+    "job": {
+      "title": "Flux vs. Solar Orbiter Distance",
+      "question": "Does the distance of Solar Orbiter from the Sun affect the measured flux of flares, potentially introducing systematic measurement bias?",
+      "kind": "relationship",
+      "goal": "Plot the average GOES-equivalent flux against Solar Orbiter's distance from the Sun to see if observations are systematically less accurate or weaker as the spacecraft moves farther away.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_flux"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the distribution of flare strength (GOES class) between flares visible from Earth and those on the far side of the Sun, to assess if Earth-facing flares are more likely to be strong.",
+    "question": "Are flares on the Earth-facing side of the Sun more likely to be strong than those on the far side, suggesting a bias in observed flare strength?",
+    "title": "Flare Strength by Visibility from Earth",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "solo_position_AU_distance",
+      "hgs_lon"
+    ],
+    "goal": "Compute the distribution of flare strength across different heliographic longitudes, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies systematically with solar longitude and spacecraft position.",
+    "question": "Does the strength of solar flares depend on the solar longitude (heliographic longitude) and the distance of the Solar Orbiter from the Sun?",
+    "title": "Flare Strength by Solar Longitude and Spacecraft Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength by Solar Longitude and Spacecraft Distance",
+      "question": "Does the strength of solar flares depend on the solar longitude (heliographic longitude) and the distance of the Solar Orbiter from the Sun?",
+      "kind": "relationship",
+      "goal": "Compute the distribution of flare strength across different heliographic longitudes, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies systematically with solar longitude and spacecraft position. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "solo_position_AU_distance",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]
