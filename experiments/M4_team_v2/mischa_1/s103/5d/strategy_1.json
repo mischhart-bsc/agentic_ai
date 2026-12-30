@@ -1,0 +1,68 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show how the distribution of flare classes changes over time, and how they relate to the 4-10 keV count rate, to reveal if stronger flares are systematically more energetic in the X-ray band.",
+    "question": "Are stronger flares (as defined by GOES class) consistently associated with higher 4-10 keV count rates, and does this relationship vary by year?",
+    "title": "Flare Strength vs. X-ray Energy in 4-10 keV",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength vs. X-ray Energy in 4-10 keV",
+      "question": "Are stronger flares (as defined by GOES class) consistently associated with higher 4-10 keV count rates, and does this relationship vary by year?",
+      "kind": "comparison",
+      "goal": "Show how the distribution of flare classes changes over time, and how they relate to the 4-10 keV count rate, to reveal if stronger flares are systematically more energetic in the X-ray band. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "visible_from_earth"
+    ],
+    "goal": "Compare the distribution of flare positions on the solar disk (in arcseconds) between events visible from Earth and those not, to understand how flare location affects observability.",
+    "question": "Do flares occurring on the far side of the Sun (not visible from Earth) differ in position from those observed from Earth?",
+    "title": "Position of Flares: Far Side vs. Earth-Facing",
+    "refused": "",
+    "job": {
+      "title": "Position of Flares: Far Side vs. Earth-Facing",
+      "question": "Do flares occurring on the far side of the Sun (not visible from Earth) differ in position from those observed from Earth?",
+      "kind": "comparison",
+      "goal": "Compare the distribution of flare positions on the solar disk (in arcseconds) between events visible from Earth and those not, to understand how flare location affects observability.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "visible_from_earth"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether observation distance introduces bias in measurements.",
+    "question": "Does the distance of Solar Orbiter from the Sun influence the estimated strength of solar flares, especially in strong classes?",
+    "title": "Flare Strength at Varying Orbital Distances",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength at Varying Orbital Distances",
+      "question": "Does the distance of Solar Orbiter from the Sun influence the estimated strength of solar flares, especially in strong classes?",
+      "kind": "comparison",
+      "goal": "Examine how the distance of Solar Orbiter from the Sun affects the estimated strength of flares, to assess whether observation distance introduces bias in measurements. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]
