@@ -1,0 +1,61 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Examine whether strong flares (M/X class) show a significantly higher median 4-10 keV emission compared to weaker flares, and whether this gap increases at greater Solar Orbiter distances from the Sun.",
+    "question": "Do strong flares (M/X class) consistently have much higher 4-10 keV emissions than weaker flares, and does this difference grow as Solar Orbiter moves farther from the Sun?",
+    "title": "Strength of Flares and 4-10 keV Emission by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hpc_x_solo",
+      "solo_position_AU_distance",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Check whether flares occurring on the far side of the Sun (as seen from Earth) are more likely to be strong, and whether their position and strength vary with Solar Orbiter's distance from the Sun.",
+    "question": "Are far-side flares (visible_from_earth = False) more likely to be strong (M/X class), and does this pattern depend on Solar Orbiter's distance from the Sun?",
+    "title": "Flare Strength and Position on Far Side of Sun by Distance from Sun",
+    "refused": "",
+    "job": {
+      "title": "Flare Strength and Position on Far Side of Sun by Distance from Sun",
+      "question": "Are far-side flares (visible_from_earth = False) more likely to be strong (M/X class), and does this pattern depend on Solar Orbiter's distance from the Sun?",
+      "kind": "comparison",
+      "goal": "Check whether flares occurring on the far side of the Sun (as seen from Earth) are more likely to be strong, and whether their position and strength vary with Solar Orbiter's distance from the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hpc_x_solo",
+        "solo_position_AU_distance",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "hpc_x_solo",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median 4-10 keV emission for each GOES class, stratified by Solar Orbiter's distance from the Sun, to assess whether the relationship between flare strength and X-ray emission varies with the spacecraft's position relative to the Sun.",
+    "question": "Does the strength of flares (as measured by GOES class) show a consistent relationship with 4-10 keV emission, and does this relationship differ depending on Solar Orbiter's distance from the Sun, particularly for flares occurring on the far side of the Sun?",
+    "title": "Flare Strength and X-Ray Emission by GOES Class and Solar Orbiter Distance",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the median 4-10 keV emission for each GOES class (M/X vs non-M/X) across different distances from the Sun, and compare how the distribution of X-ray emission shifts with distance for strong vs weak flares.",
+    "question": "Do strong flares (M/X class) show a systematically higher 4-10 keV emission than weak flares at different distances from the Sun, and does this difference vary with Solar Orbiter's distance from the Sun?",
+    "title": "Strength of Flares and X-Ray Emission by GOES Class at Varying Distances from the Sun",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  }
+]

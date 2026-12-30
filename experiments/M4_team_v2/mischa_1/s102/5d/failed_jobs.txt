@@ -1,0 +1,2 @@
+unverified: Check whether flares occurring on the far side of the Sun (as seen from Earth) are more likely to be strong, and whether their position and strength vary with Solar Orbiter's distance from the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.

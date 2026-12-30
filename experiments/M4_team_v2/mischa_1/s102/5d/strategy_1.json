@@ -1,0 +1,81 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Show the distribution of flare strength classes (M/X vs. lower) and their relationship to the 4-10 keV count rate, to reveal whether stronger flares are consistently associated with higher X-ray emissions.",
+    "question": "Are strong flares (M/X class) consistently accompanied by higher 4-10 keV X-ray emission levels compared to weaker flares?",
+    "title": "Flare strength vs. 4-10 keV emission",
+    "refused": "",
+    "job": {
+      "title": "Flare strength vs. 4-10 keV emission",
+      "question": "Are strong flares (M/X class) consistently accompanied by higher 4-10 keV X-ray emission levels compared to weaker flares?",
+      "kind": "comparison",
+      "goal": "Show the distribution of flare strength classes (M/X vs. lower) and their relationship to the 4-10 keV count rate, to reveal whether stronger flares are consistently associated with higher X-ray emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "solo_position_AU_distance",
+      "hpc_x_solo"
+    ],
+    "goal": "Plot the distribution of flare positions (hpc_x_solo) across different Solar Orbiter distances (solo_position_AU_distance) to see if flares at greater distances are more likely to occur at specific disk positions.",
+    "question": "Does the position of flares on the Sun vary with Solar Orbiter's distance from the Sun?",
+    "title": "Flare location by Solar Orbiter distance",
+    "refused": "",
+    "job": {
+      "title": "Flare location by Solar Orbiter distance",
+      "question": "Does the position of flares on the Sun vary with Solar Orbiter's distance from the Sun?",
+      "kind": "relationship",
+      "goal": "Plot the distribution of flare positions (hpc_x_solo) across different Solar Orbiter distances (solo_position_AU_distance) to see if flares at greater distances are more likely to occur at specific disk positions.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "solo_position_AU_distance",
+        "hpc_x_solo"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "visible_from_earth",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Compare the share of strong flares (M/X) between flares visible from Earth and those not visible (far-side flares), to assess whether Earth-facing flares are more or less likely to be strong.",
+    "question": "Are strong flares more common on the Earth-facing side of the Sun than on the far side?",
+    "title": "Strong flares on Earth-facing vs. far-side Sun",
+    "refused": "it needs a goal and at least one numeric column",
+    "job": null
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "solo_position_AU_distance"
+    ],
+    "goal": "Compute the average 4-10 keV emission for each GOES class group, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies with spacecraft position relative to the Sun.",
+    "question": "Does the strength of flares (as measured by GOES class) correlate with 4-10 keV emission, and does this relationship differ depending on Solar Orbiter's distance from the Sun?",
+    "title": "Flare Intensity by Spacecraft Distance",
+    "refused": "",
+    "job": {
+      "title": "Flare Intensity by Spacecraft Distance",
+      "question": "Does the strength of flares (as measured by GOES class) correlate with 4-10 keV emission, and does this relationship differ depending on Solar Orbiter's distance from the Sun?",
+      "kind": "relationship",
+      "goal": "Compute the average 4-10 keV emission for each GOES class group, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies with spacecraft position relative to the Sun. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.\nPlot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.",
+      "columns": [
+        "goes_estimated_mean_flux",
+        "4-10 keV",
+        "solo_position_AU_distance"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]

@@ -1,0 +1,98 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+number of months: 61
+flares per month (61 entries):
+  largest: 2024-09 (1724), smallest: 2021-02 (6)
+count in busiest month: 1724
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+flares_per_year (6 entries):
+  2021: 694
+  2022: 4787
+  2023: 6469
+  2024: 12330
+  2025: 7662
+  2026: 1134
+  largest: 2024 (12330), smallest: 2021 (694)
+  the largest is 17.8 times the smallest: a large difference
+n_strong: 1637
+pct_strong_per_year (6 entries):
+  2021: 4.179
+  2022: 5.16
+  2023: 5.395
+  2024: 5.158
+  2025: 3.863
+  2026: 7.055
+  largest: 2026 (7.055), smallest: 2025 (3.863)
+  the largest is 1.83 times the smallest: a moderate difference
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show the distribution of flare strength (GOES class) across the 4-10 keV X-ray count intensity to reveal whether stronger flares are consistently associated with higher energy emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+distribution_by_strength, count (2 entries):
+  strong: 1637
+  other: 31439
+  the largest is 19.2 times the smallest: a large difference
+distribution_by_strength, median_4to10_kev (2 entries):
+  strong: 253951
+  other: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Plot the distribution of flare positions (in arcseconds) as a function of Solar Orbiter's distance from the Sun to assess whether flares at greater distances are more or less likely to occur at specific positions.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_distance_position: -0.03222 (no relationship)
+median_position_by_distance_quartile (4 entries):
+  (0.292, 0.447]: 301.1
+  (0.447, 0.693]: 147.9
+  (0.693, 0.872]: -272.1
+  (0.872, 1.015]: -66.43
+  largest: (0.292, 0.447] (301.1), smallest: (0.693, 0.872] (-272.1)
+
+Compare the average GOES flux of flares visible from Earth versus those on the far side, to determine if Earth-facing flares exhibit higher energy levels.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_flux_by_visibility (2 entries):
+  visible_from_earth: 1e-06
+  far_side: 1e-06
+  the largest is 1 times the smallest: hardly any difference
+count_by_visibility (2 entries):
+  visible_from_earth: 15585
+  far_side: 15015
+  the largest is 1.04 times the smallest: hardly any difference
+
+Examine whether flares in different heliographic longitudes are more or less likely to be strong (M/X class), to determine if flare strength is concentrated in certain solar longitudinal regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_flux_by_group, strong (5 entries):
+  4-10 keV: 253951
+  10-15 keV: 31743
+  15-25 keV: 4351
+  25-50 keV: 1087
+  50-84 keV: 431
+  largest: 4-10 keV (253951), smallest: 50-84 keV (431)
+  the largest is 589 times the smallest: a large difference
+median_flux_by_group, other (5 entries):
+  4-10 keV: 2943
+  10-15 keV: 335
+  15-25 keV: 99
+  25-50 keV: 735
+  50-84 keV: 367
+  largest: 4-10 keV (2943), smallest: 15-25 keV (99)
+  the largest is 29.7 times the smallest: a large difference
+
+Compute the median 4-10 keV intensity and its distribution across heliographic longitudes, grouped by GOES class, to explore whether strong flares occur more frequently or are more intense in specific solar longitudinal regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+median_4_10_kev_by_class, strong (40 entries):
+  largest: X12 (15995187), smallest: M1 (102399)
+median_4_10_kev_by_class, other (40 entries):
+  largest: C10 (77823), smallest: B3 (1215)
+count_per_class, strong (40 entries):
+  largest: M1 (513), smallest: X10 (1)
+count_per_class, other (40 entries):
+  largest: C1 (5801), smallest: C10 (83)
+

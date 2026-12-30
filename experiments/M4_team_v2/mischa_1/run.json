@@ -1,0 +1,21 @@
+{
+  "person": "mischa",
+  "base_run": null,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "model_digest": "8b939f12b0f9",
+  "llm_max_seconds": 600,
+  "git_commit": "7e62d10",
+  "git_dirty": false,
+  "machine": "Surface-Mischa (Windows, 12 CPUs)",
+  "ollama_url": "http://localhost:11434/v1",
+  "docker_image": "agai-sandbox:py312",
+  "started": "2026-12-30T13:44:28",
+  "finished": null,
+  "status": "running"
+}

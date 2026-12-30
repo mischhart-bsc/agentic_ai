@@ -1,0 +1,51 @@
+Count the flares per calendar month (by `start_UTC`) and find the busiest month.
+
+
+Count all flares and the strong flares per calendar year, for every year in the data.
+
+
+Decide from results["pct_strong_per_year"] whether the share of strong flares rises from each year to the next.
+
+
+Draw a line plot of the Series `monthly` (index: month as text, values: number of flares) with a tick label every 6 months.
+
+
+Draw a bar plot of the Series `share` (index: year as text, values: percent of strong flares) for all years.
+
+
+Show the distribution of flare strength classes (M/X vs. lower) and their relationship to the 4-10 keV count rate, to reveal whether stronger flares are consistently associated with higher X-ray emissions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+flare_strength_distribution, flare_count (2 entries):
+  strong: 1637
+  non-strong: 31439
+  the largest is 19.2 times the smallest: a large difference
+flare_strength_distribution, median_4_10_kev (2 entries):
+  strong: 253951
+  non-strong: 2943
+  the largest is 86.3 times the smallest: a large difference
+
+Plot the distribution of flare positions (hpc_x_solo) across different Solar Orbiter distances (solo_position_AU_distance) to see if flares at greater distances are more likely to occur at specific disk positions.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+rank_correlation_hpc_x_solo_vs_distance: -0.03222 (no relationship)
+median_hpc_x_solo_by_distance_quartile (4 entries):
+  0: 270.8
+  1: 165.7
+  2: -262.2
+  3: -71.59
+  largest: 0 (270.8), smallest: 2 (-262.2)
+
+Compute the average 4-10 keV emission for each GOES class group, stratified by Solar Orbiter's distance from the Sun, to identify whether flare intensity varies with spacecraft position relative to the Sun. Use the numeric column goes_estimated_mean_flux instead of goes_estimated_mean_class.
+Plot: a scatter plot of all rows with small points; a logarithmic axis for a quantity that spans several powers of ten. Numbers: rank_correlation(df[first column], df[second column]) (this function is already there), and the median of the second column in four equally large groups (pd.qcut) of the first column.
+median_flux_by_distance_group (4 entries):
+  0: 6.212e-07
+  1: 9.121e-07
+  2: 1.154e-06
+  3: 1.462e-06
+  largest: 3 (1.462e-06), smallest: 0 (6.212e-07)
+  the largest is 2.35 times the smallest: a large difference
+rank_correlation_distance_flux: 0.4384 (moderate relationship)
+
+Check whether flares occurring on the far side of the Sun (as seen from Earth) are more likely to be strong, and whether their position and strength vary with Solar Orbiter's distance from the Sun. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.
+Plot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.
+
+

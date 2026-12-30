@@ -1,0 +1,59 @@
+[
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV"
+    ],
+    "goal": "Compute the distribution of 4-10 keV intensity across GOES classes to identify whether there is a consistent, monotonic relationship between flare strength and X-ray emission intensity.",
+    "question": "Is there a systematic increase in 4-10 keV intensity as the GOES class increases from B to X, indicating a clear energy-observed relationship?",
+    "title": "Energy-Intensity Relationship by GOES Class",
+    "refused": "these quantities were already analysed together",
+    "job": null
+  },
+  {
+    "columns": [
+      "hgs_lon",
+      "goes_estimated_mean_class"
+    ],
+    "goal": "Examine whether flares in different heliographic longitudes are more or less likely to be strong (M/X class), to determine if flare strength is concentrated in certain solar longitudinal regions.",
+    "question": "Do strong flares (M/X class) occur more frequently in specific heliographic longitude zones than in others?",
+    "title": "Spatial Distribution of Strong Flares by Longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial Distribution of Strong Flares by Longitude",
+      "question": "Do strong flares (M/X class) occur more frequently in specific heliographic longitude zones than in others?",
+      "kind": "comparison",
+      "goal": "Examine whether flares in different heliographic longitudes are more or less likely to be strong (M/X class), to determine if flare strength is concentrated in certain solar longitudinal regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "hgs_lon",
+        "goes_estimated_mean_class"
+      ],
+      "results": [],
+      "eda": true
+    }
+  },
+  {
+    "columns": [
+      "goes_estimated_mean_class",
+      "4-10 keV",
+      "hgs_lon"
+    ],
+    "goal": "Compute the median 4-10 keV intensity and its distribution across heliographic longitudes, grouped by GOES class, to explore whether strong flares occur more frequently or are more intense in specific solar longitudinal regions.",
+    "question": "Do strong flares (M/X class) exhibit a spatial bias in heliographic longitude, and does this bias vary by GOES class intensity?",
+    "title": "Spatial Bias of Strong Flares by GOES Class and Longitude",
+    "refused": "",
+    "job": {
+      "title": "Spatial Bias of Strong Flares by GOES Class and Longitude",
+      "question": "Do strong flares (M/X class) exhibit a spatial bias in heliographic longitude, and does this bias vary by GOES class intensity?",
+      "kind": "comparison",
+      "goal": "Compute the median 4-10 keV intensity and its distribution across heliographic longitudes, grouped by GOES class, to explore whether strong flares occur more frequently or are more intense in specific solar longitudinal regions. Use two groups: strong flares (goes_estimated_mean_class starts with M or X) and all other flares.\nPlot: one bar or box per group. Numbers: how many flares each group has, and the median of the quantity in each group, each as one Series with the group names as index.",
+      "columns": [
+        "goes_estimated_mean_class",
+        "4-10 keV",
+        "hgs_lon"
+      ],
+      "results": [],
+      "eda": true
+    }
+  }
+]
