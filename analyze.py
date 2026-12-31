@@ -26,7 +26,7 @@ Writes:
   results/conditions.csv                one row per condition: mean of the run means, sd between runs, paired delta
   results/figures/*.png                 the figures of src/figures.py (score per level, transitions, funnel, facts, cost)
   PERFORMANCE_LOG.md                    one row per experiment: what changed, funnel, facts, cost, conditions
-  results/comparison_<base run>.html    table seed x level, transitions vs. v1, means and cost per level
+  results/evaluation.html               overview of every run of every computer, with the judges (tools/evaluation_html.py)
 
 Step 3 (tool conditions, level 3a/3b): a tool run writes new code, so it has no base run. It is compared with the run
 of its reference condition (condition.json "compare_with", e.g. B4_strong) by the same person, or the latest one;
@@ -848,6 +848,8 @@ if __name__ == "__main__":
     figure_paths = build_all(RESULTS_DIR / "figures", conds, runs, order)
     print(f"{len(figure_paths)} figures -> {RESULTS_DIR / 'figures'}")
     print(f"performance log -> {write_performance_log(manifests, rows, figure_paths)}")
+    from tools.evaluation_html import summary          # all runs of all computers, from the tables written above
+    summary()
     if args.details:
         print_details(rows)
 

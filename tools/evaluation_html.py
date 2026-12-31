@@ -5,7 +5,8 @@ Run:  python tools/evaluation_html.py rating        10 reports without names, to
       python tools/evaluation_html.py claude-packet <new folder>   anonymous reports and plots for Claude as second rater
       python tools/evaluation_html.py claude-merge <ratings.csv>  the answers of Claude -> results/claude_scores.csv
       python tools/evaluation_html.py claude-code-packet <new folder>, claude-code-merge <ratings.csv>   the same for the code
-      python tools/evaluation_html.py summary       the overview: results/evaluation.html (from results/, judge.json and ratings)
+      python tools/evaluation_html.py summary       the overview: results/evaluation.html (from results/, judge.json and ratings);
+                                                    `python analyze.py` also writes it, after refreshing results/*.csv
 "rating" writes results/rating.html and results/rating_key.txt (which letter is which run: open it only after rating).
 The page offers the ratings as human_scores.csv, in the format `python analyze.py --agreement` reads.
 """
@@ -28,7 +29,7 @@ from src.metrics import SCORE_WEIGHTS  # noqa: E402
 from src.judge_code import RUBRIC as CODE, build_messages as code_messages  # noqa: E402
 from src.report_html import CSS, _figures  # noqa: E402
 
-PERSON = "vanessa"              # all reports from one machine
+PERSON = "vanessa"              # the judged and rated reports come from one machine; scores and cost use the runs of ALL computers
 SAMPLE = {"B4_strong": 2, "R3_2c": 1, "T2_3b": 1, "P3_steps": 2, "M2_manager": 2, "M4_team_v2": 1, "S1_single_v2": 1}
 PICK_SEED = 7                   # fixed: the same 10 reports and the same order for everybody who rates
 
@@ -287,8 +288,9 @@ def mean(values):
 
 
 def failed_executions(condition):
-    """'failed/all (share)' script executions of one system, from the traces."""
-    events = [json.loads(line) for f in config.EXPERIMENTS_DIR.glob(f"{condition}/{PERSON}_1/s*/trace.jsonl")
+    """'failed/all (share)' script executions of one system over all computers, from the traces of the finished seeds."""
+    events = [json.loads(line) for f in config.EXPERIMENTS_DIR.glob(f"{condition}/*_[0-9]*/s*/trace.jsonl")
+              if any(f.parent.glob("*/result.json"))
               for line in f.read_text(encoding="utf-8").splitlines()]
     runs = [e for e in events if e["kind"] == "exec"]
     failed = sum(e["exit_code"] != 0 for e in runs)
@@ -306,7 +308,7 @@ def meaning(text):
 
 def story(runs):
     """The interpretation on the overview. The sentences are written by hand, every number is read from the results."""
-    value = lambda c, key="score": float(runs[f"{c}/{PERSON}_1"][key])                  # noqa: E731
+    value = lambda c, key="score": float(runs[c][key])                                  # noqa: E731
     one = lambda c: f"{value(c):.1f}"                                                   # noqa: E731
     k = lambda c: f"{value(c, 'tokens') / 1000:.0f}k"                                   # noqa: E731
     results = config.ROOT / "results"
@@ -326,22 +328,26 @@ def story(runs):
             f"<li>Better and cheaper than our earlier best system P3 (score {one('P3_steps')}, {k('P3_steps')} tokens).</li>"
             f"<li>As good as the single agent S1 (score {one('S1_single_v2')}), with {share:.0%} of its tokens ({k('S1_single_v2')}).</li>"
             f"<li>The price for the quality: about {value(DECISION, 'tokens') / value('R3_2c', 'tokens'):.0f} times the tokens of the "
-            f"simple reflection R3 (score {one('R3_2c')}, {k('R3_2c')}).</li></ul></div>"),
+            f"simple reflection R3 (score {one('R3_2c')}, {k('R3_2c')}).</li>"
+            f"<li><b>M3 (version 3) scores higher: {one('M3_eda_v3')} with {k('M3_eda_v3')} tokens</b>, but it ran on "
+            f"{runs['M3_eda_v3']['runs']} only, and no judge or human has rated its reports. M4 was built because the summaries of M3 "
+            "leave out the development over the months (still true for version 3). That is half of the research question, and the score "
+            "does not notice it.</li></ul></div>"),
         "errors": meaning("We built each step against an error we had seen: crashes led to reflection and tools, wrong values "
                           "and missing parts to planning and roles."),
         "cost": meaning(
             f"More expensive is not automatically better. M2 (several roles, {k('M2_manager')} tokens) scores {one('M2_manager')}, below "
-            f"P3 with one agent ({one('P3_steps')}): roles alone do not help. The jump to M4 and S1 comes from the much stronger support "
-            "in code. Between those two, the team wins on cost."),
+            f"P3 with one agent ({one('P3_steps')}): roles alone do not help. The jump to M3, M4 and S1 comes with much stronger support "
+            "in code. Between M4 and S1, the team wins on cost."),
         "agreement": meaning(
             "We trust a judge only where it matches the human ratings. Local judge: " + (", ".join(local_ok) or "none")
             + ". Claude: " + (", ".join(claude_ok) or "none") + ". The two complement each other."),
         "machines": meaning(
-            "M4 and S1 give almost the same result on both computers. The earlier systems differ much more, "
-            "so small differences between them prove nothing."),
+            "M4 and S1 give almost the same result on every computer. The earlier systems differ much more, "
+            "so small differences between them prove nothing. A system that ran on one computer only is not confirmed."),
         "fails": (
             "<h2>What still fails</h2><ul>"
-            "<li>M4 still needs retries: about a third of its script runs fail before it succeeds.</li>"
+            "<li>M4 still needs retries: more than a quarter of its script runs fail.</li>"
             "<li>Readability of the M4 plots: Claude finds it only medium. The human ratings do not confirm Claude on this question.</li>"
             f"<li>The score is close to its ceiling and does not look at the plots: {one(DECISION)} does not mean that nothing is wrong.</li>"
             "<li>Much of the quality of M4 comes from code that we wrote, not from the model.</li>"
@@ -355,10 +361,10 @@ NODES = {
     "B4_strong": (3, "B3_shims", True, 3), "R1_2a": (4, "B4_strong", False, 0), "R2_2b": (5, "R1_2a", False, 4),
     "R3_2c": (6, "R2_2b", False, 0), "T1_3a": (7, "B4_strong", True, 0), "T2_3b": (8, "T1_3a", True, 5),
     "P1_plan_text": (9, "T2_3b", True, 6), "P2_plan_json": (10, "P1_plan_text", True, 0), "P3_steps": (11, "P2_plan_json", True, 7),
-    "M1_linear": (12, "P3_steps", False, 0), "M2_manager": (13, "M1_linear", False, 8), "M4_team_v2": (14, "P3_steps", True, 9),
-    "S1_single_v2": (15, None, False, 0),      # comparison, no line
+    "M1_linear": (12, "P3_steps", False, 0), "M2_manager": (13, "M1_linear", False, 8), "M3_eda_v3": (14, "P3_steps", True, 9),
+    "M4_team_v2": (15, "M3_eda_v3", True, 10), "S1_single_v2": (16, None, False, 0),      # comparison, no line
 }
-STEPS = (("Baseline", 0, 3), ("Reflection", 4, 6), ("Tools", 7, 8), ("Planning", 9, 11), ("Multi-agent", 12, 15))
+STEPS = (("Baseline", 0, 3), ("Reflection", 4, 6), ("Tools", 7, 8), ("Planning", 9, 11), ("Multi-agent", 12, 16))
 CHANGES = (   # number, error we saw, what we changed, node before, node after, what followed
     (1, "wrong column names guessed", "column names in the prompt", "B1_original_prompt", "B2_schema", "kept"),
     (2, "pandas and numpy type errors", "small helpers in the sandbox (shims)", "B2_schema", "B3_shims", "kept"),
@@ -368,7 +374,8 @@ CHANGES = (   # number, error we saw, what we changed, node before, node after, 
     (6, "wrong values, missing parts", "a plan in the prompt", "T2_3b", "P1_plan_text", "did not help"),
     (7, "the plan is not followed", "one model call per plan step", "P2_plan_json", "P3_steps", "kept: big gain"),
     (8, "one agent does everything", "roles with a manager", "P3_steps", "M2_manager", "did not help"),
-    (9, "crashes and false sentences remain", "roles with feedback and much more code", "P3_steps", "M4_team_v2", "our system"),
+    (9, "crashes and wrong values remain", "roles with fixed jobs and much more code", "P3_steps", "M3_eda_v3", "kept: big gain"),
+    (10, "summaries leave out the months, weak critic", "feedback between the roles, follow-up questions", "M3_eda_v3", "M4_team_v2", "our system"),
 )
 
 
@@ -404,7 +411,7 @@ def legend():
 
 def path_chart(value):
     """Score (y) along the decisions (x): the chosen path in blue, side branches in grey."""
-    x = lambda column: 62 + column * 58                             # noqa: E731
+    x = lambda column: 62 + column * 54                             # noqa: E731
     y = lambda score: 610 - score * 5.5                             # noqa: E731
     out = ['<svg viewBox="0 0 960 670" role="img" aria-label="Score along our decisions" '
            f'style="width:100%;font:12px system-ui,sans-serif">']
@@ -441,18 +448,50 @@ def path_chart(value):
         out.append("</g>")
     rows = [(n, error, change, f"{value(before):.0f} → {value(after):.0f}", then) for n, error, change, before, after, then in CHANGES]
     return ("<h2>Our path: error, change, score</h2><p class='meta'>Hover over a point for details. Colour: the step of the series. Solid line: the path we built on, dashed: side branches. "
-            "Mean of 5 seeds; small differences prove nothing. T3-T6 (more tools) are left out: no clear gain.</p>"
+            "Mean over the runs of all computers; small differences prove nothing. T3-T6 (more tools) are left out: no clear gain. "
+            "M3 is its last version, which was finished after M4 had been designed from versions 1 and 2.</p>"
             + legend() + "".join(out) + "</svg>" + table(("No.", "Error we saw", "What we changed", "Score", "Result"), rows))
 
 
-# every system with runs of PERSON, in the order of the series; the judges and the ratings cover SAMPLE only
-ALL = ("B1_original_prompt", "B2_schema", "B3_shims", "B4_strong", "R1_2a", "R2_2b", "R3_2c", "T1_3a", "T2_3b", "T3_submit",
-       "T4_d8", "T5_check", "T6_submit_hint", "P1_plan_text", "P2_plan_json", "P3_steps", "M1_linear", "M2_manager",
-       "M4_no_typed", "M4_team_v2", "S1_single_v2")
+# the order of the series; a condition that is not listed here is added at the end, so no run can be missing
+ORDER = ("B1_original_prompt", "B2_schema", "B3_shims", "B4_strong", "R1_2a", "R2_2b", "R3_2c", "T1_3a", "T2_3b", "T3_submit",
+         "T4_d8", "T5_check", "T6_submit_hint", "P1_plan_text", "P2_plan_json", "P3_steps", "M1_linear", "M2_manager",
+         "M3_eda", "M3_eda_v2", "M3_eda_v3", "M4_team", "M4_team_v2", "M4_no_critic", "M4_no_followup", "M4_no_state",
+         "M4_no_verify", "M4_no_typed", "M4_no_reseed", "S1_single", "S1_single_v2")
+COMPUTERS = {"vanessa": "computer 1 (Vanessa)", "jan": "computer 2 (Jan)", "mischa": "computer 3 (Mischa)"}
+SLOW = "mischa"                 # several times slower per model call, so its model time is not averaged with the others
+
+
+def everything(conditions):
+    """Every condition with a result, in the order of the series."""
+    return [c for c in ORDER if c in conditions] + sorted(c for c in conditions if c not in ORDER)
+
+
+def main_versions(conditions):
+    """For the cost charts: without the M4 tests ("no ...") and older versions, whose dots would cover each other."""
+    old = ("M3_eda", "M3_eda_v2", "M4_team", "S1_single")
+    return sorted((c for c in everything(conditions) if c not in old and not c.startswith("M4_no")), key=lambda c: c == DECISION)
 
 
 def label(condition):
-    return "M4 no typed" if condition == "M4_no_typed" else condition.split("_")[0]
+    names = {"M3_eda": "M3 v1", "M3_eda_v2": "M3 v2", "M3_eda_v3": "M3 v3", "M4_team": "M4 v1", "S1_single": "S1 v1"}
+    if condition in names:
+        return names[condition]
+    return condition.replace("_", " ") if condition.startswith("M4_no") else condition.split("_")[0]
+
+
+def load_conditions(runs):
+    """{condition: row}: the mean over the runs of all computers (results/conditions.csv), plus the computers and the model time."""
+    with (config.ROOT / "results" / "conditions.csv").open(encoding="utf-8") as f:
+        rows = {r["condition"]: r for r in csv.DictReader(f)}
+    for c, row in rows.items():
+        own = [r for r in runs.values() if r["condition"] == c]
+        people = sorted({r["person"] for r in own}, key=[*COMPUTERS].index)
+        row["runs"] = f"{len(own)} computer{'s' * (len(own) > 1)}"
+        row["people"] = ", ".join(p.capitalize() for p in people)
+        times = [float(r["llm_seconds"]) for r in own if r["person"] != SLOW and r["llm_seconds"]]
+        row["llm_seconds"] = mean(times) if times else row["llm_seconds"]
+    return rows
 
 
 # cost measure: column in runs.csv -> (low, high, ticks, axis title, "few ...")
@@ -467,7 +506,7 @@ COSTS = {
 def cost_chart(runs, key, bubbles=False):
     """One dot per system: one cost measure (x, logarithmic) against score (y). Top left is good."""
     low, high, ticks, title, few = COSTS[key]
-    most = max(float(runs[f"{c}/{PERSON}_1"]["tokens"]) for c in ALL)
+    most = max(float(runs[c]["tokens"]) for c in main_versions(runs))
     size = lambda tokens: 36 * math.sqrt(tokens / most)        # the AREA of a bubble is proportional to the tokens
     x = lambda cost: 60 + math.log10(cost / low) / math.log10(high / low) * 860             # noqa: E731
     y = lambda score: 600 - score * 5.6                                                     # noqa: E731
@@ -488,13 +527,13 @@ def cost_chart(runs, key, bubbles=False):
             out.append(f'<circle cx="{715 + i * 80}" cy="540" r="{size(tokens):.1f}" fill="none" stroke="#59636e"/>'
                        f'<text x="{715 + i * 80}" y="592" text-anchor="middle" fill="#59636e">{tokens // 1000}k</text>')
     points = {}
-    for c in ALL:
-        row = runs[f"{c}/{PERSON}_1"]
+    for c in main_versions(runs):                               # our system last: on top
+        row = runs[c]
         points[c] = (x(float(row[key])), y(float(row["score"])), row)
     radius = {c: size(float(row["tokens"])) if bubbles else 13 if c == DECISION else 8 for c, (_, _, row) in points.items()}
     taken = [(px - radius[c], py - radius[c], px + radius[c], py + radius[c]) for c, (px, py, _) in points.items()]
     names = []
-    for c in sorted(ALL, key=lambda c: c != DECISION):                                      # our system gets its place first
+    for c in sorted(main_versions(runs), key=lambda c: c != DECISION):                                      # our system gets its place first
         px, py, row = points[c]
         width = len(label(c)) * 8.6
         gaps = [radius[c] + 5, radius[c] + 14, radius[c] + 26]
@@ -505,7 +544,7 @@ def cost_chart(runs, key, bubbles=False):
                                   for left, top, r, bottom in taken)
         tx, ty = next((at for at in places if free(at)), places[0])
         taken.append((tx, ty - 12, tx + width, ty + 3))
-        lines = [f"{c}", f"Score: {float(row['score']):.1f} ± {float(row['score_sd'] or 0):.1f}",
+        lines = [f"{c}", f"Score: {float(row['score']):.1f}", f"Runs: {row['people']} ({row['n']} seeds)",
                  f"Tokens per seed: {float(row['tokens']) / 1000:.1f}k",
                  f"Model time per seed: {float(row['llm_seconds']) / 60:.1f} min", f"Strict facts: {float(row['facts']):.0f} %"]
         tip = escape("\n".join(lines)).replace("\n", "&#10;")
@@ -593,7 +632,7 @@ def matrix_sections(runs, judged, text):
     local = {run: {k: str(v) for k, v in (json.loads(f.read_text(encoding="utf-8")).get("scores") or {}).items()}
              for c in SAMPLE for f in config.EXPERIMENTS_DIR.glob(f"{c}/{PERSON}_1/s*/*/judge.json")
              for run in [f.parent.relative_to(config.EXPERIMENTS_DIR).as_posix()]}
-    value = lambda c, key: f"{float(runs[f'{c}/{PERSON}_1'][key]):.0f}"                          # noqa: E731
+    value = lambda c, key: f"{float(runs[c][key]):.0f}"                                          # noqa: E731
     agree = []
     for c in [*CRITERIA, *PLOTS]:
         cells = [compare(human, local, c) if c in CRITERIA else "cannot (text only)", compare(human, claude, c)]
@@ -626,7 +665,7 @@ def matrix_sections(runs, judged, text):
         plots = [len(list((config.EXPERIMENTS_DIR / run / "outputs").glob("*.png"))) for run in claude if run.startswith(c + "/")]
         claude_rows.append((label(c), f"{mean(plots):.1f}" if plots else "-",
                             *(judge_values(c + "/", claude, n) for n in [*CRITERIA, "plot_answers", "plot_correct", "plot_form"])))
-    end = [(label(c), f"{value(c, 'score')} ± {value(c, 'score_sd')}", *(value(c, key) for key in ("facts", "ran"))) for c in SAMPLE]
+    end = [(label(c), f"{value(c, 'score')} ± {value(c, 'score_sd_seeds')}", *(value(c, key) for key in ("facts", "ran")), runs[c]["people"]) for c in SAMPLE]
     step = [(label(c), value(c, "depth"), failed_executions(c)) for c in SAMPLE]
     code_rows = [(label(c), *(judge_values(c + "/", code, n) for n in CODE)) for c in SAMPLE if c not in HARNESS]
     # the same questions on the same reports: one cell = human / Claude / local judge
@@ -651,17 +690,19 @@ def matrix_sections(runs, judged, text):
         + meaning("Do the four views tell the same story? A subjective view counts only as far as its judge agrees with a human.")
         + "<h3>The four views side by side</h3><p><b>How to read the numbers:</b> score 0-100, higher is better. Judge grades 1-5: "
           "<b>1 is bad, 5 is good</b>. Failed executions: failed / all script runs (share), lower is better. A script run is every single time the generated code "
-          "is executed, counted over all 5 seeds: one per seed without a loop, more where the system may try again or works step by step.</p>"
+          "is executed, counted over all seeds of all computers: one per seed without a loop, more where the system may try again or works step by step.</p>"
         + f"<p><b>What is the judge score?</b> One number from 1 to 5 for the report (5 is best): the average of the {len(scored)} "
           "questions on which a judge matches the human rating (" + ", ".join(short.get(n, n) for n, _ in scored) + "), all with "
           "the same weight. It is separate from the success score in A, which is computed by code.</p>"
+        + "<p><b>Different runs behind the columns:</b> A and C use the runs of all computers. The reports and scripts in B and D come from "
+          "computer 1 only. M3 is not in this table: nobody has rated its reports yet.</p>"
         + quadrant_table(("System", "success score (0-100)", "judge score (1-5)", "failed executions", "report built from data (Claude, 1-5)"),
                          overview, ("", "A", "B", "C", "D"))
         + "<details><summary>Show all ten questions behind B</summary><p class='meta'>Per question the judge that matches the human "
           "rating is used; * = neither judge matches well enough, Claude is shown. Scroll sideways.</p><div style='overflow-x:auto'>"
         + quadrant_table(("System", *(head for _, _, head in columns)), [(v[0], *v[2:-2]) for v in views], ("", *"B" * len(columns)))
         + "</div></details>"
-        + "<h2 class='qA'>A &nbsp;End to end, objective</h2>" + table(("System", "score 0-100 (± standard deviation over 5 seeds)", "facts %", "finished %"), end)
+        + "<h2 class='qA'>A &nbsp;End to end, objective</h2>" + table(("System", "score 0-100 (± standard deviation over the seeds of a run)", "facts %", "finished %", "runs by"), end)
         + "<h2 class='qB'>B &nbsp;End to end, subjective</h2><h3>Can we trust the judges?</h3><p>Human ratings of 10 reports, without system names. "
           "A judge is usable for a criterion if at least 80 % of its ratings are within 1 point (yes/no: equal).</p>"
         + table(("Criterion", "local judge", "Claude", "usable"), agree) + text["agreement"]
@@ -681,27 +722,37 @@ def matrix_sections(runs, judged, text):
 
 
 def summary():
-    runs = {r["run"]: r for r in csv.DictReader((config.ROOT / "results" / "runs.csv").open(encoding="utf-8"))}
-    number = lambda run, key: f"{float(runs[run][key]):.0f}" if runs.get(run, {}).get(key) else "-"      # noqa: E731
-    objective, costs, judged = [], [], []
-    for condition in ALL:
-        run = f"{condition}/{PERSON}_1"
-        objective.append((label(condition), number(run, "score"), *(number(run, key) for key, _, _ in INPUTS)))
-        costs.append((label(condition), failed_executions(condition), number(run, "tokens"), number(run, "llm_seconds")))
+    with (config.ROOT / "results" / "runs.csv").open(encoding="utf-8") as f:
+        single = {r["run"]: r for r in csv.DictReader(f)}
+    runs = load_conditions(single)
+    number = lambda row, key: f"{float(row[key]):.0f}" if row.get(key) else "-"                          # noqa: E731
+    objective, costs, judged, machines = [], [], [], []
+    for condition in everything(runs):
+        row = runs[condition]
+        objective.append((label(condition), row["people"], number(row, "score"), *(number(row, key) for key, _, _ in INPUTS)))
+        costs.append((label(condition), failed_executions(condition), number(row, "tokens"), number(row, "llm_seconds")))
+        cells = []
+        for person in COMPUTERS:
+            found = []
+            for r in single.values():
+                if r["condition"] == condition and r["person"] == person:
+                    seeds = int(r["n"]) - int(r["infra"])
+                    found.append(f"{number(r, 'score')} ({number(r, 'facts')} %)" + (f", {seeds} of 5 seeds" if seeds < 5 else ""))
+            cells.append("; ".join(found) or "–")
+        machines.append((condition, *cells))
     for condition in SAMPLE:
         run = f"{condition}/{PERSON}_1"
         scores = [json.loads(p.read_text(encoding="utf-8"))["scores"]
                   for p in config.EXPERIMENTS_DIR.glob(f"{run}/s*/*/judge.json")]
         judged.append((condition, len(scores), *(f"{mean([s[c] for s in scores]):.1f}" for c in CRITERIA if scores)))
-    machines = [(c, *(f"{number(f'{c}/{p}_1', 'score')} ({number(f'{c}/{p}_1', 'facts')} %)" for p in ("vanessa", "jan")))
-                for c in ("P3_steps", "M2_manager", "M4_team_v2", "S1_single_v2", "M4_no_typed")]
     text = story(runs)
     body = (
-        "<h1>Evaluation (interim)</h1><p class='meta'>Objective measures and cost: all systems. Judges and ratings: seven of them, one or "
-        "two per step. 5 seeds each, one local model.</p>"
+        "<h1>Evaluation (interim)</h1><p class='meta'>Objective measures and cost: every run of every computer "
+        f"({len(single)} runs of {len(runs)} systems, 5 seeds per run unless noted). Judges and ratings: seven systems, computer 1 only. "
+        "One local model.</p>"
         + score_box()
         + text["decision"]
-        + path_chart(lambda c: float(runs[f"{c}/{PERSON}_1"]["score"]))
+        + path_chart(lambda c: float(runs[c]["score"]))
         + "<h2>Observed errors and how they are measured</h2>" + table(("Observed error", "Measure"), (
             ("The code crashes", "finished runs, failed script executions"),
             ("Wrong values without an error", "strict facts against the ground truth"),
@@ -709,21 +760,23 @@ def summary():
             ("Partial years not mentioned", "judge: caveats"),
             ("Missing, wrong or unreadable plots", "not in the score; rated by hand and by Claude")))
         + text["errors"]
-        + "<h2>Quality and cost</h2><p class='meta'>One dot per system, mean of 5 seeds. Colour: the step of the series; M4, our "
+        + "<h2>Quality and cost</h2><p class='meta'>One dot per system, mean over the runs of all computers. Older versions and the M4 tests are only in the tables, their dots would cover M4. Colour: the step of the series; M4, our "
           "system, has a dark ring. In the bubble chart the area shows the tokens. Tick a box to show the other charts; click a legend entry to hide or show its systems. Hover over a dot for details. <br><b>Tokens</b>: all text the model reads and writes in one seed. <b>Model time</b>: how long the model was busy in one "
-          "seed, all model calls added up; running the generated code is not included. It depends on the computer."
+          "seed, all model calls added up; running the generated code is not included. It depends on the computer: "
+          "the much slower computer 3 is left out of the model time (not of the score and the tokens)."
           " The cost axes are logarithmic.</p>" + cost_section(runs) + "<details><summary>Show all numbers</summary><h3>The score and its five inputs (0-100)</h3>" + table(
-            ("System", "score", *(f"{name} ({SCORE_WEIGHTS[key]:.0%})" for key, name, _ in INPUTS)), objective)
+            ("System", "runs by", "score", *(f"{name} ({SCORE_WEIGHTS[key]:.0%})" for key, name, _ in INPUTS)), objective)
         + "<h3>Not part of the score</h3>" + table(("System", "failed executions", "tokens per seed", "LLM seconds"), costs)
         + "</details>"
         + text["cost"]
         + matrix_sections(runs, judged, text)
-        + "<h2>Same condition on two machines: score (facts)</h2>" + table(("Condition", "computer 1 (Vanessa)", "computer 2 (Jan)"), machines)
+        + "<h2>All runs, computer by computer: score (facts)</h2><p>– means: not run on this computer.</p>" + table(("System", *COMPUTERS.values()), machines)
         + text["machines"]
         + text["fails"]
         + "<h2>Limits</h2><ul>"
-          "<li>One dataset, one research question, 5 seeds per system.</li>"
-          "<li>The numbers above come from computer 1; on computer 2 P3 scores 20 points less.</li>"
+          "<li>One dataset, one research question, 5 seeds per run.</li>"
+          "<li>Not every system ran on every computer. Some differences between systems are therefore partly differences between computers.</li>"
+          "<li>An unfinished run counts as much as a complete one in the mean of its system.</li>"
           "<li>The judges are checked on 10 reports only: preliminary.</li>"
           "<li>Which judge we trust per question, and so the judge score, was fixed after seeing the results.</li>"
           "<li>The weights of the success score are our choice and are not tested.</li>"
