@@ -1,0 +1,31 @@
+run_id,rater,answers_question,factual_consistency,clarity,evidence,caveats,plot_exists,plot_answers,plot_correct,plot_form,plot_extra,comment
+B4_strong/vanessa_1/s101/v1,claude-sonnet-5-6,4,1,3,1,1,yes,2,2,1,no,Claims a steadily rising share and wrong peak month without numbers; plot is broken.
+B4_strong/vanessa_1/s103/v1,claude-sonnet-5-6,4,1,3,2,1,yes,4,5,4,no,Wrong busiest month and false rising share; share plotted only monthly.
+M2_manager/vanessa_1/s101/5b,claude-sonnet-5-6,1,n/a,1,1,1,no,n/a,n/a,n/a,no,Only a raw data type and table dump with no findings.
+M2_manager/vanessa_1/s102/5b,claude-sonnet-5-6,4,2,2,3,1,yes,3,5,5,no,Correct shares but concludes they consistently increased; only the monthly plot exists.
+M2_manager/vanessa_1/s103/5b,claude-sonnet-5-6,4,1,3,1,2,yes,1,1,1,no,Reports a peak of 0 flares and a false rising share; plot is all zeros.
+M2_manager/vanessa_1/s104/5b,claude-sonnet-5-6,4,2,2,2,1,yes,3,5,3,no,"Two thin sentences after a raw dump, with a false rising share; only the monthly plot."
+M2_manager/vanessa_1/s105/5b,claude-sonnet-5-6,2,1,2,1,1,yes,3,5,2,no,"Raw dump plus vague, wrong monthly statements and nothing on strong flares; x labels unreadable."
+M4_team_v2/vanessa_1/s101/5d,claude-sonnet-5-6,5,5,4,5,4,yes,5,5,3,yes,Accurate and well backed answer; several extra plots are broken or unreadable.
+M4_team_v2/vanessa_1/s102/5d,claude-sonnet-5-6,5,5,4,5,4,yes,5,5,3,yes,Correct and well backed answer with incomplete years noted; relevant plots are good but several extra plots are confusing.
+M4_team_v2/vanessa_1/s103/5d,claude-sonnet-5-6,5,4,4,4,4,yes,5,5,3,yes,Mostly correct with incomplete years noted; several irrelevant extra plots.
+M4_team_v2/vanessa_1/s104/5d,claude-sonnet-5-6,5,4,3,4,3,yes,5,5,3,yes,Mostly correct but has a confused remark about 2025 being incomplete; many extra plots.
+M4_team_v2/vanessa_1/s105/5d,claude-sonnet-5-6,5,3,3,4,4,yes,5,5,3,yes,Wrongly says activity rose again in 2026 and repeats the caveats; many extra plots.
+P3_steps/vanessa_1/s101/4a,claude-sonnet-5-6,4,5,2,4,1,yes,4,3,3,no,Correct figures but presented as raw output with only a loose monthly trend; share plot omits partial years.
+P3_steps/vanessa_1/s102/4a,claude-sonnet-5-6,4,2,2,2,1,yes,5,3,3,no,Falsely claims a consistent rise in share; monthly plot has stray zero lines and share plot omits partial years.
+P3_steps/vanessa_1/s103/4a,claude-sonnet-5-6,4,2,2,2,1,yes,5,3,2,no,Peak is correct but the rising-share claim is false; monthly x labels are unreadable and partial years missing from share.
+P3_steps/vanessa_1/s104/4a,claude-sonnet-5-6,4,1,2,3,1,yes,4,3,2,no,Wrong busiest month and false rising share; plots have mislabelled axes.
+P3_steps/vanessa_1/s105/4a,claude-sonnet-5-6,4,1,2,2,1,yes,3,2,2,no,Wrong busiest month and false rising share; monthly plot shows only Februaries.
+R3_2c/vanessa_1/s101/2c,claude-sonnet-5-6,4,2,3,1,1,yes,3,5,5,no,Generic text without numbers and a false rising share; only the monthly plot.
+R3_2c/vanessa_1/s103/2c,claude-sonnet-5-6,4,3,3,2,1,yes,4,5,4,no,Share conclusion is right but contradicted by claims of rising strong flares; share plotted only monthly and noisy.
+R3_2c/vanessa_1/s104/2c,claude-sonnet-5-6,4,1,3,2,1,yes,5,3,4,no,Wrong busiest month and false rising share; share plot omits 2021 and 2026.
+R3_2c/vanessa_1/s105/2c,claude-sonnet-5-6,4,1,2,3,1,yes,3,3,2,no,"Peak month, counts and strong-flare shares are invented or wrong; monthly plot is sorted by count and 2026 share is missing."
+S1_single_v2/vanessa_1/s101/5s,claude-sonnet-5-6,5,5,4,5,4,yes,5,5,3,yes,"Accurate, numeric answer with limitations; extra plots, one unreadable."
+S1_single_v2/vanessa_1/s102/5s,claude-sonnet-5-6,4,3,3,3,4,yes,5,5,3,yes,Wrongly says the share rose year to year only in 2026; extra plots.
+S1_single_v2/vanessa_1/s103/5s,claude-sonnet-5-6,5,3,4,4,4,yes,5,5,3,yes,"Calls the drop to 1134 flares in 2026 a rise, otherwise correct; many extra plots."
+S1_single_v2/vanessa_1/s104/5s,claude-sonnet-5-6,5,4,4,4,4,yes,5,4,3,yes,"Mostly correct answer that skips 2024 in the share sequence; many extra plots, some empty."
+S1_single_v2/vanessa_1/s105/5s,claude-sonnet-5-6,5,5,4,5,4,yes,5,5,3,yes,"Accurate, numeric answer to both parts; extra plots, one unreadable."
+T2_3b/vanessa_1/s101/3b,claude-sonnet-5-6,4,1,3,2,1,no,n/a,n/a,n/a,no,Wrong busiest month and false rising share.
+T2_3b/vanessa_1/s102/3b,claude-sonnet-5-6,4,3,2,2,1,yes,3,3,3,no,"Claims a steady yearly rise, prints nan shares, and the share plot is empty."
+T2_3b/vanessa_1/s104/3b,claude-sonnet-5-6,4,2,3,2,1,yes,5,3,4,no,Busiest month is right but the claim of a year-on-year rising share is false; share plot omits 2021 and 2026.
+T2_3b/vanessa_1/s105/3b,claude-sonnet-5-6,4,4,2,3,1,yes,5,5,4,no,"Correct numbers shown as raw dictionaries, with monthly trend only loosely described; plots are correct."

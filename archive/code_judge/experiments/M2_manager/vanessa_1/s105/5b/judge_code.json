@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 4,
+    "justification": "The code uses real columns like 'start_UTC' and 'goes_estimated_mean_class' as specified. It correctly parses dates and extracts flare class letters from text values, handling missing data appropriately. Both monthly flare counts and the share of strong flares per year are computed over the full period from February 2021 to February 2026."
+  },
+  "mean": 4.8,
+  "score_0_1": 0.95
+}

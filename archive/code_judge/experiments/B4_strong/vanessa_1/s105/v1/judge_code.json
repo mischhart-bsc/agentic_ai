@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses only real columns from the file, such as 'start_UTC' and 'goes_estimated_mean_class', and correctly parses them as dates and text. It properly handles missing values and extracts meaningful class information by checking for 'M' or 'X' prefixes. Both monthly flare counts and yearly strong flare shares are computed over the full period, with plots generated and labeled appropriately."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

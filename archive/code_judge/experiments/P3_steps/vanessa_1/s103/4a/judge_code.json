@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses real columns like 'peak_UTC' and 'goes_estimated_mean_class' as specified. It correctly parses timestamps and extracts flare class using string methods, handling missing values implicitly by using boolean conditions. All parts of the research question—monthly flare counts and yearly share of strong flares—are computed over the full period from 2021 to 2026, with results derived from actual data computations."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses real columns like 'start_UTC', 'peak_UTC', and 'goes_estimated_mean_class' as specified. It correctly parses timestamps and extracts flare class letters, handles missing values via NaT, and computes both monthly counts and yearly share of strong flares. All outputs are derived from computed variables, and plots are saved with proper labels and titles."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses only real columns from the file, correctly parsing timestamps and extracting flare class from the text. It handles missing values and data types appropriately, and computes both monthly flare counts and the share of strong flares over the full period. All outputs are derived from computed variables, and plots are clearly labelled and saved to the specified directory."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

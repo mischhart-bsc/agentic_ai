@@ -476,26 +476,64 @@ systems B4, R3, T2, P3, M2, M4, S1 (`vanessa_1`): 30 reports, because seeds with
 person rated 10 of them without the system names; `n/a` was possible. Usable per criterion: at least 80 % of the ratings within 1 point
 (limit proposed before the judge scores were looked at).
 
-| Criterion | Within 1 point (all) | Within 1 point (independent) | Judge usable |
-|---|---|---|---|
-| factual_consistency | 9/9 | 6/6 | yes |
-| clarity | 9/9 | 6/6 | yes |
-| caveats | 8/9 | 5/6 | yes |
-| evidence | 7/9 | 4/6 | no |
-| answers_question | 4/10 | 4/7 | no |
+| Criterion | Within 1 point | Judge usable |
+|---|---|---|
+| factual_consistency | 9/9 | yes |
+| clarity | 9/9 | yes |
+| caveats | 8/9 | yes |
+| evidence | 7/9 | no |
+| answers_question | 4/10 | no |
 
-- "Independent" leaves out 3 of the 10 ratings: they are equal to grades the AI assistant had suggested to the rater.
 - `answers_question`: the judge is stricter. Likely it lowers the grade for a wrong answer; the rubric does not say whether that counts.
 - On the usable criteria M4 and S1 are clearly ahead (factual_consistency 5.0 and 4.8, P3 2.6, M2 1.8, B4 1.5 from 2 reports).
 - Limits: 6 to 9 comparisons per criterion, one rater, the judge rates its own model. Ratings of the others are missing.
-- Not run yet: the judge on the code (`src/judge_code.py`).
 
-## Open points (2026-12-29)
+### Plots and a second rater (2026-12-30)
 
-- The judge is validated by one person only; `answers_question` and `evidence` fail. The ratings of the others are missing.
+- The rating page now shows the plots of each report. New questions:
+  `plot_answers` (both parts of the research question shown), `plot_correct`, `plot_form`, `plot_extra`, `plot_exists`. Plots are rated separately because the local judge reads text only.
+- Second rater: a fresh Claude instance (`claude-sonnet-5-6`, not a local model) rated the same 30 reports with their plots, without
+  system names and without any other rating (`results/claude_scores.csv`). A second fresh instance rated the 25 scripts with the
+  prompt of the local code judge (`results/claude_code_scores.csv`).
+
+| Within 1 point of the human rater (yes/no: equal) | local judge | Claude |
+|---|---|---|
+| answers_question | 4/10 | 10/10 |
+| factual_consistency | 9/9 | 7/9 |
+| clarity | 9/9 | 3/9 |
+| evidence | 7/9 | 6/9 |
+| caveats | 8/9 | 9/9 |
+| plot_exists, plot_extra | - (no images) | 10/10 |
+| plot_answers | - | 7/8 |
+| plot_correct, plot_form | - | 6/8 |
+
+- With the 80 % limit, the two raters complement each other on the text (local: factual_consistency, clarity, caveats; Claude:
+  answers_question, caveats). Choosing the better rater per criterion is a choice made after seeing the results.
+- M4 and S1 are ahead on the text and on `plot_answers` and `plot_correct` (Claude, about 5 plots and more per report, the other
+  systems 2 or fewer). `plot_form` is medium for all systems (2.4 to 3.8).
+- Code (Claude): `report_from_data` is low for B4 (1.0) and R3 (1.2): the printed report is typed into the script instead of computed.
+  This likely explains false statements in their texts. `column_choice` hardly separates the systems.
+- Local code judge (`judge-code`, 25 scripts): **not usable**, taken out of the evaluation. It gives almost only 5s. The B4
+  scripts print a fixed text with wrong numbers (e.g. "highest monthly count in February 2025"; true: September 2024), and the
+  judge rates `report_from_data` 5. Claude now is the only judge of the code; hand ratings of the code were dropped, so **Claude's
+  code ratings are not validated**. Results and old pages: `archive/code_judge/`.
+- Judge score (1-5, on the overview): per system the mean of the questions on which a judge is within the 80 % limit, equal
+  weights, without yes/no questions (answers_question: Claude; factual_consistency, clarity, caveats: local; plot_answers:
+  Claude). Fixed after seeing the results. It is separate from the success score. B4 2.8; R3, T2, P3 3.2; M2 2.3; M4 5.0; S1 4.7.
+- Decision of the group (2026-12-30): **M4** (`M4_team_v2`): score 97.1 at 53k tokens per seed; S1 96.9 at 189k; P3 75.4 at 77k.
+  `results/evaluation.html` now states the decision, what each table means and what still fails.
+- Limits: 8 to 10 comparisons per criterion, one human rater; Claude is not local, and another Claude session helped to build the
+  systems it rates.
+
+## Open points (2026-12-31)
+
+- The judges on the report text are validated by one person only; no judge passes on every criterion (`evidence` fails for both).
+  The ratings of Jan and Mischa are missing (`results/rating.html`).
+- The code ratings by Claude are not validated against human ratings.
+- The evaluation page covers the runs of `vanessa_1` only (plus a comparison with `jan_1`); the runs of Mischa are missing.
 - Limitation: the score does not check what a plot shows, only that the file is readable and has a title and axes (P3 s105 shows 6 of 61 months without any effect on the score).
-- Step 6 is not written: best configuration with reasons, one complete trace step by step, where the system still fails.
-- The score is close to its ceiling for M3 and M4 (97-99) and does not see the extra analyses: rate the reports (`tools/side_by_side.py --blind`).
+- Step 6 (best configuration with reasons, one complete trace, where the system still fails) belongs to the report and is not in this file.
+- The score is close to its ceiling for M3 and M4 (97-99) and does not see the extra analyses.
 - The score weights (35/15/15/10/25) are not justified anywhere beyond the general reasoning of 2026-11-25: to be discussed in the group.
 
 ## Prompts kept

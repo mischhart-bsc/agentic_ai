@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses real, existing columns like 'start_UTC', 'end_UTC', 'peak_UTC', and 'goes_estimated_mean_class' as required. It correctly parses timestamps and extracts flare class letters, handling missing values implicitly through boolean operations. All requested analyses—monthly counts and yearly strong flare shares—are computed over the full period from 2021 to 2026, with results derived entirely from computed variables."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

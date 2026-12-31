@@ -1,0 +1,26 @@
+run_id,rater,column_choice,data_handling,covers_question,report_from_data,plot_code,comment
+B4_strong/vanessa_1/s101/v1,claude-sonnet-5-6,5,3,4,1,2,Index misalignment gives wrong plot dates and the report is fixed text with a typed month.
+B4_strong/vanessa_1/s102/v1,claude-sonnet-5-6,5,3,4,1,4,"An impossible end date is used and the report consists of typed, invented percentages."
+B4_strong/vanessa_1/s103/v1,claude-sonnet-5-6,5,4,4,1,4,The report types in the busiest month and count and the yearly share is limited to 2022-2025.
+B4_strong/vanessa_1/s104/v1,claude-sonnet-5-6,5,3,5,1,5,A string is formatted as an integer for month labels and the report types in an invented count.
+B4_strong/vanessa_1/s105/v1,claude-sonnet-5-6,5,3,5,1,3,An impossible end date and typed numbers in the report; the monthly plot is sorted by count.
+M2_manager/vanessa_1/s101/5b,claude-sonnet-5-6,4,3,1,1,1,"The script only parses dates and saves a CSV without any analysis, report or plot."
+M2_manager/vanessa_1/s102/5b,claude-sonnet-5-6,5,4,4,4,4,Numbers are computed but the increasing claim is fixed and only the monthly plot is made.
+M2_manager/vanessa_1/s103/5b,claude-sonnet-5-6,5,3,3,3,2,A month-only filter and mismatched reindexing break the monthly counts and the plot.
+M2_manager/vanessa_1/s104/5b,claude-sonnet-5-6,5,4,3,3,4,Monthly counts work but the yearly strong share is overwritten by single-month values.
+M2_manager/vanessa_1/s105/5b,claude-sonnet-5-6,5,4,3,1,4,The yearly share uses only February data and the report is fixed text with a typed busiest month.
+P3_steps/vanessa_1/s101/4a,claude-sonnet-5-6,5,4,5,5,4,"Both parts are computed over all years and the report prints computed values, though the monthly bar chart is awkward."
+P3_steps/vanessa_1/s102/4a,claude-sonnet-5-6,5,3,4,2,3,"Fragile month alignment and missing-value handling, with hard-coded results and plot percentages."
+P3_steps/vanessa_1/s103/4a,claude-sonnet-5-6,5,4,5,3,4,"Both parts are computed over all years, but the trend claim in the report is fixed text."
+P3_steps/vanessa_1/s104/4a,claude-sonnet-5-6,5,4,5,3,3,The busiest month and monthly chart sum across years and the report mixes computed values with fixed claims.
+P3_steps/vanessa_1/s105/4a,claude-sonnet-5-6,5,4,3,2,3,Monthly counts are cut to February months only and the report states fixed trends and a typed month.
+R3_2c/vanessa_1/s101/2c,claude-sonnet-5-6,5,4,4,2,4,Both parts are computed but the share is limited to 2022-2025 and the report is entirely fixed text.
+R3_2c/vanessa_1/s102/2c,claude-sonnet-5-6,5,3,4,1,4,"An impossible end date is used and the report numbers such as 1,234 are typed in."
+R3_2c/vanessa_1/s103/2c,claude-sonnet-5-6,5,4,4,1,4,"The script computes both parts but the printed report types in the busiest month, count and trends."
+R3_2c/vanessa_1/s104/2c,claude-sonnet-5-6,5,4,5,1,5,Both parts are computed with fitting plots but the report types in an invented busiest month and count.
+R3_2c/vanessa_1/s105/2c,claude-sonnet-5-6,5,4,5,1,3,The report types invented numbers and the monthly line is plotted after sorting by count.
+T2_3b/vanessa_1/s101/3b,claude-sonnet-5-6,5,4,5,2,1,Both parts are computed but the report is mostly fixed claims and no plot is saved.
+T2_3b/vanessa_1/s102/3b,claude-sonnet-5-6,5,4,3,3,4,Index misalignment breaks the yearly strong share while monthly counts are correct.
+T2_3b/vanessa_1/s103/3b,claude-sonnet-5-6,5,3,4,3,5,The period attribute used for the busiest month does not exist and the trend claims are fixed text.
+T2_3b/vanessa_1/s104/3b,claude-sonnet-5-6,5,3,5,3,4,Strong flags use apply with startswith on a class column with missing values and the report asserts fixed trends.
+T2_3b/vanessa_1/s105/3b,claude-sonnet-5-6,5,1,5,4,3,ISO timestamps are parsed with unit seconds and missing classes are not handled in apply.

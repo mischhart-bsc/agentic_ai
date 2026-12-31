@@ -1,0 +1,13 @@
+{
+  "model": "qwen3-4b-instruct-16k",
+  "scores": {
+    "column_choice": 5,
+    "data_handling": 5,
+    "covers_question": 5,
+    "report_from_data": 5,
+    "plot_code": 5,
+    "justification": "The code uses only real columns from the file, correctly parsing timestamps and extracting flare class from the text. All data types are handled properly, including missing values and string operations. Both parts of the research question—monthly flare counts and share of strong flares—are computed over the full period, with results derived entirely from computed variables."
+  },
+  "mean": 5.0,
+  "score_0_1": 1.0
+}

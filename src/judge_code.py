@@ -4,8 +4,13 @@ The report judge (src/judge.py) rates the final text. This one rates a single st
 the Python script the model wrote. It judges the code as written and NOT whether it crashed
 (exit code is measured separately, objectively), so both metrics stay independent.
 
-Run via:  python analyze.py --exp <run id> --judge-code
-Writes judge_code.json (+ judge_code.jsonl as log) into each version folder, e.g. B4_strong/vanessa_1/s101/v1/.
+Status (2026-12-30): the local model as code judge is not usable (almost only 5s), its results are in archive/code_judge/.
+The evaluation uses Claude instead: tools/evaluation_html.py puts RUBRIC and build_messages() of this file into a
+packet (claude-code-packet) and reads Claude's ratings back (claude-code-merge -> results/claude_code_scores.csv).
+These ratings are not validated against human ratings.
+
+The local judge can still be run:  python analyze.py --exp <run id> --judge-code
+It writes judge_code.json (+ judge_code.jsonl as log) into each version folder, e.g. B4_strong/vanessa_1/s101/v1/.
 Reuses model, temperature, parser and the call (src/llm.chat with its time limit) of src/judge.py.
 """
 from pathlib import Path
