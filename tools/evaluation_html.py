@@ -661,16 +661,6 @@ def matrix_sections(runs, judged, text):
           "rating is used; * = neither judge matches well enough, Claude is shown. Scroll sideways.</p><div style='overflow-x:auto'>"
         + quadrant_table(("System", *(head for _, _, head in columns)), [(v[0], *v[2:-2]) for v in views], ("", *"B" * len(columns)))
         + "</div></details>"
-        + '<div class="decision"><h3>What we conclude</h3><ul>'
-          "<li><b>The result:</b> objective and subjective agree. M4 and S1 are ahead on the success score and on the judge score. Between R3, T2 and P3 the judge score shows "
-          "almost no difference, the success score does.</li>"
-          "<li><b>What the judges add:</b> the score does not look at what a plot shows. Claude does: the plots of M4 and S1 show "
-          "both parts of the question clearly. How readable the plots are stays open, there Claude does not match the human rating "
-          "well enough.</li>"
-          "<li><b>Per step:</b> where the report text is typed into the script (B4, R3), the facts in the text get low grades. That "
-          "fits, but it is no proof: M2 is low too, with less typed text.</li>"
-          "<li><b>Gap:</b> the scripts of M4 and S1 contain our own code, so their code is not rated, and the code ratings are not "
-          "checked against human ratings.</li></ul></div>"
         + "<h2 class='qA'>A &nbsp;End to end, objective</h2>" + table(("System", "score 0-100 (± standard deviation over 5 seeds)", "facts %", "finished %"), end)
         + "<h2 class='qB'>B &nbsp;End to end, subjective</h2><h3>Can we trust the judges?</h3><p>Human ratings of 10 reports, without system names. "
           "A judge is usable for a criterion if at least 80 % of its ratings are within 1 point (yes/no: equal).</p>"
@@ -728,7 +718,7 @@ def summary():
         + "</details>"
         + text["cost"]
         + matrix_sections(runs, judged, text)
-        + "<h2>Same condition on two machines: score (facts)</h2>" + table(("Condition", "computer 1", "computer 2"), machines)
+        + "<h2>Same condition on two machines: score (facts)</h2>" + table(("Condition", "computer 1 (Vanessa)", "computer 2 (Jan)"), machines)
         + text["machines"]
         + text["fails"]
         + "<h2>Limits</h2><ul>"
