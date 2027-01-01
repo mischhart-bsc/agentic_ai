@@ -123,7 +123,7 @@ bash tools/run_step3_t3_t5.sh                                            # T3, T
 python step3_tools.py --exp T6_submit_hint --level 3b --tools run_python,submit_results --repeat-hint --change "T3 + note when run_python fails with the same error as the run before"
 python tools/replay_step3.py                                             # check the code against the recorded Step-3 runs
 
-# Analysis: PERFORMANCE_LOG.md, results/versions.csv, runs.csv, conditions.csv, comparison_<base run>.html, figures/*.png
+# Analysis: PERFORMANCE_LOG.md, results/versions.csv, runs.csv, conditions.csv, figures/*.png, evaluation.html
 python analyze.py
 python analyze.py --base B4_strong/vanessa_1
 python analyze.py --trace B4_strong/vanessa_1 101   # one trace as a story (--full: with prompts and answers)
@@ -203,7 +203,7 @@ With the below listed files one can check on **how the model performs, what chan
 ### 2. The five-minute routine after every experiment
 
 ```
-python analyze.py                                   # rebuilds PERFORMANCE_LOG.md, results/versions.csv, results/comparison_*.html
+python analyze.py                                   # rebuilds PERFORMANCE_LOG.md, results/versions.csv, results/evaluation.html
 open PERFORMANCE_LOG.md                             # 0. per condition, 1. per run: did depth / facts move? 2. Funnel: where do runs stop?
 python analyze.py --trace B4_strong/vanessa_1 101   # read ONE trace as a story (before forming an opinion)
 ```

@@ -860,7 +860,6 @@ if __name__ == "__main__":
             raise SystemExit(f"Experiment '{b}' not found")
         levels, seeds, table = comparison(b, manifests, rows)
         print_comparison(b, levels, seeds, table)
-        print(f"  -> {write_html(b, manifests, levels, seeds, table)}")
     person = os.environ.get("AGAI_PERSON") or config.RUNNERS.get(platform.node())
     if person:
         print_my_runs(person.lower(), manifests, rows)

@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # project fold
 
 import config  # noqa: E402
 from src.evaluate import report_quality_for_dir  # noqa: E402
-from src.judge import CRITERIA, RUBRIC, agreement, judge_report, reference_facts  # noqa: E402
+from src.judge import CRITERIA, RUBRIC, judge_report, reference_facts  # noqa: E402
 from src.metrics import SCORE_WEIGHTS  # noqa: E402
 from src.judge_code import RUBRIC as CODE, build_messages as code_messages  # noqa: E402
 from src.report_html import CSS, _figures  # noqa: E402
@@ -276,6 +276,29 @@ def compare(mine, other, name):
 
 
 LIMIT = 0.8                     # usable: at least this share of the ratings within 1 point
+HUMANS = ("vanessa", "jan")     # results/human_scores_<name>.csv: the same 10 reports, rated without system names
+
+
+def human_scores():
+    return {name: scores_of(config.ROOT / "results" / f"human_scores_{name}.csv") for name in HUMANS}
+
+
+def pooled(humans, other, name):
+    """compare() over all human raters together: every rated report counts once per rater."""
+    counts = [tuple(map(int, cell.split("/"))) for r in humans.values() if (cell := compare(r, other, name)) != "-"]
+    return f"{sum(h for h, _ in counts)}/{sum(n for _, n in counts)}" if counts else "-"
+
+
+def usable(cell):
+    hit, _, n = cell.partition("/")
+    return bool(n) and int(hit) / int(n) >= LIMIT
+
+
+def local_scores():
+    """The grades of the local judge, by run id."""
+    return {f.parent.relative_to(config.EXPERIMENTS_DIR).as_posix():
+            {k: str(v) for k, v in (json.loads(f.read_text(encoding="utf-8")).get("scores") or {}).items()}
+            for c in SAMPLE for f in config.EXPERIMENTS_DIR.glob(f"{c}/{PERSON}_1/s*/*/judge.json")}
 
 
 def table(head, rows):
@@ -312,14 +335,11 @@ def story(runs):
     one = lambda c: f"{value(c):.1f}"                                                   # noqa: E731
     k = lambda c: f"{value(c, 'tokens') / 1000:.0f}k"                                   # noqa: E731
     results = config.ROOT / "results"
-    human, claude = scores_of(results / "human_scores_vanessa.csv"), scores_of(results / "claude_scores.csv")
-    found = agreement(results / "human_scores_vanessa.csv", config.EXPERIMENTS_DIR) if human else {}
-    local_ok = [c for c in CRITERIA if c in found and found[c]["within_1"] >= LIMIT]
-    claude_ok = []
-    for c in [*CRITERIA, *PLOTS]:
-        hit, _, n = compare(human, claude, c).partition("/")
-        if n and int(hit) / int(n) >= LIMIT:
-            claude_ok.append(c)
+    humans, claude, local = human_scores(), scores_of(results / "claude_scores.csv"), local_scores()
+    local_ok = [c for c in CRITERIA if usable(pooled(humans, local, c))]
+    claude_ok = [c for c in [*CRITERIA, *PLOTS] if usable(pooled(humans, claude, c))]
+    m4_form = judge_values(DECISION + "/", claude, "plot_form")
+    m4_human = " and ".join(judge_values(DECISION + "/", r, "plot_form") for r in humans.values())
     share = value(DECISION, "tokens") / value("S1_single_v2", "tokens")
     return {
         "decision": (
@@ -348,7 +368,8 @@ def story(runs):
         "fails": (
             "<h2>What still fails</h2><ul>"
             "<li>M4 still needs retries: more than a quarter of its script runs fail.</li>"
-            "<li>Readability of the M4 plots: Claude finds it only medium. The human ratings do not confirm Claude on this question.</li>"
+            f"<li>Readability of the M4 plots is only medium (Claude: {m4_form} of 5). The two human raters gave the one rated M4 report "
+            f"{m4_human}.</li>"
             f"<li>The score is close to its ceiling and does not look at the plots: {one(DECISION)} does not mean that nothing is wrong.</li>"
             "<li>Much of the quality of M4 comes from code that we wrote, not from the model.</li>"
             "<li>Without the critic the score is the same, so this role has not shown its value.</li></ul>"),
@@ -627,25 +648,22 @@ def quadrant_table(head, rows, fields):
 def matrix_sections(runs, judged, text):
     """The 2x2 matrix as the story: the four views side by side first, then the details of each."""
     results = config.ROOT / "results"
-    claude, human = scores_of(results / "claude_scores.csv"), scores_of(results / "human_scores_vanessa.csv")
+    claude, humans = scores_of(results / "claude_scores.csv"), human_scores()
     code = scores_of(results / "claude_code_scores.csv")
-    local = {run: {k: str(v) for k, v in (json.loads(f.read_text(encoding="utf-8")).get("scores") or {}).items()}
-             for c in SAMPLE for f in config.EXPERIMENTS_DIR.glob(f"{c}/{PERSON}_1/s*/*/judge.json")
-             for run in [f.parent.relative_to(config.EXPERIMENTS_DIR).as_posix()]}
+    local = local_scores()
     value = lambda c, key: f"{float(runs[c][key]):.0f}"                                          # noqa: E731
     agree = []
     for c in [*CRITERIA, *PLOTS]:
-        cells = [compare(human, local, c) if c in CRITERIA else "cannot (text only)", compare(human, claude, c)]
-        trusted = [name for name, cell in zip(("local judge", "Claude"), cells)
-                   if "/" in cell and int(cell.split("/")[0]) / int(cell.split("/")[1]) >= LIMIT]
-        agree.append((c, *cells, ", ".join(trusted) or "nobody"))
+        cells = [pooled(humans, local, c) if c in CRITERIA else "cannot (text only)", pooled(humans, claude, c)]
+        trusted = [name for name, cell in zip(("local judge", "Claude"), cells) if "/" in cell and usable(cell)]
+        agree.append((c, *cells, compare(*humans.values(), c), ", ".join(trusted) or "nobody"))
     short = {"answers_question": "question addressed", "factual_consistency": "facts in text", "plot_exists": "has a plot",
              "plot_answers": "plots show both parts", "plot_correct": "plot values correct", "plot_form": "plot readable",
              "plot_extra": "plots beyond the question"}
     columns = []                                        # (criterion, ratings used, header); a fixed rule, nothing picked by hand
-    for name, _, _, usable in agree:
-        judge = "local" if "local judge" in usable else "Claude"
-        columns.append((name, local if judge == "local" else claude, f"{short.get(name, name)} ({judge}{'*' if usable == 'nobody' else ''})"))
+    for name, _, _, _, judges in agree:
+        judge = "local" if "local judge" in judges else "Claude"
+        columns.append((name, local if judge == "local" else claude, f"{short.get(name, name)} ({judge}{'*' if judges == 'nobody' else ''})"))
 
     def grade(c, ratings, name):
         if name in PLOTS and not PLOTS[name][1]:        # yes/no question: share of yes
@@ -655,8 +673,8 @@ def matrix_sections(runs, judged, text):
 
     views = [(label(c), value(c, "score"), *(grade(c, ratings, name) for name, ratings, _ in columns), failed_executions(c),
               judge_values(c + "/", code, "report_from_data") if c not in HARNESS else "not rated") for c in SAMPLE]
-    scored = [(name, ratings) for (name, ratings, _), (_, _, _, usable) in zip(columns, agree)
-              if usable != "nobody" and not (name in PLOTS and not PLOTS[name][1])]        # no yes/no questions
+    scored = [(name, ratings) for (name, ratings, _), (*_, judges) in zip(columns, agree)
+              if judges != "nobody" and not (name in PLOTS and not PLOTS[name][1])]        # no yes/no questions
     judge_score = lambda c: f"{mean([float(v) for n, r in scored if (v := judge_values(c + '/', r, n)) != '-']):.1f}"    # noqa: E731
     overview = [(label(c), value(c, "score"), judge_score(c), failed_executions(c),
                  judge_values(c + "/", code, "report_from_data") if c not in HARNESS else "not rated") for c in SAMPLE]
@@ -670,9 +688,11 @@ def matrix_sections(runs, judged, text):
     code_rows = [(label(c), *(judge_values(c + "/", code, n) for n in CODE)) for c in SAMPLE if c not in HARNESS]
     # the same questions on the same reports: one cell = human / Claude / local judge
     dash = lambda ratings, run, name: ratings.get(run, {}).get(name) or "–"                          # noqa: E731
+    rated = sorted(set().union(*humans.values()))
     same = [(f"{label(run.split('/')[0])} {run.split('/')[2]}",
-             *(f"{dash(human, run, n)} / {dash(claude, run, n)}" + (f" / {dash(local, run, n)}" if n in CRITERIA else "")
-               for n in [*CRITERIA, *PLOTS])) for run in sorted(human)]
+             *(" / ".join([*(dash(r, run, n) for r in humans.values()), dash(claude, run, n)]
+                          + ([dash(local, run, n)] if n in CRITERIA else []))
+               for n in [*CRITERIA, *PLOTS])) for run in rated]
     return (
         "<h2>2x2 matrix: four views on the same systems</h2>"
         + "<table class='fields matrix'><tr><th></th><th>objective: computed by code</th><th>subjective: a judge reads it again</th></tr>"
@@ -681,33 +701,34 @@ def matrix_sections(runs, judged, text):
               f'<b style="color:{QUADRANTS[q][1]};font-size:20px">{q}</b><br>{what}</td>' for q, what in cells) + "</tr>"
               for row, cells in (
                   ("end to end<br>(the result)", (("A", "success score, strict facts<br><small>all systems</small>"),
-                      ("B", f"local judge and Claude on report text and plots<br><small>{len(claude)} reports, {len(human)} of them "
-                            "also rated by a human</small>"))),
+                      ("B", f"local judge and Claude on report text and plots<br><small>{len(claude)} reports, {len(rated)} of them "
+                            "also rated by two people</small>"))),
                   ("per step<br>(the script)", (("C", "funnel depth, failed executions<br><small>all systems</small>"),
                       ("D", f"Claude as judge on the code<br><small>{len(code)} scripts: B4, R3, T2, P3, M2 with 5 seeds each; "
                             "M4 and S1 are left out</small>")))))
         + "</table>"
-        + meaning("Do the four views tell the same story? A subjective view counts only as far as its judge agrees with a human.")
+        + meaning("Do the four views tell the same story? A subjective view counts only as far as its judge agrees with humans.")
         + "<h3>The four views side by side</h3><p><b>How to read the numbers:</b> score 0-100, higher is better. Judge grades 1-5: "
           "<b>1 is bad, 5 is good</b>. Failed executions: failed / all script runs (share), lower is better. A script run is every single time the generated code "
           "is executed, counted over all seeds of all computers: one per seed without a loop, more where the system may try again or works step by step.</p>"
         + f"<p><b>What is the judge score?</b> One number from 1 to 5 for the report (5 is best): the average of the {len(scored)} "
-          "questions on which a judge matches the human rating (" + ", ".join(short.get(n, n) for n, _ in scored) + "), all with "
+          "questions on which a judge matches the human ratings (" + ", ".join(short.get(n, n) for n, _ in scored) + "), all with "
           "the same weight. It is separate from the success score in A, which is computed by code.</p>"
         + "<p><b>Different runs behind the columns:</b> A and C use the runs of all computers. The reports and scripts in B and D come from "
           "computer 1 only. M3 is not in this table: nobody has rated its reports yet.</p>"
         + quadrant_table(("System", "success score (0-100)", "judge score (1-5)", "failed executions", "report built from data (Claude, 1-5)"),
                          overview, ("", "A", "B", "C", "D"))
         + "<details><summary>Show all ten questions behind B</summary><p class='meta'>Per question the judge that matches the human "
-          "rating is used; * = neither judge matches well enough, Claude is shown. Scroll sideways.</p><div style='overflow-x:auto'>"
+          "ratings is used; * = neither judge matches well enough, Claude is shown. Scroll sideways.</p><div style='overflow-x:auto'>"
         + quadrant_table(("System", *(head for _, _, head in columns)), [(v[0], *v[2:-2]) for v in views], ("", *"B" * len(columns)))
         + "</div></details>"
         + "<h2 class='qA'>A &nbsp;End to end, objective</h2>" + table(("System", "score 0-100 (± standard deviation over the seeds of a run)", "facts %", "finished %", "runs by"), end)
-        + "<h2 class='qB'>B &nbsp;End to end, subjective</h2><h3>Can we trust the judges?</h3><p>Human ratings of 10 reports, without system names. "
-          "A judge is usable for a criterion if at least 80 % of its ratings are within 1 point (yes/no: equal).</p>"
-        + table(("Criterion", "local judge", "Claude", "usable"), agree) + text["agreement"]
-        + "<h3>The same questions on the same 10 reports</h3><p>Human and Claude answered the same questions. Each cell: "
-          "<b>human / Claude / local judge</b> (the local judge reads no plots). Grades 1-5, 5 is best; – means n/a.</p>"
+        + "<h2 class='qB'>B &nbsp;End to end, subjective</h2><h3>Can we trust the judges?</h3><p>Two people rated the same 10 reports, without system names. "
+          "A judge is usable for a criterion if at least 80 % of its ratings are within 1 point (yes/no: equal), over both raters "
+          "together. The last but one column shows how often the two people agree with each other.</p>"
+        + table(("Criterion", "local judge", "Claude", "Vanessa vs Jan", "usable"), agree) + text["agreement"]
+        + "<h3>The same questions on the same 10 reports</h3><p>Everybody answered the same questions. Each cell: "
+          "<b>Vanessa / Jan / Claude / local judge</b> (the local judge reads no plots). Grades 1-5, 5 is best; – means n/a.</p>"
         + '<div style="overflow-x:auto;white-space:nowrap">' + table(("report", *CRITERIA, *PLOTS), same) + "</div>"
         + "<h3>Local judge (qwen3-4b) on the report text, mean 1-5 (5 is best)</h3>" + table(("System", "reports", *CRITERIA), judged)
         + "<p class='meta'>Only seeds that printed a text are judged, so systems with crashes look better here than they are.</p>"
@@ -777,7 +798,7 @@ def summary():
           "<li>One dataset, one research question, 5 seeds per run.</li>"
           "<li>Not every system ran on every computer. Some differences between systems are therefore partly differences between computers.</li>"
           "<li>An unfinished run counts as much as a complete one in the mean of its system.</li>"
-          "<li>The judges are checked on 10 reports only: preliminary.</li>"
+          "<li>The judges are checked on 10 reports and two raters only: preliminary.</li>"
           "<li>Which judge we trust per question, and so the judge score, was fixed after seeing the results.</li>"
           "<li>The weights of the success score are our choice and are not tested.</li>"
           "<li>The local judge is the same model that writes the reports, and it sees no plots.</li>"

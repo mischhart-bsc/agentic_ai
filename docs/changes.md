@@ -525,10 +525,32 @@ person rated 10 of them without the system names; `n/a` was possible. Usable per
 - Limits: 8 to 10 comparisons per criterion, one human rater; Claude is not local, and another Claude session helped to build the
   systems it rates.
 
+### Second human rater (2027-01-01)
+
+Jan rated the same 10 reports (`results/human_scores_jan.csv`). A judge is now usable if at least 80 % of its ratings are within
+1 point over both raters together. This replaces the single-rater results above.
+
+| Criterion | local judge | Claude | Vanessa vs Jan | usable |
+|---|---|---|---|---|
+| answers_question | 8/20 | 20/20 | 10/10 | Claude |
+| factual_consistency | 18/18 | 14/18 | 9/9 | local |
+| clarity | 19/19 | 7/19 | 9/9 | local |
+| evidence | 16/19 | 15/19 | 8/9 | local |
+| caveats | 16/18 | 18/18 | 9/9 | local, Claude |
+| plot_exists, plot_extra | - | 20/20 | 10/10 | Claude |
+| plot_answers | - | 14/16 | 8/8 | Claude |
+| plot_correct | - | 11/16 | 8/8 | nobody |
+| plot_form | - | 13/16 | 8/8 | Claude |
+
+- The two raters are within 1 point on 8/8 to 10/10 reports per criterion: the questions are rated consistently.
+- `evidence` (local) and `plot_form` (Claude) are now usable, **only just**: against one of the two raters alone each is below 80 %.
+- Judge score with 7 questions: B4 2.7, R3 3.2, T2 3.3, P3 3.1, M2 2.4, M4 4.7, S1 4.5. The order at the top does not change.
+- Still open: Mischa's ratings.
+
 ## Open points (2026-12-31)
 
-- The judges on the report text are validated by one person only; no judge passes on every criterion (`evidence` fails for both).
-  The ratings of Jan and Mischa are missing (`results/rating.html`).
+- The judges are validated on 10 reports by two people; `plot_correct` has no usable judge. The ratings of Mischa are missing
+  (`results/rating.html`).
 - The code ratings by Claude are not validated against human ratings.
 - The evaluation page covers the runs of `vanessa_1` only (plus a comparison with `jan_1`); the runs of Mischa are missing.
 - Limitation: the score does not check what a plot shows, only that the file is readable and has a title and axes (P3 s105 shows 6 of 61 months without any effect on the score).
