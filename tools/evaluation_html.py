@@ -325,7 +325,7 @@ def story(runs):
         "decision": (
             '<div class="decision"><h2>Our decision: M4, the team of agents</h2>'
             f"<p><b>Score {one(DECISION)} of 100</b> with <b>{k(DECISION)} tokens per seed</b>.</p><ul>"
-            f"<li>Better and cheaper than our earlier best system P3 (score {one('P3_steps')}, {k('P3_steps')} tokens).</li>"
+            f"<li>Better and cheaper than P3, the system it builds on (score {one('P3_steps')}, {k('P3_steps')} tokens).</li>"
             f"<li>As good as the single agent S1 (score {one('S1_single_v2')}), with {share:.0%} of its tokens ({k('S1_single_v2')}).</li>"
             f"<li>The price for the quality: about {value(DECISION, 'tokens') / value('R3_2c', 'tokens'):.0f} times the tokens of the "
             f"simple reflection R3 (score {one('R3_2c')}, {k('R3_2c')}).</li>"
